@@ -1,0 +1,7 @@
+# render intermediates (regenerable, ~2 GB of 16-bit PNGs)
+benchmark/render/frames/
+benchmark/render/*.log
+*.blend
+*.blend1
+__pycache__/
+benchmark/render/*.wav
