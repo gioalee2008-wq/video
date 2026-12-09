@@ -62,6 +62,8 @@ Renders are resumable: rerun the same command after an interruption and it skips
 |---|---|---|---|---|---|
 | preview | 270×480 | 4 | no | OIDN fast | animatics, staging |
 | motion | 540×960 | 4 | yes | OIDN fast | motion tests, recommended final for Shorts (2× lanczos upscale at encode) |
+| motion_nb | 540×960 | 4 | no | OIDN fast | cheaper final (≈ 17.5 min / 10 s) |
+| motion40 | 432×768 | 4 | yes | OIDN fast | cheapest final (≈ 13.5 min / 10 s) |
 | final | 540×960 | 6 | yes | OIDN high | slower final |
 | native | 1080×1920 | 8 | yes | OIDN high | true 1080p (about 4× the cost of `motion`) |
 

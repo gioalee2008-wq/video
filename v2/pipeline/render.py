@@ -8,6 +8,8 @@ import bpy
 QUALITY = {
     'preview': dict(scale=0.25, samples=4, blur=False, dn='FAST'),     # 270x480 animatic
     'motion': dict(scale=0.5, samples=4, blur=True, dn='FAST'),       # 540x960 production pass
+    'motion_nb': dict(scale=0.5, samples=4, blur=False, dn='FAST'),  # 540x960 without motion blur (cost test)
+    'motion40': dict(scale=0.4, samples=4, blur=True, dn='FAST'),     # 432x768 with blur (cost test)
     'final': dict(scale=0.5, samples=6, blur=True, dn='HIGH'),        # 540x960, cleaner, upscaled to 1080p
     'native': dict(scale=1.0, samples=8, blur=True, dn='HIGH'),       # true 1080x1920 (stills / reference)
 }

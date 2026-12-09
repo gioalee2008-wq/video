@@ -11,6 +11,8 @@ V1 is frozen in `benchmark/` (source, preview, README). V1's 24 completed 1080p 
 - [x] Creature redesign + turnarounds + expression tests
 - [x] Environment / lighting presets / compositing
 - [x] Episode 01 data file + animation (staging verified with key frames / side debug cam)
-- [ ] Animatic (preview quality, full 10 s)
+- [x] Animatic (preview quality, full 10 s) -> out/ep01_animatic.mp4 (+ _clean)
 - [x] Procedural SFX track (music-free, VO windows clear)
-- [ ] Motion test, stills, V1-vs-V2, QC report
+- [x] Motion test (out/ep01_motion_test.mp4), 6 native stills (out/stills), V1-vs-V2 (out/compare)
+- [x] PERFORMANCE.md, QC_REPORT.md, LUMA.md, VOICEOVER_CAPCUT.md
+- [ ] APPROVAL GATE: final 10 s render (preset to be chosen by the user) - NOT started
