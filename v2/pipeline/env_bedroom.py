@@ -15,7 +15,7 @@ BED_HALF = 0.52
 FOOT_Y = 0.30
 HEAD_Y = 2.33
 MAT_TOP = 0.55
-BLANKET_EDGE_Y = 1.66
+BLANKET_EDGE_Y = 1.58          # fold sits mid-chest so the gripping hands read on top of it
 MOON_DIR = Vector((0.12, 0.96, -0.25)).normalized()
 CLOCK = {}
 

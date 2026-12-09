@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.join(HERE, '..'))
 sys.path.insert(0, os.path.join(HERE, '..', 'episodes'))
 FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 W, H = 1080, 1920
+MAX_CHARS = 20          # ~62 px DejaVu Sans Bold: 20 chars stay inside ~70 % of the width
 
 
 def episode_tables(name):
@@ -36,11 +37,20 @@ def caption_filters(dialogue, tmp):
     out = []
     for i, (t0, t1, line) in enumerate(dialogue):
         # break long lines at the ellipsis so each caption row stays inside ~70 % of the width
-        rows = [r.strip() for r in re.split(r'(?<=\.\.\.)\s+', line)]
+        rows = []
+        for part in re.split(r'(?<=\.\.\.)\s+', line):
+            cur = ''
+            for wd in part.split():
+                if cur and len(cur) + 1 + len(wd) > MAX_CHARS:
+                    rows.append(cur)
+                    cur = wd
+                else:
+                    cur = (cur + ' ' + wd).strip()
+            rows.append(cur)
         for j, row in enumerate(rows):
-            y = int(H * 0.60) + j * 86 - (len(rows) - 1) * 43
+            y = int(H * 0.72) + j * 86 - (len(rows) - 1) * 43
             out.append("drawtext=fontfile={f}:text='{t}':fontsize=62:fontcolor=white:borderw=5:bordercolor=black@0.85:"
-                       "x=(w-text_w)/2-40:y={y}:enable='between(t,{a:.2f},{b:.2f})'".format(f=FONT, t=esc(row), y=y, a=t0, b=t1))
+                       "x=(w-text_w)/2-40:y={y}:y_align=baseline:enable='between(t,{a:.2f},{b:.2f})'".format(f=FONT, t=esc(row), y=y, a=t0, b=t1))
     return out
 
 

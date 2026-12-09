@@ -46,10 +46,11 @@ def boy_base(f, P, fear=0.5, grip=0.5, pull=0.0, shrug=0.3, trem=0.0, br_period=
     tr = tremble(f, trem, hz=8.0, seed=3.0)
     c = dict(breath=b, shrug=shrug + 0.4 * pull, head_pitch=6 + 2 * b, neck_pitch=8)
     for s, sx in (('L', 1), ('R', -1)):
-        wrist = V(BED_X + sx * (0.13 - 0.02 * pull), 1.60 + 0.05 * pull + tr * 0.4, 0.835 + 0.012 * b + 0.01 * pull)
+        # wrists ride ON TOP of the blanket just below its folded edge; the fingers wrap over the edge
+        wrist = V(BED_X + sx * (0.13 - 0.02 * pull), 1.645 + 0.03 * pull + tr * 0.004, 0.900 + 0.012 * b + 0.01 * pull)
         wrist += V(tremble(f, trem * 0.004, 9.0, 1 + sx), 0, tremble(f, trem * 0.003, 11.0, 4 + sx))
         c['arm_' + s] = dict(target=P.to_boy_arm(wrist), pole=P.to_boy_arm(V(BED_X + sx * 0.6, 1.45, 0.55)),
-                             fwd=bv(P, (0, 0, 1)), hand_dir=bv(P, (sx * -0.15, 1.0, -0.25)), hand_z=bv(P, (sx, 0, 0)))
+                             fwd=bv(P, (0, 0, 1)), hand_dir=bv(P, (sx * -0.1, -0.55, -0.8)), hand_z=bv(P, (sx, 0, 0)))
         c['grip_' + s] = grip + 0.25 * pull
         c['finger_tremble_' + s] = trem * 0.08
     return c
@@ -308,8 +309,8 @@ def approach_world(f, P):
 # 6. EMOTIONAL REACTION 5.07-5.8 s : his hands crush the blanket, trembling.
 def hands_cam(f, P):
     k = smoothstep(153, 174, f)
-    pos = V(0.72, 2.0, 1.30).lerp(V(0.68, 1.95, 1.25), k)
-    return _cam(pos, V(0.2, 1.62, 0.86), 40, fstop=2.8, focus=V(0.2, 1.64, 0.87), roll=-6)
+    pos = V(0.31, 1.18, 1.16).lerp(V(0.29, 1.27, 1.11), k)            # from his chest, both fists on the blanket edge
+    return _cam(pos, V(0.2, 1.66, 0.87), 40, fstop=2.8, focus=V(0.2, 1.64, 0.88), roll=-4)
 
 
 def hands_boy(f, P):
@@ -447,11 +448,11 @@ def eye_world(f, P):
 
 SHOTS = [
     dict(name='hook', f0=1, f1=30, cam=hook_cam, boy=hook_boy, creature=hook_cr, world=hook_world, exposure=0.4),
-    dict(name='clock', f0=31, f1=50, cam=clock_cam, boy=lambda f, P: boy_base(f, P), world=clock_world, exposure=0.0),
+    dict(name='clock', f0=31, f1=50, cam=clock_cam, boy=lambda f, P: boy_base(f, P), world=clock_world, exposure=0.3),
     dict(name='squeeze', f0=51, f1=76, cam=squeeze_cam, boy=squeeze_boy, world=squeeze_world, exposure=0.3),
-    dict(name='door', f0=77, f1=118, cam=door_cam, boy=door_boy, creature=door_cr, world=door_world, exposure=0.5),
+    dict(name='door', f0=77, f1=118, cam=door_cam, boy=door_boy, creature=door_cr, world=door_world, exposure=1.0),
     dict(name='approach', f0=119, f1=152, cam=approach_cam, boy=lambda f, P: boy_base(f, P, grip=0.9, pull=0.8),
-         creature=approach_cr, world=approach_world, exposure=0.5),
+         creature=approach_cr, world=approach_world, exposure=1.0),
     dict(name='hands', f0=153, f1=174, cam=hands_cam, boy=hands_boy, world=hands_world, exposure=0.3),
     dict(name='face', f0=175, f1=226, cam=face_cam, boy=face_boy, creature=face_cr, world=face_world, exposure=0.3),
     dict(name='whisper', f0=227, f1=284, cam=whisper_cam, boy=whisper_boy, creature=whisper_cr, world=whisper_world, exposure=0.15),

@@ -9,7 +9,7 @@ No text-to-speech engine is installed in this cloud environment, and no paid TTS
 | 1 | 1.05 → 3.20 | 32–96 | **NARRATOR**: calm, low, close to the mic; not "trailer voice"; slight pause at the ellipsis | "In this town… never open your eyes at midnight." |
 | 2 | 7.65 → 9.35 | 230–281 | **THE COUNTER**: gentle, warm female voice, mother-like and intimate, almost a whisper; it must sound *kind*, which is the horror | "Sweetheart… open your eyes." |
 
-The picture already shows the captions (burned-in version) in the safe area: centred, about 60 % down the frame, clear of the bottom 20 % and the right-hand button column.
+The picture already shows the captions (burned-in version) in the safe area: centred, low in the frame but above the app UI, clear of the bottom 20 % (the caption block sits at about 68–77 % of the height) and the right-hand button column.
 
 ## Sound events (for reference when editing)
 
