@@ -1,0 +1,33 @@
+{
+ "tag": "cy100_4_ref",
+ "engine": "cycles",
+ "scale": 1.0,
+ "samples": 4,
+ "motion_blur": false,
+ "denoise": "FAST",
+ "prefilter": "ACCURATE",
+ "fast_gi": true,
+ "raytrace": false,
+ "resolution": [
+  1080,
+  1920
+ ],
+ "startup_s": {
+  "import_bpy": 0.43,
+  "build": 1.17,
+  "bake_subset": 0.05
+ },
+ "frames": [
+  {
+   "frame": 240,
+   "shot": "face_ecu",
+   "seconds": 16.04,
+   "pass": 0
+  }
+ ],
+ "avg_s": 16.04,
+ "worst_s": 16.04,
+ "first_frame_s": 16.04,
+ "peak_rss_mb": 1984.4,
+ "wall_total_s": 17.7
+}

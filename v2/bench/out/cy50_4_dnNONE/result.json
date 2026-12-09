@@ -1,0 +1,45 @@
+{
+ "tag": "cy50_4_dnNONE",
+ "engine": "cycles",
+ "scale": 0.5,
+ "samples": 4,
+ "motion_blur": false,
+ "denoise": "NONE",
+ "prefilter": "ACCURATE",
+ "fast_gi": true,
+ "raytrace": false,
+ "resolution": [
+  540,
+  960
+ ],
+ "startup_s": {
+  "import_bpy": 0.48,
+  "build": 1.38,
+  "bake_subset": 0.2
+ },
+ "frames": [
+  {
+   "frame": 40,
+   "shot": "wide_reveal",
+   "seconds": 4.89,
+   "pass": 0
+  },
+  {
+   "frame": 150,
+   "shot": "dynamic_creature",
+   "seconds": 3.29,
+   "pass": 0
+  },
+  {
+   "frame": 240,
+   "shot": "face_ecu",
+   "seconds": 3.87,
+   "pass": 0
+  }
+ ],
+ "avg_s": 4.02,
+ "worst_s": 4.89,
+ "first_frame_s": 4.89,
+ "peak_rss_mb": 615.3,
+ "wall_total_s": 14.2
+}

@@ -1,0 +1,45 @@
+{
+ "tag": "cy375_4",
+ "engine": "cycles",
+ "scale": 0.375,
+ "samples": 4,
+ "motion_blur": false,
+ "denoise": "FAST",
+ "prefilter": "ACCURATE",
+ "fast_gi": true,
+ "raytrace": false,
+ "resolution": [
+  405,
+  720
+ ],
+ "startup_s": {
+  "import_bpy": 0.47,
+  "build": 1.18,
+  "bake_subset": 0.15
+ },
+ "frames": [
+  {
+   "frame": 40,
+   "shot": "wide_reveal",
+   "seconds": 3.23,
+   "pass": 0
+  },
+  {
+   "frame": 150,
+   "shot": "dynamic_creature",
+   "seconds": 2.24,
+   "pass": 0
+  },
+  {
+   "frame": 240,
+   "shot": "face_ecu",
+   "seconds": 2.47,
+   "pass": 0
+  }
+ ],
+ "avg_s": 2.65,
+ "worst_s": 3.23,
+ "first_frame_s": 3.23,
+ "peak_rss_mb": 806.5,
+ "wall_total_s": 9.8
+}

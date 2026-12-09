@@ -1,0 +1,43 @@
+{
+ "tag": "ee50_1",
+ "engine": "eevee",
+ "scale": 0.5,
+ "samples": 1,
+ "motion_blur": false,
+ "fast_gi": false,
+ "raytrace": false,
+ "resolution": [
+  540,
+  960
+ ],
+ "startup_s": {
+  "import_bpy": 0.48,
+  "build": 1.17,
+  "bake_subset": 0.18
+ },
+ "frames": [
+  {
+   "frame": 40,
+   "shot": "wide_reveal",
+   "seconds": 7.19,
+   "pass": 0
+  },
+  {
+   "frame": 150,
+   "shot": "dynamic_creature",
+   "seconds": 4.52,
+   "pass": 0
+  },
+  {
+   "frame": 240,
+   "shot": "face_ecu",
+   "seconds": 3.6,
+   "pass": 0
+  }
+ ],
+ "avg_s": 5.1,
+ "worst_s": 7.19,
+ "first_frame_s": 7.19,
+ "peak_rss_mb": 3991.3,
+ "wall_total_s": 17.2
+}

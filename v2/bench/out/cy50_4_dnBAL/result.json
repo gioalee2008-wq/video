@@ -1,0 +1,45 @@
+{
+ "tag": "cy50_4_dnBAL",
+ "engine": "cycles",
+ "scale": 0.5,
+ "samples": 4,
+ "motion_blur": false,
+ "denoise": "BALANCED",
+ "prefilter": "ACCURATE",
+ "fast_gi": true,
+ "raytrace": false,
+ "resolution": [
+  540,
+  960
+ ],
+ "startup_s": {
+  "import_bpy": 0.47,
+  "build": 1.18,
+  "bake_subset": 0.17
+ },
+ "frames": [
+  {
+   "frame": 40,
+   "shot": "wide_reveal",
+   "seconds": 6.3,
+   "pass": 0
+  },
+  {
+   "frame": 150,
+   "shot": "dynamic_creature",
+   "seconds": 4.75,
+   "pass": 0
+  },
+  {
+   "frame": 240,
+   "shot": "face_ecu",
+   "seconds": 4.91,
+   "pass": 0
+  }
+ ],
+ "avg_s": 5.32,
+ "worst_s": 6.3,
+ "first_frame_s": 6.3,
+ "peak_rss_mb": 970.1,
+ "wall_total_s": 17.8
+}

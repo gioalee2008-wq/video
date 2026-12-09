@@ -1,0 +1,43 @@
+{
+ "tag": "cy50_8",
+ "engine": "cycles",
+ "scale": 0.5,
+ "samples": 8,
+ "motion_blur": false,
+ "fast_gi": true,
+ "raytrace": false,
+ "resolution": [
+  540,
+  960
+ ],
+ "startup_s": {
+  "import_bpy": 0.63,
+  "build": 1.64,
+  "bake_subset": 0.19
+ },
+ "frames": [
+  {
+   "frame": 40,
+   "shot": "wide_reveal",
+   "seconds": 12.66,
+   "pass": 0
+  },
+  {
+   "frame": 150,
+   "shot": "dynamic_creature",
+   "seconds": 9.93,
+   "pass": 0
+  },
+  {
+   "frame": 240,
+   "shot": "face_ecu",
+   "seconds": 9.06,
+   "pass": 0
+  }
+ ],
+ "avg_s": 10.55,
+ "worst_s": 12.66,
+ "first_frame_s": 12.66,
+ "peak_rss_mb": 1077.5,
+ "wall_total_s": 34.2
+}

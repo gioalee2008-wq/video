@@ -1,0 +1,43 @@
+{
+ "tag": "cy25_4",
+ "engine": "cycles",
+ "scale": 0.25,
+ "samples": 4,
+ "motion_blur": false,
+ "fast_gi": true,
+ "raytrace": false,
+ "resolution": [
+  270,
+  480
+ ],
+ "startup_s": {
+  "import_bpy": 0.45,
+  "build": 1.14,
+  "bake_subset": 0.18
+ },
+ "frames": [
+  {
+   "frame": 40,
+   "shot": "wide_reveal",
+   "seconds": 2.27,
+   "pass": 0
+  },
+  {
+   "frame": 150,
+   "shot": "dynamic_creature",
+   "seconds": 1.47,
+   "pass": 0
+  },
+  {
+   "frame": 240,
+   "shot": "face_ecu",
+   "seconds": 1.52,
+   "pass": 0
+  }
+ ],
+ "avg_s": 1.75,
+ "worst_s": 2.27,
+ "first_frame_s": 2.27,
+ "peak_rss_mb": 742.6,
+ "wall_total_s": 7.1
+}

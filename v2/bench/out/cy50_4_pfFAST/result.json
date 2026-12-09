@@ -1,0 +1,45 @@
+{
+ "tag": "cy50_4_pfFAST",
+ "engine": "cycles",
+ "scale": 0.5,
+ "samples": 4,
+ "motion_blur": false,
+ "denoise": "HIGH",
+ "prefilter": "FAST",
+ "fast_gi": true,
+ "raytrace": false,
+ "resolution": [
+  540,
+  960
+ ],
+ "startup_s": {
+  "import_bpy": 0.57,
+  "build": 1.28,
+  "bake_subset": 0.22
+ },
+ "frames": [
+  {
+   "frame": 40,
+   "shot": "wide_reveal",
+   "seconds": 5.82,
+   "pass": 0
+  },
+  {
+   "frame": 150,
+   "shot": "dynamic_creature",
+   "seconds": 4.43,
+   "pass": 0
+  },
+  {
+   "frame": 240,
+   "shot": "face_ecu",
+   "seconds": 4.13,
+   "pass": 0
+  }
+ ],
+ "avg_s": 4.79,
+ "worst_s": 5.82,
+ "first_frame_s": 5.82,
+ "peak_rss_mb": 943.4,
+ "wall_total_s": 16.5
+}
