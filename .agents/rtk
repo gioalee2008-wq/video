@@ -1,0 +1,42 @@
+#!/bin/sh
+set -eu
+
+agent_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+cache="$agent_dir/.rtk-cache"
+version=v1.3.0
+binary="$cache/rtk-$version"
+
+if [ "${1:-}" = setup ]; then
+    if [ -x "$binary" ]; then
+        exit 0
+    fi
+    case "$(uname -s)/$(uname -m)" in
+        Linux/x86_64) arch=x86_64
+            digest=e24a74d05cc66fe7e4eaa31421198314bbb68ad434570141808c58ee2bf4035a ;;
+        Linux/aarch64) arch=aarch64
+            digest=432098dc93120f5645c6e69c7b2b5bbd50f754fd0139fcac4faa35dcdd71b68e ;;
+        *) echo 'RTK setup supports Linux x86_64 and aarch64. Run commands directly on other hosts.' >&2
+            exit 1 ;;
+    esac
+    mkdir -p "$cache"
+    temp_dir=$(mktemp -d "$cache/install.XXXXXX")
+    trap 'rm -rf -- "$temp_dir"' EXIT
+    trap 'exit 1' HUP INT TERM
+    asset="rtk-oss-$arch-unknown-linux-musl.tar.gz"
+    curl -fsSL --proto '=https' --max-time 60 \
+        "https://github.com/rtk-ai/rtk/releases/download/$version/$asset" -o "$temp_dir/$asset"
+    printf '%s  %s\n' "$digest" "$temp_dir/$asset" | sha256sum --check --status
+    tar -xOzf "$temp_dir/$asset" rtk > "$temp_dir/rtk"
+    chmod +x "$temp_dir/rtk"
+    mv -f -- "$temp_dir/rtk" "$binary"
+    exit 0
+fi
+
+if [ ! -x "$binary" ]; then
+    echo 'Run .agents/rtk setup, or run the original command directly.' >&2
+    exit 127
+fi
+
+export RTK_TELEMETRY_DISABLED=1 RTK_DB_PATH="$cache/history.db"
+export RTK_RECALL_DB="$cache/recall.db" RTK_TEE_DIR="$cache/logs"
+exec "$binary" "$@"
