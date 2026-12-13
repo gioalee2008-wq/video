@@ -319,6 +319,13 @@ def home(p):
         snapshot(p)
         return
     p.dad = relative()
+    # The iris contracts to a pin and the whites catch the same light as the visitor.
+    p.stare, _ = F.eye_material("borrowed", (0.001,) * 3, (0.001,) * 3, R=0.009)
+    nt = p.stare.node_tree
+    shader = nt.nodes["Principled BSDF"]
+    nt.links.new(shader.inputs["Base Color"].links[0].from_socket, shader.inputs["Emission Color"])
+    nt.links.remove(shader.inputs["Emission Strength"].links[0])
+    shader.inputs["Emission Strength"].default_value = 2.1
     p.dad.rig.ob.location = (0.18, 0.23, 0)
     p.dad.rig.ob.scale = (1.39, 1.24, 1.33)
     p.dad.rig.ob.rotation_euler.z = -0.50
@@ -346,7 +353,7 @@ def home(p):
         box((0.095, 6, 0.11), (-1.95, -1, z), wood)
     for y in range(-4, 2):
         box((0.115, 0.09, 3.1), (-1.95, y, 1.6), wood)
-    glass = M.emission("sunrise", (1, 0.74, 0.41), 2)[0]
+    glass, p.window = M.emission("sunrise", (1, 0.74, 0.41), 2)
     box((0.08, 7, 4), (-2.08, -1, 2), glass)
     p.sun = light("morning", (-1.62, -2.67, 2.12), (0, 0.24, 1.2), 362, (1, 0.69, 0.39), 0.42)
     p.fill = light("fill", (1.5, -0.71, 2.01), (0, -0.35, 1.1), 38, (0.5, 0.71, 1), 1.7)
@@ -414,12 +421,33 @@ def home_pose(p, name, u, t):
         pupil=1 - 0.7 * change,
         eye_blink=max(0, 1 - abs(t - 46.62) * 8),
     )
+    stretch = G.smooth(G.ramp(t, 55.45, 57.64))
+    lock = G.smooth(G.ramp(t, 56.64, 56.94))
+    p.dad.face.mouth.scale.x = 1 + 1.56 * stretch
+    p.dad.face.mouth.location.z = -0.068 + 0.004 * stretch
+    for eye in p.dad.face.eyes.values():
+        eye.data.materials[0] = p.stare if lock > 0.5 else p.dad.mt["eye"]
+        eye.scale.z = 1 - 0.32 * lock
+    if name in ("smile", "shadow"):
+        dadface.update(
+            brow_arch=stretch,
+            brow_raise_L=0.86 * stretch,
+            mouth_teeth=0.21 * speaking,
+            mouth_open=0.44 * speaking + 0.46 * stretch,
+            mouth_smile=1.45 * stretch,
+            mouth_skew=0.38 * stretch,
+            eye_wide=0.72,
+            eye_blink=0.95 * max(0, 1 - abs(t - 56.8) * 10),
+        )
+        p.sun.data.energy *= 1 - 0.66 * stretch
+        p.fill.data.energy *= 1 - 0.43 * stretch
+        p.edge.data.energy *= 1 + 1.4 * stretch
     B.pose(
         p.dad,
         dict(
             face=dadface,
-            head_pitch=13 - 18 * change,
-            head_roll=-2 + 16 * change,
+            head_pitch=13 - 17 * change + 11 * stretch,
+            head_roll=-2 + 10 * change + 16 * lock,
             chest_pitch=3 + 7 * change,
             head_yaw=2 * change,
             breath=0.35 * sin(3 * t),
@@ -454,25 +482,57 @@ def home_pose(p, name, u, t):
         camera(
             p,
             (-0.43 + 0.40 * approach, -0.87 + approach, 1.37 + 0.22 * approach),
-            (0.106, 0.11 - 0.07 * change, 1.44 + 0.04 * change),
-            35 + 3 * approach,
+            (0.106 + 0.047 * stretch, 0.11 - 0.07 * change, 1.44 + 0.04 * change),
+            35 + 3 * approach - 3 * stretch,
             -0.11 * change,
         )
 
 
 def shadow(p, u):
-    # The creature is visible exclusively to shadow rays, standing in Dad's light.
-    change = G.smooth(G.ramp(u, 0.15, 0.67))
-    p.sun.data.energy = 126
-    p.sun.data.size = 0.125
-    p.sun.location = (-1.1, -3, 1.82)
+    # Hard morning light projects the same rig. The shadow lifts its own hand.
+    rise = G.smooth(G.ramp(u, 0.04, 0.49))
+    tilt = G.smooth(G.ramp(u, 0.44, 0.64))
+    p.boy.rig.ob.location.x = -1.1
+    p.window.inputs["Strength"].default_value = 0.32
+    p.scene.world.node_tree.nodes["Background"].inputs[0].default_value = (0.015, 0.018, 0.034, 1)
+    p.sun.data.energy = 180 - 43 * tilt
+    p.sun.data.size = 0.052
+    p.sun.location = (-1.30, -3, 1.14)
     p.sun.rotation_euler = (Vector((0.2, 0.22, 1.3)) - p.sun.location).to_track_quat("-Z", "Y").to_euler()
-    p.edge.data.energy = 9
-    p.fill.data.energy = 7
+    p.edge.data.energy = 6
+    p.fill.data.energy = 3
     p.hide_creature(False)
     for obj in [p.cr.body] + list(p.cr.rig.ob.children_recursive):
         obj.visible_camera = obj.visible_glossy = obj.visible_diffuse = False
-    p.cr.rig.ob.location = (0.27, 0.42, -0.5 + 0.48 * change)
-    p.cr.rig.ob.scale = (0.85, 0.86, 0.82)
-    C.pose(p.cr, dict(hunch=0.12, head_roll=24 * change, arm_out_L=27 * change, arm_out_R=27 * change))
-    camera(p, (-0.31 + 0.28 * u, -1.76, 1.55), (0.55, 1.46, 1.45), 38, 0.05)
+    p.cr.rig.ob.location = (0.25 + 0.015 * rise, 0.42, -0.87 + 0.86 * rise)
+    p.cr.rig.ob.scale = (1, 1, 1)
+    hand = dict(
+        target=(0.55, -0.15, 1.04 + 0.94 * rise),
+        pole=(1, 0, 1.5),
+        hand_dir=(0.15 - 0.24 * tilt, 0, 1),
+        hand_up=(0, 1, 0),
+        spread=1.5,
+        curl=0.06 + 0.42 * tilt,
+    )
+    C.pose(p.cr, dict(hunch=0.16, head_roll=-10 + 46 * tilt, arm_L=hand, arm_out_R=18))
+    camera(
+        p,
+        (-0.35 + 0.34 * u, -1.78 + 0.17 * u, 1.45),
+        (0.76 + 0.12 * u, 1.46, 1.54 + 0.215 * rise),
+        33 + 2 * u,
+        0.018,
+    )
+    p.scene.camera.data.dof.aperture_fstop = 12
+    # Open two slits of light at the projection of the visitor's eyes on the wall.
+    if not hasattr(p, "glints"):
+        light_mat = M.emission("reflection", (1, 0.85, 0.62), 4)[0]
+        p.glints = [
+            G.mesh_obj("glint", *G.sphere_geo(0.049, ry=0.005, rz=0.024), light_mat) for _ in range(2)
+        ]
+    bpy.context.view_layer.update()
+    for eye, glint in zip(p.cr.stares, p.glints):
+        direction = eye.matrix_world.translation - p.sun.location
+        glint.location = p.sun.location + direction * ((1.676 - p.sun.location.y) / direction.y)
+        glint.rotation_euler.y = (-10 + 46 * tilt) * pi / 180
+        glint.hide_render = u < 0.32
+        glint.scale.z = max(0.01, G.smooth(G.ramp(u, 0.31, 0.43)))

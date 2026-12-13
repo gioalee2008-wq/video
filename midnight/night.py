@@ -11,7 +11,6 @@ from episodes import ep01_midnight as ep
 
 
 def mask(c):
-    # Ivory funeral mask, five tally marks, an articulated jaw and a three-tined crest.
     for ob in c.rig.ob.children_recursive:
         if (
             ob.type == "MESH"
@@ -21,12 +20,13 @@ def mask(c):
             )
         ):
             ob.visible_camera = ob.visible_shadow = ob.visible_diffuse = ob.visible_glossy = False
-    ivory, nt, shader = M.principled("carved bone", (0.47, 0.335, 0.21), 0.54)
-    M.add_bump(nt, shader, scale=105, strength=0.13, dist=0.0006)
-    black = M.principled("lacquer", (0.002, 0.001, 0.003), 0.65, spec=0.1)[0]
-    gilt = M.principled("tarnished gold", (0.49, 0.21, 0.044), 0.32, metal=0.68)[0]
-    ember = M.emission("candle", (1, 0.23, 0.035), 8)[0]
-    base = G.empty("mask", (0, -0.06, 2.225))
+    skin, nt, shader = M.principled("cold skin", (0.39, 0.29, 0.245), 0.53)
+    M.add_bump(nt, shader, scale=115, strength=0.09, dist=0.0004)
+    hair = M.principled("soaked hair", (0.009, 0.005, 0.009), 0.29)[0]
+    black = M.principled("throat", (0.001, 0.0002, 0.0005), 0.95, spec=0.02)[0]
+    bruise = M.principled("bruised lids", (0.105, 0.044, 0.043), 0.64)[0]
+    white = M.emission("milk glass", (1, 0.87, 0.67), 2.8)[0]
+    base = G.empty("visitor", (0, -0.06, 2.225))
     c.rig.attach(base, "head")
 
     def oval(name, loc, size, material, parent=base, tilt=0):
@@ -36,57 +36,68 @@ def mask(c):
         )
 
     def stroke(points, radii, material):
-        G.mesh_obj("inlay", *G.tube_geo(points, radii, seg=10), material, parent=base)
+        return G.mesh_obj("contour", *G.tube_geo(points, radii, seg=10), material, parent=base, subsurf=1)
 
-    oval("hood", (0, 0.032, 0.005), (0.145, 0.14, 0.20), c.mt["skin"])
-    G.rbox("death mask", (0.252, 0.18, 0.26), 0.066, ivory, (0, -0.048, 0.038), parent=base)
-    oval("smile", (0, -0.116, -0.084), (0.102, 0.031, 0.052), black)
+    # A stretched version of a resident's face. The lower lip follows the original jaw.
+    v, faces = G.rbox_geo((0.286, 0.254, 0.36), 0.082, nf=6, nr=6)
+    v[:, 0] *= np.clip(1.02 + v[:, 2] * 1.75, 0.70, 1)
+    G.mesh_obj("visitor face", v, faces, skin, loc=(0, -0.016, 0.009), parent=base)
+    oval("hair", (0, 0.042, 0.028), (0.161, 0.139, 0.205), hair)
+    oval("part", (-0.018, -0.055, 0.153), (0.144, 0.106, 0.068), hair, tilt=-0.19)
+    oval("nose", (0, -0.148, -0.012), (0.015, 0.024, 0.043), skin)
+    oval("tip", (0, -0.165, -0.038), (0.019, 0.016, 0.013), skin)
+    oval("chin", (0, -0.125, -0.115), (0.08, 0.057, 0.051), skin, c.jaw_piv)
+    oval("gape", (0, -0.145, -0.092), (0.076, 0.015, 0.037), black)
+    c.stares = []
     for side in [-1, 1]:
-        oval("socket", (0.056 * side, -0.137, 0.021), (0.051, 0.016, 0.049), black, tilt=side * 0.25)
-        oval("eye", (0.052 * side, -0.154, 0.02), (0.006, 0.004, 0.011), ember)
+        x = 0.061 * side
+        oval("ear", (0.134 * side, 0, -0.026), (0.025, 0.033, 0.053), skin)
+        oval("lid", (x, -0.14, 0.022), (0.045, 0.014, 0.029), bruise, tilt=0.16 * side)
+        c.stares.append(oval("stare", (x, -0.15, 0.024), (0.036, 0.015, 0.021), white, tilt=0.16 * side))
+        oval("pin", (x * 0.94, -0.164, 0.024), (0.009, 0.004, 0.012), black)
         stroke(
-            [(side * 0.009, -0.151, 0.058), (side * 0.05, -0.16, 0.085), (side * 0.105, -0.126, 0.073)],
-            [0.008, 0.016, 0.002],
-            ivory,
+            [(x * 0.22, -0.148, 0.069), (x, -0.161, 0.083), (x * 1.8, -0.129, 0.045)],
+            [0.003, 0.011, 0.001],
+            hair,
         )
         stroke(
-            [(side * 0.062, -0.144, 0), (side * 0.063, -0.14, -0.04), (side * 0.072, -0.136, -0.063)],
-            [0.013, 0.006, 0.0005],
-            black,
-        )
-        stroke(
-            [(side * 0.09, -0.142, -0.077), (side * 0.109, -0.125, -0.05), (side * 0.122, -0.093, -0.021)],
-            [0.012, 0.005, 0.001],
-            black,
+            [(x * 0.58, -0.144, 0.001), (x, -0.143, -0.018), (x * 1.65, -0.125, -0.014)],
+            [0.002, 0.008, 0.001],
+            bruise,
         )
         stroke(
             [
-                (side * 0.10, 0, 0.09),
-                (side * 0.149, 0.021, 0.18),
-                (side * 0.182, 0.04, 0.27),
-                (side * 0.155, 0.06, 0.338),
+                (0, -0.145, -0.089),
+                (side * 0.069, -0.146, -0.084),
+                (side * 0.104, -0.129, -0.051),
+                (side * 0.12, -0.103, -0.005),
             ],
-            [0.043, 0.026, 0.012, 0.0006],
-            c.mt["skin"],
+            [0.029, 0.022, 0.007, 0.0006],
+            black,
         )
-        stroke([(side * 0.1, 0, 0.13), (side * 0.135, 0.016, 0.17)], [0.036, 0.03], gilt)
-        for j in range(4):
-            x = side * (0.011 + 0.021 * j)
-            G.rbox(
-                "tooth",
-                (0.016, 0.012, 0.02 + 0.006 * (j % 2)),
-                0.004,
-                ivory,
-                (x, -0.144 + 0.009 * (j / 3) ** 2, -0.056 - 0.005 * (j % 2)),
-                parent=base,
+        for j in range(5):
+            # A crooked side part and long, uneven ribbons hanging past the chin.
+            stroke(
+                [
+                    (side * 0.04, -0.045, 0.20),
+                    (side * 0.145, -0.072, 0.146),
+                    (side * (0.14 + 0.009 * j), -0.108 + 0.027 * j, -0.028),
+                    (side * (0.12 + 0.014 * j), -0.102 + 0.033 * j, -0.19 - 0.085 * math.sin(j * 2 + side)),
+                ],
+                [0.021, 0.044, 0.016, 0.001],
+                hair,
             )
-    stroke([(0, 0.018, 0.118), (0, 0.01, 0.218), (0, -0.022, 0.29)], [0.039, 0.021, 0.001], black)
-    stroke([(0, -0.143, 0.055), (0, -0.166, -0.018), (0, -0.154, -0.033)], [0.007, 0.014, 0.004], ivory)
-    for x in [-0.03, -0.01, 0.01, 0.03]:
-        stroke([(x, -0.139, 0.092), (x, -0.137, 0.126)], [0.003, 0.002], black)
-    stroke([(-0.041, -0.142, 0.094), (0.042, -0.139, 0.121)], [0.003, 0.002], black)
-    G.rbox("chin", (0.16, 0.116, 0.087), 0.036, ivory, (0, -0.111, -0.092), parent=c.jaw_piv)
-    G.rbox("lower lip", (0.123, 0.015, 0.013), 0.005, black, (0, -0.167, -0.063), parent=c.jaw_piv)
+    for j in range(4):
+        stroke(
+            [
+                (0.085, -0.075, 0.177),
+                (0.003, -0.157, 0.175),
+                (-0.06 - 0.011 * j, -0.163, 0.143),
+                (-0.043 - 0.022 * j, -0.15, 0.059 + 0.012 * j),
+            ],
+            [0.023, 0.021, 0.012, 0.0006],
+            hair,
+        )
 
 
 def voice_envelope():
@@ -131,20 +142,72 @@ def night(p, name, u, t):
     f = start + (end - start) * u
     shot = next(s for s in ep.SHOTS if s["name"] == action).copy()
     shot["exposure"] += 0.28
-    if name in ("watch", "turn", "bend"):
+    if name in ("watch", "turn"):
+        # Drop into his space on the gasp. The second snap lands on the neck crack.
+        dive = G.smooth(G.ramp(t, 0, 0.42)) - 0.13 * G.smooth(G.ramp(t, 0.42, 0.75))
+        flinch = G.smooth(G.ramp(t, 0.21, 0.49))
+        snap = G.smooth(G.ramp(t, 2.68, 2.98))
+        recoil = math.exp(-max(t - 0.4, 0) * 6) * math.sin(max(t - 0.4, 0) * 30)
+        eye = Vector((-0.56, 0.85, 1.52)).lerp(
+            Vector((-0.21, 1.33, 1.38)), 0.57 * dive + 0.34 * min(t / 2.5, 1)
+        )
+        if name == "turn":
+            eye = Vector((-0.47, 1.10, 1.15)).lerp(Vector((-0.15, 1.37, 1.24)), 0.22 * snap + 0.76 * u)
+
+        def hook(frame, prod):
+            c = ep.cr_over_bed(frame, prod)
+            c["loc"] = Vector((1.01, 1.62, 0))
+            c.update(
+                lean=28 + 17 * dive,
+                neck_pitch=36 + 12 * dive,
+                pelvis_offset=(0, 0, -0.13 - 0.15 * dive + 0.085 * snap),
+                head_look=ep.FACE.lerp(eye, 0.26 + 0.74 * snap),
+                head_roll=-9 + 8 * dive + 34 * snap - 11 * u * snap,
+                jaw=0.045 + 0.29 * dive + 0.31 * snap,
+            )
+            c["arm_L"]["target"] = Vector((0.54, 1.53, 0.91 + 0.28 * (1 - dive)))
+            return c
+
+        def react(frame, prod):
+            c = ep.boy_base(
+                t * 30,
+                prod,
+                grip=0.25 + 0.72 * flinch,
+                pull=0.15 + 0.8 * flinch,
+                trem=0.85 * flinch,
+                br_period=1.25,
+                br_sharp=0.8,
+            )
+            gasp = flinch * (1 - G.smooth(G.ramp(t, 0.72, 1.6)))
+            c.update(
+                head_yaw=7 - 23 * flinch + 4 * gasp,
+                head_pitch=6 + 8 * gasp,
+                shrug=0.25 + 0.74 * flinch,
+                face=dict(
+                    eye_blink=1 - flinch,
+                    eye_squeeze=flinch,
+                    brow_inner=0.97 * flinch,
+                    brow_furrow=0.84 * flinch,
+                    mouth_frown=0.85 * flinch,
+                    mouth_teeth=0.42 * flinch,
+                    mouth_open=0.58 * gasp,
+                    mouth_wide=0.54 * flinch,
+                ),
+            )
+            return c
+
+        shot["creature"] = hook
+        shot["boy"] = react
+        shot["world"] = lambda f, p: dict(ep.hook_world(f, p), blanket_pull=0.15 + 0.8 * flinch)
+    if name == "bend":
 
         def looming(frame, prod):
-            c = ep.cr_over_bed(frame, prod, lean_in=0.42 + 0.55 * u if name == "bend" else 0.48)
+            c = ep.cr_over_bed(frame, prod, lean_in=0.42 + 0.55 * u)
             cam = ep.hook_cam(frame, prod)["pos"]
-            w = {
-                "watch": 0.55 - 0.32 * u,
-                "turn": 0.23 + 0.77 * G.smooth(G.ramp(u, 0, 0.25)),
-                "bend": 0.22,
-            }.get(name)
             c.update(
-                head_look=ep.FACE.lerp(cam, w),
-                head_roll=-12 + 35 * w,
-                jaw=0.06 + 0.22 * w,
+                head_look=ep.FACE.lerp(cam, 0.22),
+                head_roll=-4.3,
+                jaw=0.1084,
                 breath=0.4 + 0.35 * math.sin(4 * t),
             )
             return c
@@ -174,10 +237,24 @@ def night(p, name, u, t):
     )
     p.evaluate(f, shot)
     cam = p.scene.camera
-    if name in ("watch", "turn", "bend"):
-        cam.data.lens = {"watch": 26 + 3 * u, "turn": 29 + 4 * u, "bend": 26 + 7 * u}[name]
-        target = Vector((0.375, 1.77, 1.18 if name != "turn" else 1.27))
-        cam.rotation_quaternion = G.look_quat(cam.location, target, roll=-0.055)
+    if name in ("watch", "turn"):
+        bpy.context.view_layer.update()
+        cam.location = eye
+        head = bpy.data.objects["visitor"].matrix_world @ Vector((0, -0.12, 0))
+        if name == "watch":
+            target = ep.FACE.lerp(head, 0.46 - 0.095 * u)
+            cam.data.lens = 32 + 7 * u
+            tilt = -0.15 + 0.18 * dive + 0.06 * recoil
+        else:
+            target = ep.FACE.lerp(head, 0.53 + 0.32 * snap + 0.15 * u)
+            cam.data.lens = 31 + 8 * u
+            tilt = 0.055 - 0.15 * snap
+        cam.rotation_quaternion = G.look_quat(eye, target, roll=tilt)
+        cam.data.dof.focus_distance = (eye - target).length
+        cam.data.dof.aperture_fstop = 5.6
+    if name == "bend":
+        cam.data.lens = 26 + 7 * u
+        cam.rotation_quaternion = G.look_quat(cam.location, Vector((0.375, 1.77, 1.18)), roll=-0.055)
     if name == "neighbor":
         cam.data.lens = 42
         cam.rotation_quaternion = G.look_quat(cam.location, ep.FACE, roll=-0.32)

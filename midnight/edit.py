@@ -117,12 +117,6 @@ def captions():
         "[Events]",
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
-    ass.extend(
-        [
-            r"Dialogue: 0,0:00:00.00,0:00:02.44,Story,,0,0,0,,{\pos(540,169)\fad(85,360)\fs36\fsp10\bord1\shad1\c&H8EDBFF&}IN THIS TOWN",
-            r"Dialogue: 0,0:00:00.00,0:00:02.44,Story,,0,0,0,,{\pos(540,251)\fad(85,360)\fnDejaVu Serif\b0\fs99\fsp12\bord1\shad2}MIDNIGHT",
-        ]
-    )
     srt = []
     emphasis = (
         "midnight.",
@@ -131,7 +125,6 @@ def captions():
         "the rule.",
         "three years ago.",
         "still human.",
-        "One less.",
     )
     for (a, b, role, line), breaks in zip(LINES, cuts, strict=True):
         pieces = line.split(" / ")
@@ -144,15 +137,16 @@ def captions():
                 )
                 words = " ".join(tokens[:k]) + "\n" + " ".join(tokens[k:])
             srt.append(f"{len(srt) + 1}\n{stamp(start)} --> {stamp(end)}\n{words}\n")
-            y = 285 if 34 <= start < 40 else 1370
+            y = 285 if 34 <= start < 40 or 56 <= start < 58 else 1370
             if start < 5 or 27 <= start <= 33:
                 y = 1490
-            if role == "Whisper":
-                y = 1290
+
             color = r"{\c&H92D9FF&}" if role in ("Count", "Visitor") else ""
             for part in emphasis:
                 words = words.replace(part, r"{\c&H6CB7FF&}" + part)
             text = r"{\pos(509," + str(y) + r")\fad(35,40)}" + color + words.replace("\n", r"\N")
+            if role == "Whisper":
+                text = r"{\pos(528,1440)\fs94\fsp5\bord6\c&HDBF5FF&\fad(12,0)}" + words
             ass.append(f"Dialogue: 0,{stamp(start, True)},{stamp(end, True)},Story,{role},0,0,0,,{text}")
     (WORK / "captions.ass").write_text("\n".join(ass) + "\n")
     (OUT / "midnight.srt").write_text("\n".join(srt))

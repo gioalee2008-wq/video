@@ -58,7 +58,6 @@ def shoot(stage, options):
             "tempt",
             "squeeze",
             "curious",
-            "watch",
             "neighbor",
             "resolve",
             "hands",
@@ -68,9 +67,15 @@ def shoot(stage, options):
         indices = list(range(0, length, interval))
         # Give high-velocity actions extra poses between the regular samples.
         if options.step == 5:
-            fast_end = {"turn": 20, "nod": length, "rush": length, "explain": length, "approach": 22}
-            if name == "watch":
-                indices = sorted(indices + [5, 15, 25])
+            fast_end = {
+                "watch": 25,
+                "turn": 20,
+                "shadow": 35,
+                "nod": length,
+                "rush": length,
+                "explain": length,
+                "approach": 22,
+            }
             if name in fast_end:
                 indices = sorted(indices + list(range(2, fast_end[name], 5)))
         if options.stills:
