@@ -152,9 +152,24 @@ def captions():
     (OUT / "midnight.srt").write_text("\n".join(srt))
 
 
-def encode(proof):
+def final_frames():
+    for name, length in CUT:
+        for i in range(length):
+            path = WORK / "final" / f"{name}-{i:03}.png"
+            image = cv2.imread(str(path))
+            if image is None or image.shape != (960, 540, 3):
+                raise ValueError(f"Missing or invalid final frame {path}")
+            yield grade(image, name)
+    for _ in range(6):
+        yield np.zeros((960, 540, 3), np.uint8)
+
+
+def encode(proof, final=False):
     captions()
     target = WORK / "proof.mp4" if proof else OUT / "midnight.mp4"
+    if final:
+        target = OUT / "midnight-final.mp4"
+    temp = WORK / "encode.partial.mp4"
     size = "270:480" if proof else "1080:1920"
     vf = f"scale={size}:flags=lanczos:out_color_matrix=bt709,unsharp=5:5:.45,ass=captions.ass,format=yuv420p"
     args = [
@@ -169,13 +184,17 @@ def encode(proof):
         "-pix_fmt",
         "bgr24",
         "-s",
-        "270x480",
+        "540x960" if final else "270x480",
         "-framerate",
         str(FPS),
         "-i",
         "-",
         "-i",
-        "mix.wav",
+        str(OUT / "midnight.mp4") if final else "mix.wav",
+        "-map",
+        "0:v:0",
+        "-map",
+        "1:a:0",
         "-vf",
         vf,
         "-c:v",
@@ -185,7 +204,7 @@ def encode(proof):
         "-level",
         "4.1",
         "-preset",
-        "veryfast",
+        "fast" if final else "veryfast",
         "-threads",
         "2",
         "-crf",
@@ -198,31 +217,31 @@ def encode(proof):
         "bt709",
         "-colorspace",
         "bt709",
-        "-af",
-        "volume=-0.8dB",
-        "-c:a",
-        "aac",
-        "-b:a",
-        "192k",
-        "-ar",
-        "48000",
+        *(
+            ["-c:a", "copy"]
+            if final
+            else ["-af", "volume=-0.8dB", "-c:a", "aac", "-b:a", "192k", "-ar", "48000"]
+        ),
         "-metadata",
         "title=IN THIS TOWN — MIDNIGHT",
         "-movflags",
         "+faststart",
-        str(target),
+        str(temp),
     ]
     with subprocess.Popen(args, stdin=subprocess.PIPE, cwd=WORK) as proc:
-        for frame in frames():
+        for frame in final_frames() if final else frames():
             proc.stdin.write(frame.tobytes())
     if proc.returncode:
         raise SystemExit(proc.returncode)
+    temp.replace(target)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--proof", action="store_true")
-    parser.add_argument("--stills", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--final", action="store_true")
+    mode.add_argument("--proof", action="store_true")
+    mode.add_argument("--stills", action="store_true")
     options = parser.parse_args()
     if options.stills:
         folder = OUT / "stills"
@@ -233,4 +252,4 @@ if __name__ == "__main__":
             if not cv2.imwrite(str(folder / (name + ".jpg")), image, [cv2.IMWRITE_JPEG_QUALITY, 96]):
                 raise IOError(path)
     else:
-        encode(options.proof)
+        encode(options.proof, options.final)

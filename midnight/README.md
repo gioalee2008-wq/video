@@ -22,3 +22,9 @@ cp v2/render/midnight/proof.mp4 midnight/out/midnight-270p.mp4
 ```
 
 The first encode writes a 270×480 proof to `v2/render/midnight/`. The second uses the same plates for a 1080×1920 phone export. Pass a shot name after the set and add `--replace` to regenerate changed poses. For stills, repeat the loop with `--stills` and run `edit.py --stills`. The render step reads the voice stem for facial animation.
+
+## Final production
+
+With the approved `midnight/out/midnight.mp4` and the original `v2/render/midnight/voices.wav` in place, export `BLENDER_PY` and `POST_PY` as above and run `sh midnight/final.sh`. If the voice stem is absent, run `"$POST_PY" midnight/voices.py` first for the facial controls. Audio always comes directly from the approved MP4.
+
+The fixed-seed 540×960 Cycles pass uses the V2 `motion_nb` preset. It evaluates every picture frame at 30 fps. Rerun the same command after interruption. Only completed PNGs are promoted from temporary files under `v2/render/midnight/final/`. The final encode reads them in cut order, appends six black frames and upscales to 1080×1920 with the approved open captions.

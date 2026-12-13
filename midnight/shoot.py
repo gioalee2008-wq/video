@@ -43,6 +43,13 @@ def shoot(stage, options):
     scene.render.threads_mode = "FIXED"
     scene.render.threads = 2
     scene.cycles.seed = 17
+    folder = WORK / "final" if options.final else WORK
+    folder.mkdir(exist_ok=True)
+    if options.final:
+        from pipeline import render
+
+        # Poses are evaluated directly, without a baked subframe animation.
+        render.setup(scene, "motion_nb")
     if options.stills:
         scene.render.resolution_percentage = 50
         scene.cycles.samples = 5
@@ -83,20 +90,27 @@ def shoot(stage, options):
             if name not in stills:
                 continue
             indices = [stills[name]]
+        elif options.final:
+            indices = range(length)
         elif options.proof:
             indices = sorted({0, indices[len(indices) // 2], indices[-1]})
         for i in indices:
-            path = WORK / f"{name}-{i:03}.png"
+            path = folder / f"{name}-{i:03}.png"
             if options.stills:
                 path = WORK / f"still-{name}.png"
             if path.exists() and not options.replace:
                 continue
             start = time.perf_counter()
             evaluate(production, name, i / (length - 1), (START[name] + i) / 30)
-            scene.render.filepath = str(path)
+            if options.final and name == "blackout":
+                # Keep the hard cut at the approved midpoint between poses 40 and 50.
+                production.glow.inputs["Strength"].default_value = 4.5 if i < 45 else 0.012
+            temp = path.with_suffix(".partial.png")
+            scene.render.filepath = str(temp)
             bpy.ops.render.render(write_still=True)
+            temp.replace(path)
             elapsed = time.perf_counter() - start
-            with (WORK / "timings.tsv").open("a") as log:
+            with (folder / "timings.tsv").open("a") as log:
                 print(path.stem, i, round(elapsed, 3), sep="\t", file=log)
             print(name, i, round(elapsed, 3), flush=True)
 
@@ -106,8 +120,10 @@ if __name__ == "__main__":
     parser.add_argument("stage", choices=SETS)
     parser.add_argument("shots", nargs="*")
     parser.add_argument("--step", type=int, default=5)
-    parser.add_argument("--proof", action="store_true")
-    parser.add_argument("--stills", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--final", action="store_true")
+    mode.add_argument("--proof", action="store_true")
+    mode.add_argument("--stills", action="store_true")
     parser.add_argument("--replace", action="store_true")
     WORK.mkdir(exist_ok=True, parents=True)
     args = parser.parse_args()
