@@ -4,6 +4,13 @@ P=Path(__file__).resolve().parents[2]
 V=P/'V3'
 A=P/'recovered-assets'
 D=A/'MIDNIGHT_Updated_Dialogue'
+# (width, height, maximum samples, minimum samples, adaptive threshold)
+CAPACITY_PRESETS = {
+ 'baseline': (720, 1280, 16, 0, 0.0),
+ 'compositor_cpu': (720, 1280, 16, 0, 0.0),
+ 'adaptive': (720, 1280, 12, 4, 0.13),
+ 'review540': (540, 960, 12, 4, 0.13),
+}
 cuts=[
 (0,'grip','Flash forward to the boy bracing against the rule'),
 (90,'latch','Hall light creeps around the opening door'),

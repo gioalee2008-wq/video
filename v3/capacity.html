@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIDNIGHT Render Tests</title>
+<style>
+* {box-sizing:border-box}
+body {background:#090e14;color:#e8edf4;font:16px/1.5 system-ui;margin:0}
+main {margin:auto;max-width:760px;padding:32px 5% 60px}
+h1,h2,h3 {font-family:Georgia,serif;font-weight:normal}
+a {color:#e8c89d;text-underline-offset:.2em}
+video {display:block;width:100%;background:#000}
+ul {padding-left:1.3em}
+li {margin:.45rem 0}
+</style>
+</head>
+<body><main>
+<h1>MIDNIGHT render tests</h1>
+<p><a href="/">Episode checkpoint</a> · <a href="report.md">Measurements and recommendation</a></p>
+<h2>Native 720 × 1280 comparison</h2>
+<p>The original settings are on the left. The adaptive settings are on the right. The clip plays the village and bedside excerpts at 30 FPS.</p>
+<video loop controls playsinline preload="metadata" src="motion-baseline-vs-adaptive.mp4"></video>
+<h3>Open native PNGs</h3>
+<ul>
+<li>Village · <a href="baseline/lane/0288.png">Baseline</a> · <a href="adaptive/lane/0288.png">Adaptive</a> · <a href="review540/lane/0288.png">540 review</a></li>
+<li>Bedside · <a href="baseline/contact/0736.png">Baseline</a> · <a href="adaptive/contact/0736.png">Adaptive</a> · <a href="review540/contact/0736.png">540 review</a></li>
+<li>Creature face · <a href="baseline/mother/0861.png">Baseline</a> · <a href="adaptive/mother/0861.png">Adaptive</a></li>
+<li>Shadow reveal · <a href="baseline/shadow/1765.png">Baseline</a> · <a href="adaptive/shadow/1765.png">Adaptive</a></li>
+</ul>
+<h2>Native 540 × 960 review sample</h2>
+<video loop controls playsinline preload="metadata" src="motion-review540.mp4"></video>
+<p><a href="MIDNIGHT-render-checkpoint.zip">Download the render checkpoint</a></p>
+</main></body></html>

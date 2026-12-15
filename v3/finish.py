@@ -1,7 +1,7 @@
 """Check and index native PNGs. Export only if the entire timeline is available."""
 import csv,hashlib,json,sys,subprocess as sp,io
 from PIL import Image
-from plan import V,shots,offset
+from plan import CAPACITY_PRESETS,V,shots,offset
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def media(name):
     if name=='black':return 'Editorial cut'
@@ -11,17 +11,27 @@ def media(name):
     if offset(name)>=1260:return 'Sculta boy / locations.relative / landing'
     if name in ('footfall','contact'):return 'Bedroom Approach / Visitor / corrected grip'
     return 'Bedroom Approach / boy V2 / corrected grip / room'
-def valid(path,idx,name,local,key):
+def valid(path,idx,name,local,key,preset=None):
     try:
         d=json.loads(path.with_suffix('.json').read_text())
-        if (d['index'],d['local'],d['shot'],d['scene'],d['sha256'])!=(idx,local,name,key,sha(path)):return None
+        if (d['index'],d['shot'],d['scene'],d['sha256'])!=(idx,name,key,sha(path)):return None
+        if preset:
+            width,height,maximum,minimum,threshold=CAPACITY_PRESETS[preset]
+            spec=d['settings']
+            if d['preset']!=preset or (spec['resolution'],spec['spp'],spec['minimum'],spec['threshold'])!=([width,height],maximum,minimum,threshold):return None
+        else:
+            width,height=720,1280
+            if d['local']!=local:return None
         with Image.open(path) as im:
-            if im.size!=(720,1280) or im.mode!='RGB' or im.format!='PNG':return None
+            if im.size!=(width,height) or im.mode!='RGB' or im.format!='PNG':return None
             im.verify()
         return d
     except (OSError,ValueError,KeyError,SyntaxError):return None
 
-def index():
+def index(preset=None):
+    folder=V/'optimization'/preset if preset else V/'frames'
+    manifest_folder=folder if preset else V
+    manifest_folder.mkdir(parents=True,exist_ok=True)
     frames=[];rows=[];missing=0
     for j,(a,z,name,purpose) in enumerate(shots,1):
         path=V/'scenes'/(name+'.blend')
@@ -32,8 +42,8 @@ def index():
         total=0
         for i in range(a,z):
             local=i-offset(name)+1
-            img=V/'frames'/name/f'{i:04}.png'
-            item=valid(img,i,name,local,key) if name!='black' else None
+            img=folder/name/f'{i:04}.png'
+            item=valid(img,i,name,local,key,preset) if name!='black' else None
             if item:total+=1
             elif name!='black':missing+=1
             state='PNG' if item else ('CUT BLACK' if name=='black' else 'PENDING')
@@ -43,13 +53,15 @@ def index():
     assert [r[0] for r in frames]==list(range(1800))
     for file,header,data in [('shots','id first last scene purpose assets status PNGs scene_sha256',rows),
                              ('frames','index seconds scene local state path sha256',frames)]:
-        with (V/(file+'.csv')).open('w') as out:
+        with (manifest_folder/(file+'.csv')).open('w') as out:
             w=csv.writer(out);w.writerow(header.split());w.writerows(data)
     print('Native PNGs',1794-missing,'pending',missing,'editorial black',6,'scenes evaluated',sum(r[6]=='EVALUATED' for r in rows))
     return frames,missing
 
-def encode(frames,captioned):
-    out=V/('MIDNIGHT-review.mp4' if captioned else 'MIDNIGHT-clean.mp4')
+def encode(frames,captioned,preset=None):
+    folder=V/'optimization'/preset if preset else V
+    width,height=CAPACITY_PRESETS[preset][:2] if preset else (720,1280)
+    out=folder/('MIDNIGHT-review.mp4' if captioned else 'MIDNIGHT-clean.mp4')
     work=out.with_suffix('.pending.mp4')
     vf="scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
     if captioned:
@@ -59,7 +71,7 @@ def encode(frames,captioned):
          '-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-profile:v','high','-level','4.1',
          '-c:a','aac','-b:a','256k','-ar','48000','-movflags','+faststart',str(work)]
     black=io.BytesIO()
-    Image.new('RGB',(720,1280)).save(black,format='PNG')
+    Image.new('RGB',(width,height)).save(black,format='PNG')
     with sp.Popen(cmd,cwd=V,stdin=sp.PIPE) as proc:
         for i,_,name,_,state,path,digest in frames:
             data=black.getvalue() if state=='CUT BLACK' else (V/path).read_bytes()
@@ -69,12 +81,17 @@ def encode(frames,captioned):
         if proc.wait():raise RuntimeError(work)
     info=json.loads(sp.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(work)]))
     v,a=info['streams']
-    assert (v['width'],v['height'],v['nb_frames'],v['avg_frame_rate'],v['codec_name'],v['pix_fmt'])==(720,1280,'1800','30/1','h264','yuv420p')
+    assert (v['width'],v['height'],v['nb_frames'],v['avg_frame_rate'],v['codec_name'],v['pix_fmt'])==(width,height,'1800','30/1','h264','yuv420p')
     assert float(v['duration'])==60 and a['codec_name']=='aac' and abs(float(a['duration'])-60)<.001
     sp.run(['ffmpeg','-nostdin','-v','error','-xerror','-i',str(work),'-f','null','-'],check=True)
     work.replace(out)
 if __name__=='__main__':
-    frames,missing=index()
-    if 'export' in sys.argv:
+    options=set(sys.argv[1:])
+    presets=options & {'adaptive','review540'}
+    if len(presets)>1 or options-presets-{'export'}:
+        sys.exit('Usage: finish.py [adaptive|review540] [export]')
+    preset=next(iter(presets),None)
+    frames,missing=index(preset)
+    if 'export' in options:
         if missing:sys.exit('Incomplete picture. No export made.')
-        for captioned in [False,True]:encode(frames,captioned)
+        for captioned in [False,True]:encode(frames,captioned,preset)

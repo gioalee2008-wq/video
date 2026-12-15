@@ -7,6 +7,14 @@ from plan import V
 files=['MIDNIGHT-audio.m4a','MIDNIGHT-V3.zip','MIDNIGHT-stems.zip','shots.csv','frames.csv','audio/Dialogue.srt','audio/Dialogue_Timing.csv','report.md','frames/grip/0040.png','frames/mother/0861.png','frames/lane/0288.png','frames/contact/0736.png','frames/shadow/1765.png']
 assets={Path(f).name:V/f for f in files}
 assets['']=Path(__file__).with_name('review.html')
+optimization = V / 'optimization'
+assets['optimization/'] = Path(__file__).with_name('capacity.html')
+for filename in ('report.md', 'motion-baseline-vs-adaptive.mp4', 'motion-review540.mp4', 'MIDNIGHT-render-checkpoint.zip'):
+    assets['optimization/' + filename] = optimization / filename
+for preset in ('baseline', 'adaptive', 'review540'):
+    for shot, index in [('lane',288), ('contact',736), ('mother',861), ('shadow',1765)]:
+        path = f'{preset}/{shot}/{index:04}.png'
+        assets['optimization/' + path] = optimization / path
 class Preview(BaseHTTPRequestHandler):
     def do_HEAD(self):self.do_GET(False)
     def do_GET(self,send=True):
