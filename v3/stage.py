@@ -161,6 +161,10 @@ def dawn(name,a,n):
     shadow=name=='shadow'
     if shadow:
         ghost=father()
+        # Slide the caster away along the light rays so it cannot shade the visible face.
+        light=Vector((-1.15,-3,1.14))
+        ghost.rig.ob.location=light+1.22*(p.dad.rig.ob.location-light)
+        ghost.rig.ob.scale*=1.22
         for ob in p.dad.rig.ob.children_recursive:ob.visible_shadow=False
         for ob in ghost.rig.ob.children_recursive:
             ob.visible_camera=ob.visible_diffuse=ob.visible_glossy=ob.visible_transmission=False
@@ -168,7 +172,7 @@ def dawn(name,a,n):
         p.window.inputs['Strength'].default_value=.32
         s.world.node_tree.nodes['Background'].inputs[0].default_value=(.015,.018,.034,1)
         p.sun.data.size=.052
-        p.sun.location=(-1.3,-3,1.14)
+        p.sun.location=light
         p.sun.rotation_euler=(Vector((.2,.22,1.3))-p.sun.location).to_track_quat('-Z','Y').to_euler()
     for f in range(1,n+1):
         i=a+f-1
@@ -203,10 +207,12 @@ def dawn(name,a,n):
         if shadow:
             rise=ramp((t-57.61)/.99)
             tilt=ramp((t-58.48)/.58)
-            if rise:
-                pose.update(head_roll=34*tilt,arm_L=dict(target=(.205+.152*rise,-.046,.5+.72*rise),
-                            pole=(.73,0,.76),hand_dir=(.13,-.03,1)),grip_L=.2+.63*tilt)
+            pose.update(head_roll=34*tilt,grip_L=.25+.48*tilt)
             B.pose(ghost,pose)
+            # Sweep a continuous arc without crossing the elbow pole.
+            for part,angle in [('upper_arm.L',-118*rise),('forearm.L',-56*rise),('hand.L',12*tilt)]:
+                ghost.rig.fk(part,Quaternion((0,1,0),math.radians(angle)))
+            ghost.rig.apply()
             B.key(ghost,f)
         for lamp,w in [(p.sun,180 if shadow else 242-85*change),(p.fill,3 if shadow else 25-16*change),
                        (p.edge,6 if shadow else 112-83*change)]:

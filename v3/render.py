@@ -1,5 +1,5 @@
 from pathlib import Path
-import bpy as b,sys,time,resource,hashlib,json,os
+import bpy as b,sys,time,resource,hashlib,json,struct
 from mathutils import Vector
 P=Path(__file__).resolve().parents[2]
 V=P/'V3'
@@ -51,10 +51,13 @@ def batch(name,start,stop,offset):
  folder=V/'frames'/name;folder.mkdir(exist_ok=True)
  for i in range(start,stop):
   dest=folder/f'{i:04}.png';meta=dest.with_suffix('.json')
-  if dest.exists() and meta.exists():
-   d=json.loads(meta.read_text())
-   if d['scene']==key and d['sha256']==hashlib.sha256(dest.read_bytes()).hexdigest():continue
   f=i-offset+1
+  if dest.exists() and meta.exists():
+   try:
+    d=json.loads(meta.read_text())
+    png=dest.read_bytes()
+    if (d['scene'],d['shot'],d['index'],d['local'],d['sha256'])==(key,name,i,f,hashlib.sha256(png).hexdigest()) and png[16:24]==struct.pack('>II',720,1280):continue
+   except (ValueError,KeyError,TypeError):pass
   assert s.frame_start<=f<=s.frame_end
   t=time.monotonic();s.frame_set(f)
   tmp=dest.with_suffix('.pending.png');s.render.filepath=str(tmp)
@@ -65,4 +68,14 @@ def batch(name,start,stop,offset):
   meta.write_text(json.dumps(d));print(d,flush=True)
 if __name__=='__main__':
  if sys.argv[1]=='prepare':prepare()
- else:batch(sys.argv[1],*map(int,sys.argv[2:]))
+ else:
+  sys.path.insert(0,str(Path(__file__).resolve().parent))
+  from plan import shots,offset
+  for a,z,name,_ in shots:
+   if name=='black' or sys.argv[1] not in ('resume',name):continue
+   lo,hi=(a,z) if len(sys.argv)==2 else map(int,sys.argv[2:4])
+   assert a<=lo<hi<=z
+   batch(name,lo,hi,offset(name))
+   if sys.argv[1]!='resume':break
+  else:
+   if sys.argv[1]!='resume':sys.exit('Unknown shot')
