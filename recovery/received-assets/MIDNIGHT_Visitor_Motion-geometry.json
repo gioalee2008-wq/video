@@ -1,0 +1,140 @@
+{
+  "meshes": [
+    {
+      "name": "Visitor",
+      "vertices": 341388,
+      "triangles": 682860
+    },
+    {
+      "name": "D01",
+      "vertices": 282,
+      "triangles": 560
+    },
+    {
+      "name": "D02",
+      "vertices": 282,
+      "triangles": 560
+    },
+    {
+      "name": "D03",
+      "vertices": 282,
+      "triangles": 560
+    },
+    {
+      "name": "D04",
+      "vertices": 282,
+      "triangles": 560
+    },
+    {
+      "name": "D05",
+      "vertices": 282,
+      "triangles": 560
+    },
+    {
+      "name": "D06",
+      "vertices": 282,
+      "triangles": 560
+    },
+    {
+      "name": "D07",
+      "vertices": 282,
+      "triangles": 560
+    },
+    {
+      "name": "D08",
+      "vertices": 282,
+      "triangles": 560
+    },
+    {
+      "name": "D09",
+      "vertices": 282,
+      "triangles": 560
+    },
+    {
+      "name": "D10",
+      "vertices": 282,
+      "triangles": 560
+    },
+    {
+      "name": "Eye_L",
+      "vertices": 478,
+      "triangles": 952
+    },
+    {
+      "name": "Eye_R",
+      "vertices": 478,
+      "triangles": 952
+    },
+    {
+      "name": "U01",
+      "vertices": 282,
+      "triangles": 560
+    },
+    {
+      "name": "U02",
+      "vertices": 282,
+      "triangles": 560
+    },
+    {
+      "name": "U03",
+      "vertices": 282,
+      "triangles": 560
+    },
+    {
+      "name": "U04",
+      "vertices": 282,
+      "triangles": 560
+    },
+    {
+      "name": "U05",
+      "vertices": 282,
+      "triangles": 560
+    },
+    {
+      "name": "U06",
+      "vertices": 282,
+      "triangles": 560
+    },
+    {
+      "name": "U07",
+      "vertices": 282,
+      "triangles": 560
+    },
+    {
+      "name": "U08",
+      "vertices": 282,
+      "triangles": 560
+    },
+    {
+      "name": "U09",
+      "vertices": 282,
+      "triangles": 560
+    },
+    {
+      "name": "U10",
+      "vertices": 282,
+      "triangles": 560
+    },
+    {
+      "name": "U11",
+      "vertices": 282,
+      "triangles": 560
+    },
+    {
+      "name": "Studio floor",
+      "vertices": 4,
+      "triangles": 2
+    },
+    {
+      "name": "Corner return",
+      "vertices": 8,
+      "triangles": 12
+    }
+  ],
+  "curves": [
+    {
+      "name": "Wisps",
+      "splines": 155
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+00:00.850  blend            | Read blend: "/workspace/production/recovered-assets/MIDNIGHT_Blanket_Grip.blend"
+00:03.585  render           | Saved: '/workspace/production/recovered-assets/audit/MIDNIGHT_Blanket_Grip-recovery-preview.png'
+RENDER_PASS MIDNIGHT_Blanket_Grip 36 180 320
+00:03.703  blend            | Read blend: "/workspace/production/recovered-assets/MIDNIGHT_Visitor_Motion.blend"
+00:04.163  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+00:06.651  render           | Saved: '/workspace/production/recovered-assets/audit/MIDNIGHT_Visitor_Motion-recovery-preview.png'
+RENDER_PASS MIDNIGHT_Visitor_Motion 86 180 320

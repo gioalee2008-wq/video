@@ -1,121 +1,81 @@
 # MIDNIGHT takeover and recovery
 
-## Decision
+**BLOCKED — the approved exterior entrance and bedroom approach checkpoints are missing. The final dressed village Blender scene is also absent, though its reproducible source kit has been recovered. Episode integration has not started.**
 
-**BLOCKED — approved editable production checkpoints, final V3/Take 2 audio, and the authoritative 16-cue timing map must be transferred from the original environment.** Episode integration has not started.
+## Repository and current stage
 
-The user's detailed handoff and latest checkpoint remain the creative authority. Approvals in that handoff are user-reported; this audit does not independently verify the missing assets or their prior QA. This Cloud environment is the newly prepared toolchain environment, not the original production workspace.
+Repository: https://github.com/gioalee2008-wq/video. Active recovery branch: `codex/midnight-takeover-recovery`, originally checkpointed at `ac6667c4774a07a9745489f6d0709d27cd372af5`. Latest historical episode commit: `a1173d18c2dbd9930d7538d920e38da66a5b4cca`. No original branch or production file has been overwritten, deleted or force-pushed.
 
-## Repository and checkpoint
+The connected GitHub plugin confirmed repository access. Initial recovery inspected all three original branches, all 13 reachable commits, releases, pull requests and Actions artifacts. The old episode branch had 98 historical file paths, no editable model/Blender files and no newer approved dialogue. The default branch `claude/youthful-wright-3gc8rc` (`44c68fa`) and `codex/lean-workflow` (`e449b8b`) contain earlier work. There were no alternative release/PR/Actions checkpoints. Original evidence is in `recovery/history-inventory.json` and `private-checkpoints.json`. All eight private review endpoints returned HTTP 401; they were not retried for this transfer.
 
-- Repository: https://github.com/gioalee2008-wq/video
-- Connected GitHub plugin successfully inspected the repository and reported pull/push permission.
-- Latest relevant production commit: `a1173d18c2dbd9930d7538d920e38da66a5b4cca` — “Deliver fully rendered 60-second Midnight with approved captions and audio”.
-- Safe continuation branch: `codex/midnight-takeover-recovery`, created locally from that commit. No existing branch was overwritten, deleted, or force-pushed.
-- Local checkout: `/workspace/production/midnight`.
+User-confirmed latest completed stage: approved Take 2 creature dialogue integrated into the 60-second dialogue timeline. This transfer now provides that dialogue and several approved editable masters. Complete episode integration remains the next milestone, not a confirmed completed task. The current Cloud environment remains distinct from the original production environment.
 
-All three remote branches, all 13 reachable commits and all 98 unique historical file paths were inventoried. There are no tags, releases, pull requests, PR head refs, or Actions artifacts available as alternative checkpoints. No `.blend`, `.sculta`, `.glb`, `.gltf`, `.fbx`, `.obj`, or `.stl` exists anywhere in the reachable Git history. This cannot establish what exists on an inaccessible original machine or in deleted/unreachable history.
+## Received originals and preservation
 
-| Remote branch | Tip | Tracked files | Result |
-| --- | --- | ---: | --- |
-| `claude/youthful-wright-3gc8rc` (default) | `44c68fa2d92a0d23dea9a5fe639bf2a99838a165` | 71 | Older V2 look development and motion tests |
-| `codex/lean-workflow` | `e449b8b1d4b9117cdbfc432661d61763eb050721` | 76 | Lean instructions and RTK wrapper |
-| `codex/midnight-episode` | `a1173d18c2dbd9930d7538d920e38da66a5b4cca` | 98 | Older complete episode, source and exports |
+Seven user-uploaded originals were copied byte-for-byte into `/workspace/production/recovered-assets`. All original hashes were verified after copying and after inspection. ZIP CRC integrity and extraction path safety checks passed; originals were not edited. Extracted source/audio retain original archive-relative filenames. SHA-256 values, byte sizes and exact archive contents are in `recovery/received-assets/TRANSFER_MANIFEST.json`.
 
-Relevant earlier episode commits are `ee14528` (60-second animatic), `2a3e912` (opening/reveal restaging), and `cd3641f` (540×960 rendering checkpoint). None introduces the approved newer Sculta or ElevenLabs production assets.
+A verified, downloadable backup containing all seven originals plus that manifest is `/workspace/production/MIDNIGHT_Recovered_Checkpoint.zip` (50,652,470 bytes). SHA-256: `7a1f65e26ac80700c27f44c913eacd278d14faed623c027118c7997ef1e7c3b4`.
+
+The raw assets/audio remain in this workspace and the supplied attachments; they have not been published to the public GitHub repository. The Git recovery checkpoint stores inspection code and evidence. Download the backup to user-controlled storage for a portable copy; indefinite Cloud workspace retention is not assumed. Git LFS 3.6.1 is installed, but quota/server availability and a no-cost remote binary storage destination remain unverified. No render cache or credentials were committed.
 
 ## Required approved asset inventory
 
-MISSING means absent from accessible sources, not proven lost. UNTESTED means inspection cannot be completed. No missing original filename is invented below.
+VERIFIED means the stated checks passed, not blanket certification of creative quality or all possible poses. MISSING means absent from accessible transferred files, not proven lost. UNTESTED identifies work that remains to establish usability.
 
-| Required asset | Classification | Checkpoint / evidence |
+| Required asset | Status | Exact recovered file and evidence |
 | --- | --- | --- |
-| Approved Sculta boy geometry | MISSING | No Sculta source or mesh; rig checkpoint inaccessible |
-| Rigged Sculta boy / Character Acting System V2 | MISSING | `midnight-sculta-rig`; HTTP 401; old `v2/pipeline/boy.py`, `rig.py`, `face.py` are not substitutes |
-| Corrected approved blanket grip animation | MISSING | `midnight-blanket-grip`; HTTP 401; historical V2 wrist-fix commit is not the newer approved Sculta grip |
-| Approved Sculta monster geometry | MISSING | `midnight-monster-study`; HTTP 401; reported 696,524-triangle master not located |
-| Approved monster rig and motion controls | MISSING | `midnight-visitor-motion`; HTTP 401 |
-| Reconstructed Sculta village | MISSING | `midnight-village-study`; HTTP 401; approved reported 5,814 placements not located |
-| Cinematic exterior entrance | MISSING | `midnight-monster-entrance`; HTTP 401; required interval 6.000–12.067 seconds |
-| Reconstructed bedroom approach | MISSING | `midnight-bedroom-approach`; HTTP 401; required interval 23.233–25.067, cut at 24.200 seconds |
-| Approved V3 human dialogue | MISSING | No isolated recordings or updated mix; old Kokoro voices are different |
-| Approved Take 2 creature recordings / integrated dialogue | MISSING | `MIDNIGHT_Updated_Dialogue.zip` returned HTTP 401; response was an authorization page, not a valid audio archive |
-| Authoritative updated 16-cue timing map and subtitles | MISSING | Only old 31-cue SRT and 17-line Kokoro source map found |
-| Approved masters' textures, linked libraries, caches and action dependencies | UNTESTED | No approved scene can be opened to inspect them |
-| Completion of latest approved episode integration | UNTESTED | User confirms next milestone is integration; no newer integration checkpoint found |
+| Approved Sculta boy geometry and rig | VERIFIED | `Sculta_Boy_Rigged.blend` opens in bpy 5.3.1. Embedded mesh geometry, 20-bone `boy_rig`, two 11-bone hand rigs, 78 drivers, lid/mouth/brow shape keys. No missing file dependencies detected. Original Sculta boy source/export is not supplied, but the editable rigged geometry is present. |
+| Character Acting System V2 / facial controls | VERIFIED | Facial/hand controls present in boy file; grip file contains `Acting V2 • FaceAction`, facial drivers and shape keys. This is structural verification, not a completed dialogue lip-sync test. |
+| Corrected blanket grip animation | VERIFIED | `MIDNIGHT_Blanket_Grip.blend` opens; frames 1–72 at 24 FPS, boy/body/hand actions and 76 blanket shape keys. Sampled evaluated pose/mesh positions change. Native 180×320 frame-36 recovery render passed and was visually inspected. No full collision/contact regression was performed; the historical zero-intersection claim is not reasserted. |
+| Approved monster source and editable geometry | VERIFIED | `Monster_Source.zip`: `monster.sculta`, `Monster.glb`, `studio.py`, `render.py`, `verify.py`, QA documents and README. GLB imports as 78 mesh objects with materials and no missing external images. Final refined model exists in the rig files; the GLB is the pre-refinement multipart source. |
+| Approved monster rig | VERIFIED | `MIDNIGHT_Visitor_Rig.blend` opens; 57-bone `Visitor Rig`, editable geometry and hair. No missing file dependencies. No actions in this base rig file, as expected for a rig master. |
+| Monster motion controls and action | VERIFIED | `MIDNIGHT_Visitor_Motion.blend` opens; frames 1–172 at 20 FPS; visitor action has 9,269 keyframes, sampled bones and evaluated geometry change, hair has 155 curve splines. Native 180×320 frame-86 recovery render passed and was visually inspected. Extreme poses/hair collisions/continuous playback not comprehensively tested. |
+| Village source kit and placement snapshot | VERIFIED | `Village_Source.zip`: `Village.glb` imports as 47 meshes, 9 materials, no missing external images. `village.sculta`, `Village_Assembly.sculta`, `build.py`, `assembly.py`, `finish.py`, `sky.py`, `render.py`, `Night.png` and README present. Python source parses. Full staged scene has not been rebuilt or validated in this recovery. |
+| Final dressed approved village master | MISSING | Exact name from archive README: `MIDNIGHT_Village.blend`. Archive omits it. The supplied source offers a deterministic restoration path, but no restoration or redesigned model was generated. |
+| Approved cinematic exterior entrance | MISSING | No supplied entrance scene/action checkpoint for 6.000–12.067 s. Generic visitor motion study is not this integrated village shot. Original internal filename remains unknown. |
+| Approved reconstructed bedroom approach | MISSING | No supplied approach checkpoint for 23.233–25.067 s / cut 24.200 s. Blanket-grip test is not the approved footfall/bedpost-contact sequence. Original internal filename remains unknown. |
+| Approved V3 human dialogue | VERIFIED | `MIDNIGHT_Updated_Dialogue.zip` contains all 16 role clips, including George/T/Sarah/Brian labels in CSV. All clip durations and timing placements match the 60-second mix exactly. Voice identity is established by user provenance and CSV, not independent listening. |
+| Approved Take 2 creature dialogue | VERIFIED | `clips/06-creature.wav`, `07-creature.wav`, `16-creature.wav`; timing CSV labels Take 2, with final cue speed 1.17 and 58.440–59.470 s. Clips are sample-identical to their mix slots. Pitch preservation/voice identity not independently auditioned. Adam backups are not included; preserve them in the original environment. |
+| Authoritative timing and subtitles | VERIFIED | `Dialogue_Timing.csv`: 16 cues, all clips present. `Dialogue.srt`: 16 cues matching text and starts, with intentional 100 ms end holds beyond CSV clip ends. No timing changes made. |
+| Approved scenes' remaining integration dependencies | UNTESTED | Missing shot/village masters prevent complete linked-assets, physical-contact and scene continuity inspection. |
+| Complete 60-second approved visual integration | UNTESTED | No such updated checkpoint or preview supplied. |
 
-Each of the eight provided private checkpoint URLs was attempted once in this audit, returning HTTP 401. `recovery/private-checkpoints.json` records exact URLs and responses. No attempt was made to bypass authorization or repeatedly download them.
+## Actual Blender and audio checks
 
-## Recovered historical production files
+Four supplied `.blend` files opened with automatic script execution disabled. No missing file-image, sound, library, font, cache or movie-clip paths were detected by the audit. No embedded text scripts were present. This does not validate every custom driver expression or physics cache under all poses. Scene/object/action/driver/shape-key inventories and three-frame evaluated samples are in `recovery/received-assets/`.
 
-| Item | Classification | Actual verification |
-| --- | --- | --- |
-| `midnight/` episode source; `v2/pipeline/`, `v2/episodes/` | VERIFIED | Present; `night` and `locations` import with bpy 5.3.1. This verifies module availability, not scene production quality. |
-| `midnight/shoot.py`, `final.sh`, `edit.py` | VERIFIED | Source inspected. Final script requires BLENDER_PY and POST_PY; no production render was started. |
-| `midnight/out/midnight-final.mp4` | VERIFIED | ffprobe: 60.000 s, H.264 1080×1920, 1,800 encoded frames at 30 fps; AAC stereo 48 kHz. First three video frames decoded without error. Source documents native 540×960 upscaled output; native 1080p and continuous motion quality are not claimed. |
-| `midnight/out/midnight.mp4`, `midnight-270p.mp4` | VERIFIED | Historical preview files present; metadata measured for the former. Not a new integration. |
-| `midnight/out/sfx.m4a` | VERIFIED | 60.000 s AAC stereo 48 kHz; first second decoded. No subjective listening or full-track validation performed. |
-| `midnight/out/midnight.srt` | VERIFIED | 31 ordered cues, no overlaps, last cue ends 59.720 s. Wrong timing authority for current production. |
-| `midnight/out/script.md`, QC and V2 reports | VERIFIED | Historical reports inspected; their quality claims are not automatically accepted as new tests. |
-| Current approved production `.blend` open/dependency check | UNTESTED | No production `.blend` present; diagnostic scene passes separately below. |
+The boy and base visitor rig are static masters; they contain no actions. This is distinct from the animated grip and visitor-motion files. The grip scene also contains an older `creature_rig` (56 bones); use the approved visitor master when integrating rather than assuming every object in a test scene is the final design. Existing frame rates were preserved: grip 24 FPS; visitor motion 20 FPS. Integration must evaluate their animation in seconds at 30 FPS, not relabel source frame numbers. No retiming was performed.
 
-Hashes and metadata are in `recovery/media-inventory.json`. No visual/audio creative approval or physical iPhone playback is claimed by this recovery audit.
+Both recovery renders are native 180×320 at four CPU Cycles samples, intended only to check that the supplied scenes render. The grip render shows closed eyes, hands and blanket in frame; the visitor render shows the elongated creature in its motion-test set. These images are not final-quality episode output or new design approvals. Driver/dependency evaluation succeeded at the sampled frames, but continuous motion, full collision tests and final physical iPhone playback were not performed.
 
-## Local toolchain
+`Dialogue.wav`: 60.000 seconds, mono, 48 kHz, PCM 24-bit; peak approximately −3.35 dBFS. Reassembling all 16 original clips at CSV start sample positions reproduces the mix exactly, including silence. Every clip endpoint matches its CSV end. No voice generation, pitch processing, mixing or audio modification was performed. No listening, transcription or commercial licensing verification was performed.
 
-These tools were verified on this environment; no cross-account installation transfer is assumed.
+Sculta source lint executes but reports overlapping-contact findings: monster 139, village kit 935. These multipart source collections intentionally contain intersecting solids; a zero-exit lint run is not a clean final-body collision result. The original monster README explains that Blender refinement fuses body geometry. Existing archive QA documents are historical reports, not fresh test results.
 
-| Tool | Version / location | Verification |
-| --- | --- | --- |
-| Sculta | 0.4.7, `/workspace/.tools/sculta/sculta` | Native version execution; isolated strict diagnostic generation, watertightness, zero nonmanifold edges, GLB export and PNG rendering passed. |
-| Blender/bpy | 5.3.1, `/workspace/.tools/bpy531` | Diagnostic GLB import, dimensions/material/geometry, armature and weighted deformation, keyframes, CPU Cycles PNG, save/reopen passed. |
-| Blender fallback | 4.3.2, `/usr/bin/blender` | Version executed; prior toolchain compatibility test retained. Not replaced. |
-| Blender Agent Skills | 2.0.0, `/workspace/production/.agents/skills/blender-*` | Installed metadata read; official env_report executed and returned ok with 5.3.1. Specialist production actions remain untested on missing assets. |
-| Ponytail | v5.4.0, `/workspace/production/.agents/skills/ponytail` | Official tagged prompt read and applied; prompt skill has no executable activation test. |
-| RTK OSS | 1.3.0, `/workspace/.tools/rtk/rtk` | Version and actual condensed command execution passed; existing repo wrapper inspected and supplied the same verified binary locally. Original archive hash rechecked against retained official checksum. |
-| LEAN MODE | project instructions | Focused recovery applied; no modeling benchmark, new dialogue or approved-asset reconstruction. |
+## Toolchain and compatibility
 
-Retained official release archive SHA-256 values:
+Previously verified in this same environment: Sculta 0.4.7 at `/workspace/.tools/sculta/sculta`; bpy 5.3.1 in `/workspace/.tools/bpy531`; Blender Agent Skills 2.0.0 in `/workspace/production/.agents/skills`; Ponytail v5.4.0; RTK OSS 1.3.0; project LEAN MODE instructions. These are not assumed to transfer automatically between accounts.
 
-- RTK OSS: `e24a74d05cc66fe7e4eaa31421198314bbb68ad434570141808c58ee2bf4035a`.
-- Sculta: `6372c368ff2fd2c5525d400ef1746ea8765617c0c0f701809933027d6d107f29`.
+`source /workspace/.tools/activate.sh` enables manual RTK, Sculta and `run-bpy SCRIPT.py [args]`. Supplied scenes opened and rendered with this bpy runtime. `/usr/bin/blender` 4.3.2 remains fallback; no native Blender 5.3.1 desktop executable is installed. Automatic live RTK hook interception and GPU rendering remain unverified.
 
-Activate with `source /workspace/.tools/activate.sh`. `run-bpy SCRIPT.py [args]` runs the bpy runtime with its bundled Python modules; it is not a native Blender CLI. The skills' `run_in_blender.py` still selects the system fallback unless pointed to a real compatible Blender executable. Automatic RTK hook interception in the current host is unverified; manual execution works and raw commands / `rtk bypass` retain full diagnostics. No GPU render test performed.
+`/workspace/.tools/midnight-post` has verified historical editing/sound module imports and pinned OpenCV 5.1.0.95, SoundFile 0.14.0, NumPy 2.5.5 and Pillow 13.0.0. No Kokoro/ElevenLabs generation was installed or invoked for recovery. The older renderer's mono float WAV envelope parser is incompatible with treating this PCM_24 dialogue as a float WAV; update a working copy during integration, preserving approved samples. Do not regenerate audio with the old `midnight/voices.py`.
 
-## Compatibility and dependencies
+Archive renderer scripts include original-workspace skill-relative paths. In particular, `Monster_Source/render.py` imports `render_batch` from a location that differs here; resolve the installed specialist script path in a working copy before using it. No source scripts were silently rewritten or run to rebuild assets. Village sky regeneration would additionally require SciPy, but supplied `Night.png` avoids that dependency. Final village rendering/packing remains untested until its master is supplied or explicitly restored from the source.
 
-The historical renderer reads `v2/render/midnight/voices.wav` for facial controls; that file is absent. It expects mono 48 kHz float WAV and uses a simplistic envelope parser. Compatibility with approved transferred audio must be checked before use; do not regenerate it with the old voice script.
+The historical repository still contains older complete 60-second MP4s, old Kokoro source and 31-cue captions. These are preserved and must not replace transferred approved voices/models. Original audit metadata is in `recovery/media-inventory.json`.
 
-Also absent: `v2/render/midnight/mix.wav`, source/final PNG sequences, and the generated memorial texture `v2/render/midnight/portrait.png`. The latter is produced by the old scene builder; its absence is not evidence that the approved newer memorial texture can be recreated without checking the original checkpoint. No approved packed textures or linked asset libraries are available for inspection.
+## Remaining transfer / continuation gate
 
-Old Kokoro model dependencies `v2/render/kokoro-v1.0.int8.onnx` and `v2/render/voices-v1.0.bin`, plus Kokoro/ONNX packages, are absent. They are intentionally not installed: approved dialogue must be transferred, not regenerated. The approved 16-cue map must replace reliance on the old 17-line/31-caption timing before integration.
+Please transfer these existing original checkpoints:
 
-A separate post runtime was installed from official PyPI at `/workspace/.tools/midnight-post`; the historical `edit` and `sound` modules import successfully. Exact pins: OpenCV headless 5.1.0.95, NumPy 2.5.5, SoundFile 0.14.0 and Pillow 13.0.0, with transitive dependencies in `recovery/post-requirements.txt`. Results are in `recovery/post-runtime.txt`. No synthesis, encoding or production render was executed. Use its Python as POST_PY only after approved inputs are recovered. No approved media is modified by these checks.
+1. **`MIDNIGHT_Village.blend`**, packed or with its external dependencies. This exact filename is documented by `Village_Source/README.md`.
+2. Approved exterior entrance scene/action/camera checkpoint, 6.000–12.067 s, including synchronized crack cues if stored separately. Internal filename is unknown; ask original Codex to identify it rather than guess.
+3. Approved bedroom approach scene/action/camera checkpoint, 23.233–25.067 s with cut at 24.200 s, including footfall and fingertip-to-bedpost contact. Internal filename is unknown.
 
-## Required manual transfer
+The boy Sculta source/export, original static `MIDNIGHT_Monster.blend` named in the monster README, Adam backups and historical QA/approval references would improve archival completeness, but their absence does not invalidate the transferred rig geometry/audio. No need to resend the seven verified originals.
 
-Transfer the existing original checkpoint, preserving its filenames and relative paths:
+After remaining recovery: open the missing scenes, check all dependencies/actions, establish durable asset storage, then assess readiness. Do not start episode integration yet. After complete episode integration and a full review, interview the user about remaining visual/audio problems before final rendering.
 
-1. Approved boy Sculta source/export and rigged Blender master, Character Acting System V2, facial/hand controls and corrected blanket-grip actions.
-2. Approved monster Sculta source/export, rigged master, hair controls and approved motion actions.
-3. Approved village source/master and dependent materials/assets; exterior entrance and bedroom approach scene/action/camera checkpoints.
-4. **`MIDNIGHT_Updated_Dialogue.zip`**, plus any separate approved V3 recordings, Take 2 recordings, authoritative 16-cue map, updated subtitles and dialogue stems not included in it. Preserve Adam backups in the original archive.
-5. Associated scripts, textures, linked libraries, required caches, approval references and latest integration report/preview, if any.
+Additional spending: **$0**. ElevenLabs credits consumed: **0**. Original approvals and source files preserved.
 
-The internal filenames for items 1–3 and 5 are **unknown**: they are not in Git and the private checkpoint pages reject access. Exact filenames cannot truthfully be recovered here. Have the original Codex export a relative-path file manifest with SHA-256 hashes alongside the actual checkpoint files. This avoids guessing names or asking the user to locate each file manually. An existing complete recovery archive is preferable to preview-only videos.
-
-## Storage and safe continuation
-
-The original branches and all existing production media remain unchanged. This recovery branch records only the report and small evidence files. Diagnostic renders and scene files stay outside the repository; temporary render caches, credentials and API keys are not staged.
-
-Git LFS 3.6.1 is available, but there are no tracked LFS assets or `.gitattributes`. Broad `.blend` ignores and `v2/render/` ignores explain why editable work/intermediates can be absent; ignored approved masters must be explicitly preserved on transfer. Do not blindly add render caches. LFS server/quota availability is unverified, so no LFS upload or quota-consuming migration is attempted. Missing approved files have not acquired durable storage through this audit. Before readiness, obtain durable copies with dependency manifest/hashes and verify their storage/download path without authorizing charges.
-
-## Production stage and readiness
-
-User-confirmed stage: approved TAKE 2 creature voice was integrated into the complete 60-second dialogue timeline in the original environment. Full episode integration is next; its completion is not confirmed. The accessible repository is an older production stage and must not replace approved designs/voices.
-
-After recovery, open approved scenes, inspect external dependencies/actions, verify audio and authoritative timing, then assess integration readiness. After a full integrated review, interview the user about remaining visual/audio problems before final rendering.
-
-Additional spending: **$0**. ElevenLabs credits consumed: **0**. No episode integration started.
-
-**BLOCKED — transfer the approved editable character/environment/scene checkpoints and dependencies, final V3/Take 2 dialogue with the authoritative 16-cue timing map/subtitles, then verify opening/dependencies and durable storage.**
+**BLOCKED — recover the final village master and the approved exterior entrance/bedroom approach checkpoints, then verify their dependencies and preserve a durable copy.**

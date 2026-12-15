@@ -1,0 +1,16 @@
+[
+  {
+    "file": "Monster_Source/Monster.glb",
+    "imported": true,
+    "meshes": 78,
+    "materials": 3,
+    "external_images": []
+  },
+  {
+    "file": "Village_Source/Village.glb",
+    "imported": true,
+    "meshes": 47,
+    "materials": 9,
+    "external_images": []
+  }
+]

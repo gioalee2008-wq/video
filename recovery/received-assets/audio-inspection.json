@@ -1,0 +1,239 @@
+{
+  "csv_literal_crlf": 0,
+  "csv_cues": 16,
+  "audio": [
+    {
+      "file": "Dialogue.wav",
+      "duration": 60.0,
+      "rate": 48000,
+      "channels": 1,
+      "sample_width": 3
+    },
+    {
+      "file": "clips/01-narrator.wav",
+      "duration": 2.46,
+      "rate": 48000,
+      "channels": 1,
+      "sample_width": 3
+    },
+    {
+      "file": "clips/02-narrator.wav",
+      "duration": 2.13,
+      "rate": 48000,
+      "channels": 1,
+      "sample_width": 3
+    },
+    {
+      "file": "clips/03-narrator.wav",
+      "duration": 3.038,
+      "rate": 48000,
+      "channels": 1,
+      "sample_width": 3
+    },
+    {
+      "file": "clips/04-narrator.wav",
+      "duration": 2.23,
+      "rate": 48000,
+      "channels": 1,
+      "sample_width": 3
+    },
+    {
+      "file": "clips/05-narrator.wav",
+      "duration": 3.27,
+      "rate": 48000,
+      "channels": 1,
+      "sample_width": 3
+    },
+    {
+      "file": "clips/06-creature.wav",
+      "duration": 0.92,
+      "rate": 48000,
+      "channels": 1,
+      "sample_width": 3
+    },
+    {
+      "file": "clips/07-creature.wav",
+      "duration": 0.91,
+      "rate": 48000,
+      "channels": 1,
+      "sample_width": 3
+    },
+    {
+      "file": "clips/08-mother.wav",
+      "duration": 2.24,
+      "rate": 48000,
+      "channels": 1,
+      "sample_width": 3
+    },
+    {
+      "file": "clips/09-mother.wav",
+      "duration": 1.09,
+      "rate": 48000,
+      "channels": 1,
+      "sample_width": 3
+    },
+    {
+      "file": "clips/10-narrator.wav",
+      "duration": 2.37,
+      "rate": 48000,
+      "channels": 1,
+      "sample_width": 3
+    },
+    {
+      "file": "clips/11-boy.wav",
+      "duration": 2.72,
+      "rate": 48000,
+      "channels": 1,
+      "sample_width": 3
+    },
+    {
+      "file": "clips/12-father.wav",
+      "duration": 1.27,
+      "rate": 48000,
+      "channels": 1,
+      "sample_width": 3
+    },
+    {
+      "file": "clips/13-boy.wav",
+      "duration": 1.09,
+      "rate": 48000,
+      "channels": 1,
+      "sample_width": 3
+    },
+    {
+      "file": "clips/14-father.wav",
+      "duration": 2.09,
+      "rate": 48000,
+      "channels": 1,
+      "sample_width": 3
+    },
+    {
+      "file": "clips/15-father.wav",
+      "duration": 2.78,
+      "rate": 48000,
+      "channels": 1,
+      "sample_width": 3
+    },
+    {
+      "file": "clips/16-creature.wav",
+      "duration": 1.03,
+      "rate": 48000,
+      "channels": 1,
+      "sample_width": 3
+    }
+  ],
+  "cue_checks": [
+    {
+      "cue": "1",
+      "file_exists": true,
+      "start": 0.105,
+      "end": 2.565,
+      "voice": "George"
+    },
+    {
+      "cue": "2",
+      "file_exists": true,
+      "start": 3.17,
+      "end": 5.3,
+      "voice": "George"
+    },
+    {
+      "cue": "3",
+      "file_exists": true,
+      "start": 6.07,
+      "end": 9.108,
+      "voice": "George"
+    },
+    {
+      "cue": "4",
+      "file_exists": true,
+      "start": 9.57,
+      "end": 11.8,
+      "voice": "George"
+    },
+    {
+      "cue": "5",
+      "file_exists": true,
+      "start": 12.64,
+      "end": 15.91,
+      "voice": "George"
+    },
+    {
+      "cue": "6",
+      "file_exists": true,
+      "start": 21.99,
+      "end": 22.91,
+      "voice": "MIDNIGHT Creature Take 2"
+    },
+    {
+      "cue": "7",
+      "file_exists": true,
+      "start": 24.98,
+      "end": 25.89,
+      "voice": "MIDNIGHT Creature Take 2"
+    },
+    {
+      "cue": "8",
+      "file_exists": true,
+      "start": 27.94,
+      "end": 30.18,
+      "voice": "Sarah"
+    },
+    {
+      "cue": "9",
+      "file_exists": true,
+      "start": 31.58,
+      "end": 32.67,
+      "voice": "Sarah"
+    },
+    {
+      "cue": "10",
+      "file_exists": true,
+      "start": 36.28,
+      "end": 38.65,
+      "voice": "George"
+    },
+    {
+      "cue": "11",
+      "file_exists": true,
+      "start": 42.95,
+      "end": 45.67,
+      "voice": "T"
+    },
+    {
+      "cue": "12",
+      "file_exists": true,
+      "start": 45.91,
+      "end": 47.18,
+      "voice": "Brian"
+    },
+    {
+      "cue": "13",
+      "file_exists": true,
+      "start": 47.97,
+      "end": 49.06,
+      "voice": "T"
+    },
+    {
+      "cue": "14",
+      "file_exists": true,
+      "start": 49.5,
+      "end": 51.59,
+      "voice": "Brian"
+    },
+    {
+      "cue": "15",
+      "file_exists": true,
+      "start": 53.19,
+      "end": 55.97,
+      "voice": "Brian"
+    },
+    {
+      "cue": "16",
+      "file_exists": true,
+      "start": 58.44,
+      "end": 59.47,
+      "voice": "MIDNIGHT Creature Take 2"
+    }
+  ]
+}

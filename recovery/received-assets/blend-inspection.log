@@ -1,0 +1,8 @@
+00:00.734  blend            | Read blend: "/workspace/production/recovered-assets/MIDNIGHT_Blanket_Grip.blend"
+OPEN_PASS MIDNIGHT_Blanket_Grip.blend objects 347 arms [('boy_rig', 20), ('creature_rig', 56), ('Finger deformation • L', 11), ('Finger deformation • R', 11)] actions [('Acting V2 • FaceAction', 2304), ('blanketAction', 432), ('boy_rigAction', 10512), ('cam_squeezeAction', 504), ('fpiv1.L0Action', 216), ('fpiv1.L1Action', 216), ('fpiv1.L2Action', 216), ('fpiv1.L3Action', 216), ('fpiv1.R0Action', 216), ('fpiv1.R1Action', 216), ('fpiv1.R2Action', 216), ('fpiv1.R3Action', 216), ('fpiv2.L0Action', 216), ('fpiv2.L1Action', 216), ('fpiv2.L2Action', 216), ('fpiv2.L3Action', 216), ('fpiv2.R0Action', 216), ('fpiv2.R1Action', 216), ('fpiv2.R2Action', 216), ('fpiv2.R3Action', 216), ('hand_root.LAction', 288), ('hand_root.RAction', 288), ('tpiv1.LAction', 216), ('tpiv1.RAction', 216), ('tpiv2.LAction', 216), ('tpiv2.RAction', 216), ('trimAction', 216)] missing []
+00:04.852  blend            | Read blend: "/workspace/production/recovered-assets/MIDNIGHT_Visitor_Motion.blend"
+OPEN_PASS MIDNIGHT_Visitor_Motion.blend objects 46 arms [('Visitor Rig', 57)] actions [('Knuckle edgeAction', 4), ('Visitor | Stillness, passage, attention', 9269)] missing []
+00:05.317  blend            | Read blend: "/workspace/production/recovered-assets/MIDNIGHT_Visitor_Rig.blend"
+OPEN_PASS MIDNIGHT_Visitor_Rig.blend objects 40 arms [('Visitor Rig', 57)] actions [] missing []
+00:05.630  blend            | Read blend: "/workspace/production/recovered-assets/Sculta_Boy_Rigged.blend"
+OPEN_PASS Sculta_Boy_Rigged.blend objects 104 arms [('boy_rig', 20), ('Finger deformation • L', 11), ('Finger deformation • R', 11)] actions [] missing []

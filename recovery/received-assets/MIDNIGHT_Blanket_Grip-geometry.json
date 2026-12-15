@@ -1,0 +1,1470 @@
+{
+  "meshes": [
+    {
+      "name": "floor",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "ceiling",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "wall_back",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "wall_left",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "wall_right_a",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "wall_right_b",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "wall_right_c",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "wall_front_a",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "wall_front_b",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "wall_front_c",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "wall_front_d",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "base_back",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "base_left",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "base_right1",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "base_right2",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "base_front1",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "base_front2",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "crown_back",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "crown_front",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "win_sill",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "win_apron",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "win_case_l",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "win_case_r",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "win_case_t",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "win_mull_v",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "win_mull_h",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "win_sash_l",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "win_sash_r",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "win_sash_t",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "win_sash_b",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "win_glass",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "curtain_L",
+      "vertices": 1200,
+      "triangles": 2262
+    },
+    {
+      "name": "curtain_R",
+      "vertices": 1200,
+      "triangles": 2262
+    },
+    {
+      "name": "curtain_rod",
+      "vertices": 26,
+      "triangles": 48
+    },
+    {
+      "name": "finial",
+      "vertices": 176,
+      "triangles": 320
+    },
+    {
+      "name": "finial.001",
+      "vertices": 176,
+      "triangles": 320
+    },
+    {
+      "name": "sky",
+      "vertices": 98,
+      "triangles": 192
+    },
+    {
+      "name": "moon",
+      "vertices": 408,
+      "triangles": 768
+    },
+    {
+      "name": "moon_halo",
+      "vertices": 408,
+      "triangles": 768
+    },
+    {
+      "name": "tree",
+      "vertices": 15198,
+      "triangles": 29204
+    },
+    {
+      "name": "door_case_a",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "door_case_b",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "door_case_t",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "door",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "door_panel",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "door_panel.001",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "door_panel.002",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "door_panel.003",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "door_knob",
+      "vertices": 176,
+      "triangles": 320
+    },
+    {
+      "name": "hall_wall",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "hall_ceiling",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "hall_floor",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "rug",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "shelf",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "toy_block",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "toy_block.001",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "toy_block.002",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "teddy_body",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "teddy_head",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "teddy_ear",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "teddy_arm",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "teddy_eye",
+      "vertices": 108,
+      "triangles": 192
+    },
+    {
+      "name": "teddy_ear.001",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "teddy_arm.001",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "teddy_eye.001",
+      "vertices": 108,
+      "triangles": 192
+    },
+    {
+      "name": "post_head",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "post_foot",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "finial.002",
+      "vertices": 176,
+      "triangles": 320
+    },
+    {
+      "name": "finial.003",
+      "vertices": 176,
+      "triangles": 320
+    },
+    {
+      "name": "post_head.001",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "post_foot.001",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "finial.004",
+      "vertices": 176,
+      "triangles": 320
+    },
+    {
+      "name": "finial.005",
+      "vertices": 176,
+      "triangles": 320
+    },
+    {
+      "name": "head_top",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "head_bot",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "head_slat",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "head_slat.001",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "head_slat.002",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "head_slat.003",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "head_slat.004",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "head_slat.005",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "head_slat.006",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "head_slat.007",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "head_slat.008",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "foot_top",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "foot_panel",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "rail",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "rail.001",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "mattress",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "pillow",
+      "vertices": 2112,
+      "triangles": 4096
+    },
+    {
+      "name": "blanket",
+      "vertices": 14400,
+      "triangles": 28322
+    },
+    {
+      "name": "ns_body",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "ns_top",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "ns_drawer",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "ns_knob",
+      "vertices": 108,
+      "triangles": 192
+    },
+    {
+      "name": "ns_leg",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "ns_leg.001",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "ns_leg.002",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "ns_leg.003",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "lamp_base",
+      "vertices": 290,
+      "triangles": 576
+    },
+    {
+      "name": "lampshade",
+      "vertices": 80,
+      "triangles": 80
+    },
+    {
+      "name": "bulb",
+      "vertices": 208,
+      "triangles": 384
+    },
+    {
+      "name": "clock_body",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "clock_face",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit_ghost",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit_ghost.001",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit.001",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit_ghost.002",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit.002",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit_ghost.003",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit.003",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit_ghost.004",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit.004",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit_ghost.005",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit.005",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit_ghost.006",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit.006",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit_ghost.007",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit.007",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit_ghost.008",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit.008",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit_ghost.009",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit.009",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit_ghost.010",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit.010",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit_ghost.011",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit.011",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit_ghost.012",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit.012",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit_ghost.013",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit.013",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit_ghost.014",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit.014",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit_ghost.015",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit.015",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit_ghost.016",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit.016",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit_ghost.017",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit.017",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit_ghost.018",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit.018",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit_ghost.019",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit.019",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit_ghost.020",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit.020",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit_ghost.021",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit.021",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit_ghost.022",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit.022",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit_ghost.023",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit.023",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit_ghost.024",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit.024",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit_ghost.025",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit.025",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit_ghost.026",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit.026",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit_ghost.027",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit.027",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit_colon",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "digit_colon.001",
+      "vertices": 866,
+      "triangles": 1728
+    },
+    {
+      "name": "poster_space",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "poster_space_frame",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "poster_game",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "poster_game_frame",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "book",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "book.001",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "book.002",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "book.003",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "book.004",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "book.005",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "book.006",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "book.007",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "book.008",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "backpack",
+      "vertices": 602,
+      "triangles": 1200
+    },
+    {
+      "name": "backpack_pocket",
+      "vertices": 386,
+      "triangles": 768
+    },
+    {
+      "name": "sneaker",
+      "vertices": 386,
+      "triangles": 768
+    },
+    {
+      "name": "sneaker_sole",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "sneaker.001",
+      "vertices": 386,
+      "triangles": 768
+    },
+    {
+      "name": "sneaker_sole.001",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "controller",
+      "vertices": 386,
+      "triangles": 768
+    },
+    {
+      "name": "creature_body",
+      "vertices": 15200,
+      "triangles": 30448
+    },
+    {
+      "name": "creature_skull",
+      "vertices": 2466,
+      "triangles": 3348
+    },
+    {
+      "name": "creature_jaw",
+      "vertices": 2466,
+      "triangles": 1580
+    },
+    {
+      "name": "creature_mouth_cavity",
+      "vertices": 360,
+      "triangles": 672
+    },
+    {
+      "name": "creature_eye",
+      "vertices": 176,
+      "triangles": 320
+    },
+    {
+      "name": "creature_eye.001",
+      "vertices": 176,
+      "triangles": 320
+    },
+    {
+      "name": "creature_tooth",
+      "vertices": 14,
+      "triangles": 24
+    },
+    {
+      "name": "creature_tooth.001",
+      "vertices": 14,
+      "triangles": 24
+    },
+    {
+      "name": "creature_tooth.002",
+      "vertices": 14,
+      "triangles": 24
+    },
+    {
+      "name": "creature_tooth.003",
+      "vertices": 14,
+      "triangles": 24
+    },
+    {
+      "name": "creature_tooth.004",
+      "vertices": 14,
+      "triangles": 24
+    },
+    {
+      "name": "creature_tooth.005",
+      "vertices": 14,
+      "triangles": 24
+    },
+    {
+      "name": "creature_tooth.006",
+      "vertices": 14,
+      "triangles": 24
+    },
+    {
+      "name": "nail",
+      "vertices": 18,
+      "triangles": 32
+    },
+    {
+      "name": "nail.001",
+      "vertices": 18,
+      "triangles": 32
+    },
+    {
+      "name": "nail.002",
+      "vertices": 18,
+      "triangles": 32
+    },
+    {
+      "name": "nail.003",
+      "vertices": 18,
+      "triangles": 32
+    },
+    {
+      "name": "nail.004",
+      "vertices": 18,
+      "triangles": 32
+    },
+    {
+      "name": "nail.005",
+      "vertices": 18,
+      "triangles": 32
+    },
+    {
+      "name": "nail.006",
+      "vertices": 18,
+      "triangles": 32
+    },
+    {
+      "name": "nail.007",
+      "vertices": 18,
+      "triangles": 32
+    },
+    {
+      "name": "rib arch",
+      "vertices": 86,
+      "triangles": 168
+    },
+    {
+      "name": "rib arch.001",
+      "vertices": 86,
+      "triangles": 168
+    },
+    {
+      "name": "rib arch.002",
+      "vertices": 86,
+      "triangles": 168
+    },
+    {
+      "name": "rib arch.003",
+      "vertices": 86,
+      "triangles": 168
+    },
+    {
+      "name": "rib arch.004",
+      "vertices": 86,
+      "triangles": 168
+    },
+    {
+      "name": "rib arch.005",
+      "vertices": 86,
+      "triangles": 168
+    },
+    {
+      "name": "rib arch.006",
+      "vertices": 86,
+      "triangles": 168
+    },
+    {
+      "name": "rib arch.007",
+      "vertices": 86,
+      "triangles": 168
+    },
+    {
+      "name": "rib arch.008",
+      "vertices": 86,
+      "triangles": 168
+    },
+    {
+      "name": "rib arch.009",
+      "vertices": 86,
+      "triangles": 168
+    },
+    {
+      "name": "sternal keel",
+      "vertices": 50,
+      "triangles": 96
+    },
+    {
+      "name": "nape",
+      "vertices": 38,
+      "triangles": 72
+    },
+    {
+      "name": "hollow skull",
+      "vertices": 4672,
+      "triangles": 9178
+    },
+    {
+      "name": "stare",
+      "vertices": 1000,
+      "triangles": 1920
+    },
+    {
+      "name": "stare.001",
+      "vertices": 1000,
+      "triangles": 1920
+    },
+    {
+      "name": "incisor",
+      "vertices": 50,
+      "triangles": 96
+    },
+    {
+      "name": "incisor.001",
+      "vertices": 50,
+      "triangles": 96
+    },
+    {
+      "name": "incisor.002",
+      "vertices": 50,
+      "triangles": 96
+    },
+    {
+      "name": "incisor.003",
+      "vertices": 50,
+      "triangles": 96
+    },
+    {
+      "name": "incisor.004",
+      "vertices": 50,
+      "triangles": 96
+    },
+    {
+      "name": "incisor.005",
+      "vertices": 50,
+      "triangles": 96
+    },
+    {
+      "name": "trim",
+      "vertices": 218,
+      "triangles": 432
+    },
+    {
+      "name": "Eye aperture \u2022 L",
+      "vertices": 78,
+      "triangles": 76
+    },
+    {
+      "name": "Eye aperture \u2022 R",
+      "vertices": 78,
+      "triangles": 76
+    },
+    {
+      "name": "Wing_R",
+      "vertices": 1442,
+      "triangles": 2880
+    },
+    {
+      "name": "Wing_L",
+      "vertices": 1442,
+      "triangles": 2880
+    },
+    {
+      "name": "Waist",
+      "vertices": 362,
+      "triangles": 720
+    },
+    {
+      "name": "Toe_R",
+      "vertices": 442,
+      "triangles": 880
+    },
+    {
+      "name": "Toe_L",
+      "vertices": 442,
+      "triangles": 880
+    },
+    {
+      "name": "Temple_R",
+      "vertices": 1762,
+      "triangles": 3520
+    },
+    {
+      "name": "Temple_L",
+      "vertices": 1762,
+      "triangles": 3520
+    },
+    {
+      "name": "Sweep_R",
+      "vertices": 1442,
+      "triangles": 2880
+    },
+    {
+      "name": "Sweep_L",
+      "vertices": 1762,
+      "triangles": 3520
+    },
+    {
+      "name": "String_R",
+      "vertices": 300,
+      "triangles": 596
+    },
+    {
+      "name": "String_L",
+      "vertices": 300,
+      "triangles": 596
+    },
+    {
+      "name": "Spur",
+      "vertices": 1442,
+      "triangles": 2880
+    },
+    {
+      "name": "Sole_R",
+      "vertices": 442,
+      "triangles": 880
+    },
+    {
+      "name": "Sole_L",
+      "vertices": 442,
+      "triangles": 880
+    },
+    {
+      "name": "Sneaker_R",
+      "vertices": 442,
+      "triangles": 880
+    },
+    {
+      "name": "Sneaker_L",
+      "vertices": 442,
+      "triangles": 880
+    },
+    {
+      "name": "Sleeve_R",
+      "vertices": 682,
+      "triangles": 1360
+    },
+    {
+      "name": "Sleeve_L",
+      "vertices": 682,
+      "triangles": 1360
+    },
+    {
+      "name": "Side_R",
+      "vertices": 1762,
+      "triangles": 3520
+    },
+    {
+      "name": "Side_L",
+      "vertices": 1762,
+      "triangles": 3520
+    },
+    {
+      "name": "Seat",
+      "vertices": 282,
+      "triangles": 560
+    },
+    {
+      "name": "Pocket",
+      "vertices": 522,
+      "triangles": 1040
+    },
+    {
+      "name": "Piping_R",
+      "vertices": 300,
+      "triangles": 596
+    },
+    {
+      "name": "Piping_L",
+      "vertices": 300,
+      "triangles": 596
+    },
+    {
+      "name": "Parting",
+      "vertices": 362,
+      "triangles": 720
+    },
+    {
+      "name": "Part",
+      "vertices": 1762,
+      "triangles": 3520
+    },
+    {
+      "name": "Outer_R",
+      "vertices": 1762,
+      "triangles": 3520
+    },
+    {
+      "name": "Outer_L",
+      "vertices": 1762,
+      "triangles": 3520
+    },
+    {
+      "name": "Neck",
+      "vertices": 64,
+      "triangles": 124
+    },
+    {
+      "name": "Nape",
+      "vertices": 1762,
+      "triangles": 3520
+    },
+    {
+      "name": "Mouth",
+      "vertices": 522,
+      "triangles": 1040
+    },
+    {
+      "name": "LowerLip",
+      "vertices": 300,
+      "triangles": 596
+    },
+    {
+      "name": "Lid_R",
+      "vertices": 442,
+      "triangles": 880
+    },
+    {
+      "name": "Lid_L",
+      "vertices": 442,
+      "triangles": 880
+    },
+    {
+      "name": "Leg_R",
+      "vertices": 442,
+      "triangles": 880
+    },
+    {
+      "name": "Leg_L",
+      "vertices": 442,
+      "triangles": 880
+    },
+    {
+      "name": "LaceLow_R",
+      "vertices": 300,
+      "triangles": 596
+    },
+    {
+      "name": "LaceLow_L",
+      "vertices": 300,
+      "triangles": 596
+    },
+    {
+      "name": "LaceHigh_R",
+      "vertices": 300,
+      "triangles": 596
+    },
+    {
+      "name": "LaceHigh_L",
+      "vertices": 300,
+      "triangles": 596
+    },
+    {
+      "name": "Knot_R",
+      "vertices": 362,
+      "triangles": 720
+    },
+    {
+      "name": "Knot_L",
+      "vertices": 362,
+      "triangles": 720
+    },
+    {
+      "name": "Kick_R",
+      "vertices": 1762,
+      "triangles": 3520
+    },
+    {
+      "name": "Kick_L",
+      "vertices": 1762,
+      "triangles": 3520
+    },
+    {
+      "name": "Jersey",
+      "vertices": 602,
+      "triangles": 1200
+    },
+    {
+      "name": "Inner_R",
+      "vertices": 1762,
+      "triangles": 3520
+    },
+    {
+      "name": "Inner_L",
+      "vertices": 1762,
+      "triangles": 3520
+    },
+    {
+      "name": "Hood",
+      "vertices": 522,
+      "triangles": 1040
+    },
+    {
+      "name": "Hem_R",
+      "vertices": 442,
+      "triangles": 880
+    },
+    {
+      "name": "Hem_L",
+      "vertices": 442,
+      "triangles": 880
+    },
+    {
+      "name": "Head",
+      "vertices": 3042,
+      "triangles": 6080
+    },
+    {
+      "name": "Hand_R",
+      "vertices": 19434,
+      "triangles": 38864
+    },
+    {
+      "name": "Hand_L",
+      "vertices": 19434,
+      "triangles": 38864
+    },
+    {
+      "name": "Fringe_R",
+      "vertices": 1442,
+      "triangles": 2880
+    },
+    {
+      "name": "Fringe_L",
+      "vertices": 1762,
+      "triangles": 3520
+    },
+    {
+      "name": "Flick_R",
+      "vertices": 1762,
+      "triangles": 3520
+    },
+    {
+      "name": "Flick_L",
+      "vertices": 1762,
+      "triangles": 3520
+    },
+    {
+      "name": "Cuff_R",
+      "vertices": 282,
+      "triangles": 560
+    },
+    {
+      "name": "Cuff_L",
+      "vertices": 282,
+      "triangles": 560
+    },
+    {
+      "name": "Crown",
+      "vertices": 1122,
+      "triangles": 2240
+    },
+    {
+      "name": "Cowlick",
+      "vertices": 1442,
+      "triangles": 2880
+    },
+    {
+      "name": "Collar_R",
+      "vertices": 396,
+      "triangles": 788
+    },
+    {
+      "name": "Collar_L",
+      "vertices": 396,
+      "triangles": 788
+    },
+    {
+      "name": "Cap",
+      "vertices": 3682,
+      "triangles": 7360
+    },
+    {
+      "name": "Brow_R",
+      "vertices": 442,
+      "triangles": 880
+    },
+    {
+      "name": "Brow_L",
+      "vertices": 442,
+      "triangles": 880
+    }
+  ],
+  "curves": []
+}

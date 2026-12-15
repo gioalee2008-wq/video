@@ -1,0 +1,156 @@
+{
+  "rate": 48000,
+  "duration": 60.0,
+  "channels": 1,
+  "subtype": "PCM_24",
+  "cues": 16,
+  "matches_clip_assembly_exactly": true,
+  "peak_dbfs": -3.3498208931610653,
+  "checks": [
+    {
+      "cue": 1,
+      "clip": "01-narrator.wav",
+      "start": 0.105,
+      "duration": 2.46,
+      "end_error_seconds": 0.0,
+      "exact_in_mix": true,
+      "nonzero_samples": 118078
+    },
+    {
+      "cue": 2,
+      "clip": "02-narrator.wav",
+      "start": 3.17,
+      "duration": 2.13,
+      "end_error_seconds": 0.0,
+      "exact_in_mix": true,
+      "nonzero_samples": 102237
+    },
+    {
+      "cue": 3,
+      "clip": "03-narrator.wav",
+      "start": 6.07,
+      "duration": 3.038,
+      "end_error_seconds": 0.0,
+      "exact_in_mix": true,
+      "nonzero_samples": 145816
+    },
+    {
+      "cue": 4,
+      "clip": "04-narrator.wav",
+      "start": 9.57,
+      "duration": 2.23,
+      "end_error_seconds": 0.0,
+      "exact_in_mix": true,
+      "nonzero_samples": 107035
+    },
+    {
+      "cue": 5,
+      "clip": "05-narrator.wav",
+      "start": 12.64,
+      "duration": 3.27,
+      "end_error_seconds": 0.0,
+      "exact_in_mix": true,
+      "nonzero_samples": 156954
+    },
+    {
+      "cue": 6,
+      "clip": "06-creature.wav",
+      "start": 21.99,
+      "duration": 0.92,
+      "end_error_seconds": 0.0,
+      "exact_in_mix": true,
+      "nonzero_samples": 41751
+    },
+    {
+      "cue": 7,
+      "clip": "07-creature.wav",
+      "start": 24.98,
+      "duration": 0.91,
+      "end_error_seconds": 0.0,
+      "exact_in_mix": true,
+      "nonzero_samples": 35952
+    },
+    {
+      "cue": 8,
+      "clip": "08-mother.wav",
+      "start": 27.94,
+      "duration": 2.24,
+      "end_error_seconds": 0.0,
+      "exact_in_mix": true,
+      "nonzero_samples": 107513
+    },
+    {
+      "cue": 9,
+      "clip": "09-mother.wav",
+      "start": 31.58,
+      "duration": 1.09,
+      "end_error_seconds": 0.0,
+      "exact_in_mix": true,
+      "nonzero_samples": 52317
+    },
+    {
+      "cue": 10,
+      "clip": "10-narrator.wav",
+      "start": 36.28,
+      "duration": 2.37,
+      "end_error_seconds": 0.0,
+      "exact_in_mix": true,
+      "nonzero_samples": 113758
+    },
+    {
+      "cue": 11,
+      "clip": "11-boy.wav",
+      "start": 42.95,
+      "duration": 2.72,
+      "end_error_seconds": 0.0,
+      "exact_in_mix": true,
+      "nonzero_samples": 130555
+    },
+    {
+      "cue": 12,
+      "clip": "12-father.wav",
+      "start": 45.91,
+      "duration": 1.27,
+      "end_error_seconds": 0.0,
+      "exact_in_mix": true,
+      "nonzero_samples": 60956
+    },
+    {
+      "cue": 13,
+      "clip": "13-boy.wav",
+      "start": 47.97,
+      "duration": 1.09,
+      "end_error_seconds": 0.0,
+      "exact_in_mix": true,
+      "nonzero_samples": 52318
+    },
+    {
+      "cue": 14,
+      "clip": "14-father.wav",
+      "start": 49.5,
+      "duration": 2.09,
+      "end_error_seconds": 0.0,
+      "exact_in_mix": true,
+      "nonzero_samples": 100314
+    },
+    {
+      "cue": 15,
+      "clip": "15-father.wav",
+      "start": 53.19,
+      "duration": 2.78,
+      "end_error_seconds": 0.0,
+      "exact_in_mix": true,
+      "nonzero_samples": 133438
+    },
+    {
+      "cue": 16,
+      "clip": "16-creature.wav",
+      "start": 58.44,
+      "duration": 1.03,
+      "end_error_seconds": 0.0,
+      "exact_in_mix": true,
+      "nonzero_samples": 49438
+    }
+  ],
+  "transcription_or_listening_performed": false
+}

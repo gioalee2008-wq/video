@@ -1,0 +1,195 @@
+[
+  {
+    "filename": "Monster_Source.zip",
+    "bytes": 735351,
+    "sha256": "3bd0b916332e6bfdfdc20f94df3e5bbb45718758ed764824c94ba6f1bffeab33",
+    "contents": [
+      {
+        "path": "Blender-QA.txt",
+        "bytes": 1956
+      },
+      {
+        "path": "Monster.glb",
+        "bytes": 1382212
+      },
+      {
+        "path": "README.md",
+        "bytes": 2444
+      },
+      {
+        "path": "Sculta-QA.txt",
+        "bytes": 9108
+      },
+      {
+        "path": "monster.sculta",
+        "bytes": 6730
+      },
+      {
+        "path": "render.py",
+        "bytes": 902
+      },
+      {
+        "path": "studio.py",
+        "bytes": 10390
+      },
+      {
+        "path": "verify.py",
+        "bytes": 4025
+      }
+    ]
+  },
+  {
+    "filename": "Sculta_Boy_Rigged.blend",
+    "bytes": 4035015,
+    "sha256": "7d601fe6e29342538c6ee4f0317ae74fce88362fdb5d1d800f641e6f764ca7ac"
+  },
+  {
+    "filename": "MIDNIGHT_Visitor_Motion.blend",
+    "bytes": 13447781,
+    "sha256": "fb602fe1c941b5fbd4bcf9c517b4bdcfa489909117c0b8270c63aa90ade9b47d"
+  },
+  {
+    "filename": "MIDNIGHT_Blanket_Grip.blend",
+    "bytes": 7863264,
+    "sha256": "d687e0f3d4f5ad3aab0540e8c5c31980ccbe049fe4006be09e8f59a7266012b7"
+  },
+  {
+    "filename": "MIDNIGHT_Visitor_Rig.blend",
+    "bytes": 13334757,
+    "sha256": "cb1e94b793c3b13080a8255bb23c864c6b7bb74d54cbf655ffe15a0aabadae46"
+  },
+  {
+    "filename": "MIDNIGHT_Updated_Dialogue.zip",
+    "bytes": 8479274,
+    "sha256": "517e653fd01c872d912e2131cbdc5265d7d1adedce0461b7a0ff2880f4033923",
+    "contents": [
+      {
+        "path": "Dialogue.wav",
+        "bytes": 8640044
+      },
+      {
+        "path": "Dialogue.srt",
+        "bytes": 980
+      },
+      {
+        "path": "Dialogue_Timing.csv",
+        "bytes": 1421
+      },
+      {
+        "path": "clips/",
+        "bytes": 0
+      },
+      {
+        "path": "clips/16-creature.wav",
+        "bytes": 148364
+      },
+      {
+        "path": "clips/09-mother.wav",
+        "bytes": 157004
+      },
+      {
+        "path": "clips/03-narrator.wav",
+        "bytes": 437516
+      },
+      {
+        "path": "clips/01-narrator.wav",
+        "bytes": 354284
+      },
+      {
+        "path": "clips/07-creature.wav",
+        "bytes": 131084
+      },
+      {
+        "path": "clips/10-narrator.wav",
+        "bytes": 341324
+      },
+      {
+        "path": "clips/05-narrator.wav",
+        "bytes": 470924
+      },
+      {
+        "path": "clips/08-mother.wav",
+        "bytes": 322604
+      },
+      {
+        "path": "clips/12-father.wav",
+        "bytes": 182924
+      },
+      {
+        "path": "clips/14-father.wav",
+        "bytes": 301004
+      },
+      {
+        "path": "clips/13-boy.wav",
+        "bytes": 157004
+      },
+      {
+        "path": "clips/04-narrator.wav",
+        "bytes": 321164
+      },
+      {
+        "path": "clips/15-father.wav",
+        "bytes": 400364
+      },
+      {
+        "path": "clips/02-narrator.wav",
+        "bytes": 306764
+      },
+      {
+        "path": "clips/11-boy.wav",
+        "bytes": 391724
+      },
+      {
+        "path": "clips/06-creature.wav",
+        "bytes": 132524
+      }
+    ]
+  },
+  {
+    "filename": "Village_Source.zip",
+    "bytes": 2751999,
+    "sha256": "34e904ee4905afcc3319371d41a2c3d57fd8b606322d355bb39099da996cd483",
+    "contents": [
+      {
+        "path": "README.md",
+        "bytes": 2599
+      },
+      {
+        "path": "assembly.py",
+        "bytes": 2381
+      },
+      {
+        "path": "build.py",
+        "bytes": 21726
+      },
+      {
+        "path": "finish.py",
+        "bytes": 5235
+      },
+      {
+        "path": "render.py",
+        "bytes": 1562
+      },
+      {
+        "path": "sky.py",
+        "bytes": 1269
+      },
+      {
+        "path": "village.sculta",
+        "bytes": 3831
+      },
+      {
+        "path": "Village_Assembly.sculta",
+        "bytes": 457062
+      },
+      {
+        "path": "Village.glb",
+        "bytes": 209168
+      },
+      {
+        "path": "Night.png",
+        "bytes": 2550250
+      }
+    ]
+  }
+]
