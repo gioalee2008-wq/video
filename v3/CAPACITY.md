@@ -11,12 +11,13 @@ source /workspace/.tools/activate.sh
 cd /workspace/production/midnight
 run-bpy v3/render_capacity.py adaptive lane 288 291
 run-bpy v3/render_capacity.py review540 contact 736 740
+run-bpy v3/render_capacity.py compositor_cpu lane 288 289
 /workspace/.tools/midnight-post/bin/python v3/capacity_evidence.py
 ```
 
 The bounds are global master frame indices, start inclusive and stop exclusive. Run one render process at a time on this machine. The script checks each saved frame against its scene hash, preset and PNG hash before skipping it. Use `--quiet` after the bounds when detailed Cycles kernel logs are unnecessary.
 
-Baseline uses fixed 16 samples at native 720 × 1280. The two trial presets use a 12-sample cap, four-sample adaptive minimum, 0.13 threshold and CPU compositor. The cameras, ray depth, denoising, shutter, lighting, assets and animation remain sourced from the scene copies. `adaptive` renders natively at 720 × 1280 and `review540` at 540 × 960. Both evaluate frame positions at 30 FPS. All settings and output hashes appear alongside the PNGs.
+Baseline uses fixed 16 samples at native 720 × 1280. The `compositor_cpu` probe keeps those samples and changes the compositor backend alone. The two trial presets use a 12-sample cap, four-sample adaptive minimum, 0.13 threshold and CPU compositor. The cameras, ray depth, denoising, shutter, lighting, assets and animation remain sourced from the scene copies. `adaptive` renders natively at 720 × 1280 and `review540` at 540 × 960. Both evaluate frame positions at 30 FPS. All settings and output hashes appear alongside the PNGs.
 
 ## After review approval
 
