@@ -1,0 +1,2 @@
+[vertical] /workspace/.tools/evidence/film-skills/midnight-final-vertical.mp4
+  ffmpeg -hide_banner -loglevel error -stats -y -i /workspace/production/midnight/midnight/out/midnight-final.mp4 -vf scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2 -c:v libx264 -crf 18 -c:a aac -b:a 192k -ar 48000 -movflags +faststart /workspace/.tools/evidence/film-skills/midnight-final-vertical.mp4

@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/iamaanahmad/agents-video-editing-skills",
+  "revision": "46b6dc3e4f8a5e2104d18ac13190d0d8a2fea932",
+  "package_version": "0.1.0",
+  "skills": [
+    "video-planning",
+    "ffmpeg-essentials",
+    "audio-mixing",
+    "captions-subtitles",
+    "vertical-shorts",
+    "platform-export"
+  ],
+  "license": "MIT",
+  "blender_skills_version": "2.0.0"
+}

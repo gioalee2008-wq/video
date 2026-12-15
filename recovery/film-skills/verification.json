@@ -1,0 +1,90 @@
+{
+  "captions_vertical_encode": {
+    "exit": 0,
+    "command": [
+      "ffmpeg",
+      "-nostdin",
+      "-v",
+      "error",
+      "-n",
+      "-i",
+      "/workspace/production/midnight/midnight/out/midnight-final.mp4",
+      "-t",
+      "0.3",
+      "-vf",
+      "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,subtitles=/workspace/production/recovered-assets/MIDNIGHT_Updated_Dialogue/Dialogue.srt",
+      "-r",
+      "30",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "ultrafast",
+      "-pix_fmt",
+      "yuv420p",
+      "-c:a",
+      "aac",
+      "-ar",
+      "48000",
+      "-movflags",
+      "+faststart",
+      "/workspace/.tools/evidence/film-skills/compatibility.mp4"
+    ],
+    "stderr": ""
+  },
+  "audio_filters": {
+    "exit": 0,
+    "command": [
+      "ffmpeg",
+      "-nostdin",
+      "-v",
+      "error",
+      "-t",
+      "1",
+      "-i",
+      "/workspace/production/recovered-assets/MIDNIGHT_Updated_Dialogue/Dialogue.wav",
+      "-t",
+      "1",
+      "-i",
+      "/workspace/production/midnight/midnight/out/sfx.m4a",
+      "-filter_complex",
+      "[0:a]asplit=2[vo][sc];[1:a]volume=0.1[bed];[bed][sc]sidechaincompress=threshold=0.04:ratio=8:attack=20:release=400[duck];[vo][duck]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]",
+      "-map",
+      "[a]",
+      "-f",
+      "null",
+      "-"
+    ],
+    "stderr": ""
+  },
+  "export_probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1080,
+        "height": 1920,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "30/1"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "format": {
+      "duration": "0.300000"
+    }
+  },
+  "installed_hashes": {
+    "video-planning/SKILL.md": "6c33dcc14c278968c01a040007346e6f44edc4b61fd12f56872aac48f0b4ca0a",
+    "ffmpeg-essentials/SKILL.md": "87057a21ea007b579359a935efbcef10c93f700ae98e1413c1e93853a646017d",
+    "audio-mixing/SKILL.md": "66acde6cb9897be5e2ac83adc50239bad3bbadfba9998a7cb10ff0af140aa809",
+    "captions-subtitles/SKILL.md": "f4a6cb4f0fedbb9e3a7a20f6d45ba7500be7cd32c50c1febef088c55bbe540f2",
+    "vertical-shorts/SKILL.md": "88ae5c254915dcc22c5d341d7b08e64046ea2f25f7ff6d2ab0ebfc0a58168996",
+    "platform-export/SKILL.md": "95e6a8c2a9a012ab0d33779ad8a296aa54670fa2ab29f7779d8962bb77fa51f8",
+    "platform-export/scripts/export_platforms.py": "708d9557f6d3cbbfe2535941f727b03ee14661cc48bb77d4af4692b58fe81819"
+  },
+  "approved_originals_unchanged": true
+}
