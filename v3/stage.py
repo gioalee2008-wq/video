@@ -107,10 +107,11 @@ def night(name,start,n):
     elif name=='mother':
         move(s,(.59,1.85,1.77),(1.045,.185,2.38),46,(.055,-.22,.015),(-.03,0,.021))
         L.light('Reflected moon',(.20,1.17,2.63),(1.04,.18,2.41),13,(.56,.71,1),.87)
+        L.light('Cool bounce from the bedding',(1.42,1.38,1.79),(1.04,.23,2.46),16,(.63,.74,1),1.0)
         bones=visitor.pose.bones
         rest={k:bones[k].rotation_quaternion.copy() for k in ('Head','Jaw','Neck','Crown left','Crown right','Crown rear','Breath')}
         for f in range(1,n+1):
-            strength=speech[start+f-1,0]
+            strength=np.dot(speech[start+f-2:start+f+1,0],[.24,.52,.24])
             bend=ramp((f-3)/23)
             tilt=ramp((f-45)/36)
             for k,q in rest.items():
