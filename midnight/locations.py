@@ -255,7 +255,7 @@ def relative(mother=False):
     return adult
 
 
-def snapshot(p):
+def snapshot(p, pose_child=B.pose, picture=WORK / "portrait.png"):
     mother = relative(True)
     mother.rig.ob.location = (0.108, 0, -0.02)
     mother.rig.ob.rotation_euler.z = -0.18
@@ -263,12 +263,12 @@ def snapshot(p):
     child = p.boy
     child.rig.ob.location = (-0.113, -0.21, 0.036)
     child.rig.ob.scale = (0.75,) * 3
-    B.pose(child, dict(head_roll=12, face=dict(mouth_smile=1, mouth_open=0.39, mouth_teeth=0.45)))
+    pose_child(child, dict(head_roll=12, face=dict(mouth_smile=1, mouth_open=0.39, mouth_teeth=0.45)))
     camera(p, (0, -1.76, 1.07), (0, -0.1, 1.018), 58)
     box((8, 0.18, 6), (0, 2, 1), M.principled("backdrop", (0.12, 0.36, 0.35))[0])
     light("portrait", (-0.7, -1, 2), (0, 0, 1), 55, (1, 0.78, 0.53), 1.1)
     light("ribbon", (0.5, 0.65, 2), (0, 0, 1), 115, (1, 0.61, 0.24), 0.7)
-    p.scene.render.filepath = str(WORK / "portrait.png")
+    p.scene.render.filepath = str(picture)
     bpy.ops.render.render(write_still=True)
     for obj in p.scene.objects:
         if obj.type != "CAMERA":
@@ -276,7 +276,7 @@ def snapshot(p):
 
     paper, nt, shader = M.principled("photograph", (0.6, 0.5, 0.4), 0.48)
     image = nt.nodes.new("ShaderNodeTexImage")
-    image.image = bpy.data.images.load(str(WORK / "portrait.png"))
+    image.image = bpy.data.images.load(str(picture))
     uv = nt.nodes.new("ShaderNodeTexCoord")
     sep = nt.nodes.new("ShaderNodeSeparateXYZ")
     xy = nt.nodes.new("ShaderNodeCombineXYZ")
@@ -332,6 +332,11 @@ def home(p):
     p.cr = C.build()
     mask(p.cr)
     p.hide_creature(True)
+    landing(p)
+    p.speech = voice_envelope()
+
+
+def landing(p):
     wood = M.wood("walnut", (0.085, 0.042, 0.02), (0.3, 0.13, 0.034))
     panel = M.principled("wainscot", (0.055, 0.12, 0.127))[0]
     wall = M.wallpaper("hall", (0.48, 0.36, 0.25), (0.42, 0.33, 0.22), (0.6, 0.54, 0.46))
@@ -358,7 +363,6 @@ def home(p):
     p.sun = light("morning", (-1.62, -2.67, 2.12), (0, 0.24, 1.2), 362, (1, 0.69, 0.39), 0.42)
     p.fill = light("fill", (1.5, -0.71, 2.01), (0, -0.35, 1.1), 38, (0.5, 0.71, 1), 1.7)
     p.edge = light("edge", (-0.55, 1.4, 2.47), (0, -0.3, 1.55), 155, (1, 0.76, 0.44), 0.68)
-    p.speech = voice_envelope()
 
 
 def run_to_dad(p, u, t):
