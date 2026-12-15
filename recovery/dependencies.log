@@ -1,0 +1,2 @@
+EPISODE_MODULE_IMPORT_PASS
+{"bpy": true, "bmesh": true, "numpy": true, "PIL": false, "cv2": false, "soundfile": false, "onnxruntime": false, "kokoro_onnx": false}

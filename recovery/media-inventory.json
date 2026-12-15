@@ -1,0 +1,86 @@
+{
+  "media": [
+    {
+      "path": "midnight/out/midnight-final.mp4",
+      "sha256": "730c9760d66aca662d4f49369e6c40102088387dc309f1bae0c81f6582885539",
+      "exit": 0,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1080,
+            "height": 1920,
+            "r_frame_rate": "30/1",
+            "nb_frames": "1800"
+          },
+          {
+            "codec_name": "aac",
+            "sample_rate": "48000",
+            "channels": 2,
+            "r_frame_rate": "0/0",
+            "nb_frames": "2814"
+          }
+        ],
+        "format": {
+          "duration": "60.000000"
+        }
+      }
+    },
+    {
+      "path": "midnight/out/midnight.mp4",
+      "sha256": "a00a08982a416b7270475882d8728df41b9e11954511e18cfc7bda7c43c623d4",
+      "exit": 0,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1080,
+            "height": 1920,
+            "r_frame_rate": "30/1",
+            "nb_frames": "1800"
+          },
+          {
+            "codec_name": "aac",
+            "sample_rate": "48000",
+            "channels": 2,
+            "r_frame_rate": "0/0",
+            "nb_frames": "2814"
+          }
+        ],
+        "format": {
+          "duration": "60.000000"
+        }
+      }
+    },
+    {
+      "path": "midnight/out/sfx.m4a",
+      "sha256": "093098943bdcf92f113529c164eddb634877d7d32c5dd2e93106cd0b09e4bbf0",
+      "exit": 0,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "aac",
+            "sample_rate": "48000",
+            "channels": 2,
+            "r_frame_rate": "0/0",
+            "nb_frames": "2814"
+          }
+        ],
+        "format": {
+          "duration": "60.000000"
+        }
+      }
+    }
+  ],
+  "srt": {
+    "path": "midnight/out/midnight.srt",
+    "cues": 31,
+    "last_end": 59.72
+  }
+}

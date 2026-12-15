@@ -1,0 +1,169 @@
+{
+  "commits": [
+    {
+      "sha": "a1173d18c2dbd9930d7538d920e38da66a5b4cca",
+      "commit": "2026-12-13T14:28:53Z Deliver fully rendered 60-second Midnight with approved captions and audio",
+      "files": 98
+    },
+    {
+      "sha": "cd3641f467dc910f615e54739cba235e24ecf28b",
+      "commit": "2026-12-13T10:47:09Z Checkpoint native 540\u00d7960 Midnight frames and preserve approved audio on export",
+      "files": 97
+    },
+    {
+      "sha": "2a3e912d9122fca1945c641a8687cf0c8d1a0352",
+      "commit": "2026-12-13T07:36:38Z Restage the Midnight opening and reveal with a new humanoid visitor",
+      "files": 96
+    },
+    {
+      "sha": "ee14528a6fecf78a834f3b2076a2af11d07a786d",
+      "commit": "2026-12-12T21:12:01Z Produce the complete 60-second Midnight animatic, sound and episode source",
+      "files": 96
+    },
+    {
+      "sha": "e449b8b1d4b9117cdbfc432661d61763eb050721",
+      "commit": "2026-12-12T20:26:52Z Add repository-local Codex lean workflow",
+      "files": 76
+    },
+    {
+      "sha": "44c68fa2d92a0d23dea9a5fe639bf2a99838a165",
+      "commit": "2026-12-09T22:12:50Z V2 milestone: motion test, native stills, V1 vs V2, performance and QC reports",
+      "files": 71
+    },
+    {
+      "sha": "9e38f6eef344f0a8b0dcea7963d92476dc976edf",
+      "commit": "2026-12-09T21:58:18Z V2 ep01: corrected 10 s animatic (captioned + clean)",
+      "files": 60
+    },
+    {
+      "sha": "d3f0c0b60871a796e834ebc76567f0e8e08fcc99",
+      "commit": "2026-12-09T21:49:16Z V2 ep01: fix wrist tremble scale, hands grip the blanket edge, staging and exposure fixes",
+      "files": 60
+    },
+    {
+      "sha": "2e54fb386e15d89dc1be239cf45923d19a466d90",
+      "commit": "2026-12-09T21:36:30Z V2: pipeline README (episode format) and CapCut voice-over guide",
+      "files": 54
+    },
+    {
+      "sha": "7864763613b31ccff2e2a1258926b5886298e598",
+      "commit": "2026-12-09T21:34:57Z V2: character/creature rigs, face rig, bedroom set, episode 01, SFX and encode tools",
+      "files": 52
+    },
+    {
+      "sha": "66eac00b891802e370634954e8f509ab61cde5fa",
+      "commit": "2026-12-09T20:59:20Z V2: render benchmark harness and progress log",
+      "files": 31
+    },
+    {
+      "sha": "44beecfd5b1142e54a74f1e169b4121d2e4338dc",
+      "commit": "2026-12-09T20:37:54Z Add low-resolution motion preview with synchronized soundtrack",
+      "files": 8
+    },
+    {
+      "sha": "2ffe9cc3895c8dde7985be9fab79a983b77ec46f",
+      "commit": "2026-12-09T20:30:49Z Add procedural horror benchmark source (Blender scene, synthesized audio, encoder)",
+      "files": 7
+    }
+  ],
+  "all_historical_paths": [
+    ".agents/.gitignore",
+    ".agents/rtk",
+    ".agents/skills/ponytail/LICENSE",
+    ".agents/skills/ponytail/SKILL.md",
+    ".gitignore",
+    "AGENTS.md",
+    "benchmark/PREVIEW_lowres.mp4",
+    "benchmark/README.md",
+    "benchmark/src/audio.py",
+    "benchmark/src/encode.py",
+    "benchmark/src/geo.py",
+    "benchmark/src/materials.py",
+    "benchmark/src/scene.py",
+    "midnight/README.md",
+    "midnight/cut.py",
+    "midnight/edit.py",
+    "midnight/final.sh",
+    "midnight/locations.py",
+    "midnight/night.py",
+    "midnight/out/QC.md",
+    "midnight/out/midnight-270p.mp4",
+    "midnight/out/midnight-final.mp4",
+    "midnight/out/midnight.mp4",
+    "midnight/out/midnight.srt",
+    "midnight/out/script.md",
+    "midnight/out/sfx.m4a",
+    "midnight/out/stills/memory.jpg",
+    "midnight/out/stills/shadow.jpg",
+    "midnight/out/stills/street.jpg",
+    "midnight/out/stills/turn.jpg",
+    "midnight/out/stills/watch.jpg",
+    "midnight/out/stills/whisper.jpg",
+    "midnight/shoot.py",
+    "midnight/sound.py",
+    "midnight/voices.py",
+    "v2/PROGRESS.md",
+    "v2/README.md",
+    "v2/bench/bench_render.py",
+    "v2/bench/motion_run1_timing.jsonl",
+    "v2/bench/out/cy100_4_ref/result.json",
+    "v2/bench/out/cy25_1_floor/result.json",
+    "v2/bench/out/cy25_4/result.json",
+    "v2/bench/out/cy375_4/result.json",
+    "v2/bench/out/cy50_2/result.json",
+    "v2/bench/out/cy50_4/result.json",
+    "v2/bench/out/cy50_4_dnBAL/result.json",
+    "v2/bench/out/cy50_4_dnFAST/result.json",
+    "v2/bench/out/cy50_4_dnNONE/result.json",
+    "v2/bench/out/cy50_4_pfFAST/result.json",
+    "v2/bench/out/cy50_4_rep/result.json",
+    "v2/bench/out/cy50_4blur/result.json",
+    "v2/bench/out/cy50_4full/result.json",
+    "v2/bench/out/cy50_8/result.json",
+    "v2/bench/out/cy67_4/result.json",
+    "v2/bench/out/ee50_1/result.json",
+    "v2/bench/out/ee50_16/result.json",
+    "v2/bench/out/ee50_4/result.json",
+    "v2/episodes/ep01_midnight.py",
+    "v2/out/LUMA.json",
+    "v2/out/LUMA.md",
+    "v2/out/PERFORMANCE.md",
+    "v2/out/QC_REPORT.md",
+    "v2/out/VOICEOVER_CAPCUT.md",
+    "v2/out/compare/V1_vs_V2.jpg",
+    "v2/out/ep01_animatic.mp4",
+    "v2/out/ep01_animatic_clean.mp4",
+    "v2/out/ep01_motion_test.mp4",
+    "v2/out/sheets/boy_expressions.png",
+    "v2/out/sheets/boy_turnaround.png",
+    "v2/out/sheets/creature_expressions.png",
+    "v2/out/sheets/creature_turnaround.png",
+    "v2/out/stills/01_hook_over_bed_f020.jpg",
+    "v2/out/stills/02_squeeze_f070.jpg",
+    "v2/out/stills/03_door_f105.jpg",
+    "v2/out/stills/04_hands_f165.jpg",
+    "v2/out/stills/05_whisper_f262.jpg",
+    "v2/out/stills/06_lunge_f294.jpg",
+    "v2/out/stills/contact_sheet.jpg",
+    "v2/pipeline/__init__.py",
+    "v2/pipeline/anim.py",
+    "v2/pipeline/boy.py",
+    "v2/pipeline/creature.py",
+    "v2/pipeline/env_bedroom.py",
+    "v2/pipeline/episode.py",
+    "v2/pipeline/face.py",
+    "v2/pipeline/geo.py",
+    "v2/pipeline/lighting.py",
+    "v2/pipeline/materials.py",
+    "v2/pipeline/render.py",
+    "v2/pipeline/rig.py",
+    "v2/pipeline/sfx.py",
+    "v2/pipeline/studio.py",
+    "v2/tools/audio_episode.py",
+    "v2/tools/compare_sheet.py",
+    "v2/tools/encode_episode.py",
+    "v2/tools/lookdev.py",
+    "v2/tools/luma_report.py",
+    "v2/tools/render_episode.py"
+  ]
+}

@@ -1,0 +1,9 @@
+13:05:22 | INFO: Data are loaded, start creating Blender stuff
+13:05:22 | INFO: Blender create Mesh node asset
+13:05:22 | INFO: glTF import finished in 0.00s
+/workspace/production/recovery-evidence/blender-diagnostic.py:11: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat=mesh.data.materials[0]; assert mat.use_nodes
+00:00.953  render           | Saved: '/workspace/production/recovery-evidence/blender-preview.png'
+00:00.961  blend            | Read blend: "/workspace/production/recovery-evidence/smoke.blend"
+Info: Saved as "smoke.blend"
+SMOKE_PASS 5.3.1 GLB dimensions/material/geometry, rig deformation, keyframes, native render, save/reopen

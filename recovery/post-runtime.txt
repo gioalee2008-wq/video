@@ -1,0 +1,2 @@
+POST_MODULE_IMPORT_PASS; no generation, synthesis or encoding executed
+{"opencv": "5.1.0", "soundfile": "0.14.0", "numpy": "2.5.5", "pillow": "13.0.0"}
