@@ -1,0 +1,22 @@
+[
+  {
+    "file": "MIDNIGHT_Bedroom_Approach.blend",
+    "bytes": 21204193,
+    "sha256": "54670f73aebf38f395fb69f586257903d02357f80c3b2f290f478d68de6ca7a1",
+    "part_order": [
+      "MIDNIGHT_Bedroom_Approach.blend.part01",
+      "MIDNIGHT_Bedroom_Approach.blend.part02"
+    ],
+    "verified": true
+  },
+  {
+    "file": "MIDNIGHT_Entrance.blend",
+    "bytes": 22070166,
+    "sha256": "01af7485733e7cd8000bb82962c5834c3ecbdebe7c73aa5f6a6b7ac92c1c2ee4",
+    "part_order": [
+      "MIDNIGHT_Entrance.blend.part01",
+      "MIDNIGHT_Entrance.blend.part02"
+    ],
+    "verified": true
+  }
+]

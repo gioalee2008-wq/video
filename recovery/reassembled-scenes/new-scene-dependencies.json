@@ -1,0 +1,198 @@
+[
+  {
+    "file": "MIDNIGHT_Entrance.blend",
+    "packed_images": [
+      {
+        "name": "Night.png",
+        "packed": true,
+        "size": [
+          2592,
+          1728
+        ],
+        "has_data": true
+      }
+    ],
+    "libraries_missing": [],
+    "unresolved_linked_objects": [],
+    "samples": [
+      {
+        "frame": 1,
+        "active_camera": "Exterior | Street-level wide",
+        "invalid_drivers": []
+      },
+      {
+        "frame": 91,
+        "active_camera": "Exterior | Street-level wide",
+        "invalid_drivers": []
+      },
+      {
+        "frame": 182,
+        "active_camera": "Exterior | Street-level wide",
+        "invalid_drivers": []
+      }
+    ],
+    "constraints_without_targets": [],
+    "markers": [
+      {
+        "name": "Episode 00:06.000",
+        "frame": 1,
+        "camera": null
+      },
+      {
+        "name": "First step",
+        "frame": 29,
+        "camera": null
+      },
+      {
+        "name": "Settle",
+        "frame": 94,
+        "camera": null
+      },
+      {
+        "name": "Crack left",
+        "frame": 112,
+        "camera": null
+      },
+      {
+        "name": "Hold left",
+        "frame": 120,
+        "camera": null
+      },
+      {
+        "name": "Crack right",
+        "frame": 151,
+        "camera": null
+      },
+      {
+        "name": "Hold right",
+        "frame": 162,
+        "camera": null
+      },
+      {
+        "name": "Last frame before 00:12.067",
+        "frame": 182,
+        "camera": null
+      }
+    ],
+    "scene_custom_properties": {
+      "episode_in_seconds": "6.0",
+      "picture_duration_frames_30fps": "182",
+      "crack_cues_frames": "<bpy id property array [2]>"
+    },
+    "collections": [
+      "01 \u2022 Cottage",
+      "01 \u2022 Rutted lane",
+      "02 \u2022 Cottage",
+      "03 \u2022 Cottage",
+      "04 \u2022 Cottage",
+      "05 \u2022 Cottage",
+      "06 \u2022 Cottage",
+      "07 \u2022 Cottage",
+      "08 \u2022 Cottage",
+      "09 \u2022 Cottage",
+      "10 \u2022 Cottage",
+      "14 \u2022 Pickets and retaining walls",
+      "15 \u2022 Utility lines",
+      "16 \u2022 Moon, ridges and firs",
+      "17 \u2022 Canopy",
+      "18 \u2022 Verge growth and drift",
+      "19 \u2022 Hedgerow",
+      "19 \u2022 Night lighting",
+      "20 \u2022 Street cameras",
+      "Amber pool | Exterior practical",
+      "Amber pool.001 | Exterior practical",
+      "Amber pool.002 | Exterior practical",
+      "Lamplight | Exterior practical",
+      "Lamplight.001 | Exterior practical",
+      "Lamplight.002 | Exterior practical",
+      "Pool on the verge | Exterior practical",
+      "Pool on the verge.001 | Exterior practical",
+      "Pool on the verge.002 | Exterior practical",
+      "Visitor | Episode placement",
+      "Window light | Exterior practical",
+      "Window light.001 | Exterior practical",
+      "Window light.002 | Exterior practical",
+      "Window light.003 | Exterior practical",
+      "Window light.004 | Exterior practical",
+      "Window light.005 | Exterior practical",
+      "Window light.006 | Exterior practical",
+      "Window light.007 | Exterior practical",
+      "Window light.008 | Exterior practical",
+      "Window light.009 | Exterior practical",
+      "Window light.010 | Exterior practical",
+      "Window light.011 | Exterior practical",
+      "Window light.012 | Exterior practical",
+      "Window light.013 | Exterior practical",
+      "Window light.014 | Exterior practical",
+      "Window light.015 | Exterior practical",
+      "Window light.016 | Exterior practical",
+      "Window light.017 | Exterior practical",
+      "Window light.018 | Exterior practical"
+    ],
+    "camera_names": [
+      "Exterior | Street-level wide",
+      "Return \u2022 corner",
+      "Veranda \u2022 bend"
+    ],
+    "audio_datablocks": 0,
+    "packed_files": 32
+  },
+  {
+    "file": "MIDNIGHT_Bedroom_Approach.blend",
+    "packed_images": [],
+    "libraries_missing": [],
+    "unresolved_linked_objects": [],
+    "samples": [
+      {
+        "frame": 1,
+        "active_camera": "Approach | Floor height",
+        "invalid_drivers": []
+      },
+      {
+        "frame": 28,
+        "active_camera": "Approach | Floor height",
+        "invalid_drivers": []
+      },
+      {
+        "frame": 55,
+        "active_camera": "Approach | Bedside",
+        "invalid_drivers": []
+      }
+    ],
+    "constraints_without_targets": [],
+    "markers": [
+      {
+        "name": "23.233 \u00b7 Footfall",
+        "frame": 1,
+        "camera": "Approach | Floor height"
+      },
+      {
+        "name": "24.200 \u00b7 Bedside contact",
+        "frame": 30,
+        "camera": "Approach | Bedside"
+      }
+    ],
+    "scene_custom_properties": {
+      "Episode in at 30 fps": "697"
+    },
+    "collections": [
+      "Sculta \u2022 Approved geometry",
+      "Visitor | Bedroom approach"
+    ],
+    "camera_names": [
+      "cam_hook",
+      "cam_clock",
+      "cam_squeeze",
+      "cam_door",
+      "cam_approach",
+      "cam_hands",
+      "cam_face",
+      "cam_whisper",
+      "cam_eye",
+      "Approach | Floor height",
+      "Approach | Bedside"
+    ],
+    "audio_datablocks": 0,
+    "packed_files": 109
+  }
+]

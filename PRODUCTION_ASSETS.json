@@ -1,0 +1,87 @@
+{
+  "asset_root": "../recovered-assets",
+  "readiness": "READY FOR EPISODE INTEGRATION",
+  "assets": {
+    "boy_master": {
+      "path": "Sculta_Boy_Rigged.blend",
+      "bytes": 4035015,
+      "sha256": "7d601fe6e29342538c6ee4f0317ae74fce88362fdb5d1d800f641e6f764ca7ac"
+    },
+    "grip_animation": {
+      "path": "MIDNIGHT_Blanket_Grip.blend",
+      "bytes": 7863264,
+      "sha256": "d687e0f3d4f5ad3aab0540e8c5c31980ccbe049fe4006be09e8f59a7266012b7"
+    },
+    "monster_rig": {
+      "path": "MIDNIGHT_Visitor_Rig.blend",
+      "bytes": 13334757,
+      "sha256": "cb1e94b793c3b13080a8255bb23c864c6b7bb74d54cbf655ffe15a0aabadae46"
+    },
+    "monster_motion": {
+      "path": "MIDNIGHT_Visitor_Motion.blend",
+      "bytes": 13447781,
+      "sha256": "fb602fe1c941b5fbd4bcf9c517b4bdcfa489909117c0b8270c63aa90ade9b47d"
+    },
+    "exterior_entrance": {
+      "path": "MIDNIGHT_Entrance.blend",
+      "bytes": 22070166,
+      "sha256": "01af7485733e7cd8000bb82962c5834c3ecbdebe7c73aa5f6a6b7ac92c1c2ee4"
+    },
+    "bedroom_approach": {
+      "path": "MIDNIGHT_Bedroom_Approach.blend",
+      "bytes": 21204193,
+      "sha256": "54670f73aebf38f395fb69f586257903d02357f80c3b2f290f478d68de6ca7a1"
+    },
+    "village_environment": {
+      "path": "MIDNIGHT_Entrance.blend",
+      "bytes": 22070166,
+      "sha256": "01af7485733e7cd8000bb82962c5834c3ecbdebe7c73aa5f6a6b7ac92c1c2ee4"
+    },
+    "monster_source": {
+      "path": "Monster_Source/monster.sculta",
+      "bytes": 6730,
+      "sha256": "11ea394c68b4dee28ef91730bfe818bb4d8a029547d0d3e9f36704c2ec5df755"
+    },
+    "monster_export": {
+      "path": "Monster_Source/Monster.glb",
+      "bytes": 1382212,
+      "sha256": "e9042f5287db80759ebfaee7672279b2b093e84b9423bca0ead0ce40c727b96e"
+    },
+    "village_source": {
+      "path": "Village_Source/village.sculta",
+      "bytes": 3831,
+      "sha256": "4d2ef88a86ead5140bca8aea946f7df09a683d7c485e2700f29c7ce086064a66"
+    },
+    "village_placement_snapshot": {
+      "path": "Village_Source/Village_Assembly.sculta",
+      "bytes": 457062,
+      "sha256": "334e4ec9b493e4b209cf6c5a8c4935f5cd5ed1159a2a92721ad476b30f51691d"
+    },
+    "village_kit_export": {
+      "path": "Village_Source/Village.glb",
+      "bytes": 209168,
+      "sha256": "addc665b931c17ef152d6c5a34b13fd06f08073d6ced20a530f3c52f3f5af09e"
+    },
+    "final_dialogue": {
+      "path": "MIDNIGHT_Updated_Dialogue/Dialogue.wav",
+      "bytes": 8640044,
+      "sha256": "72626dced7ea91ea68860a80f8c17eec38f25932f64db1776949d9f97c6a8ad1"
+    },
+    "authoritative_timing": {
+      "path": "MIDNIGHT_Updated_Dialogue/Dialogue_Timing.csv",
+      "bytes": 1421,
+      "sha256": "de49522b00f4000de5aaac7f9a0dd745e257944f4cd0b0245427db63257e909b"
+    },
+    "subtitles": {
+      "path": "MIDNIGHT_Updated_Dialogue/Dialogue.srt",
+      "bytes": 980,
+      "sha256": "3b1aa932d7638ce64758558cf8ad493a62c0e182caea4d8397a0c71ebd17b3cb"
+    }
+  },
+  "notes": [
+    "Village geometry, materials, cameras and packed sky are embedded in MIDNIGHT_Entrance.blend; reuse them without rebuilding.",
+    "Original files are immutable masters. Integration must create working copies.",
+    "Existing 24/20 FPS studies must be evaluated in seconds; delivered entrance/approach scenes are 30 FPS.",
+    "No new renders performed during split-file recovery."
+  ]
+}

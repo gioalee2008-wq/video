@@ -1,0 +1,34 @@
+{
+  "MIDNIGHT_Bedroom_Approach.blend": {
+    "bytes": 21204193,
+    "sha256": "54670f73aebf38f395fb69f586257903d02357f80c3b2f290f478d68de6ca7a1",
+    "parts": [
+      {
+        "name": "MIDNIGHT_Bedroom_Approach.blend.part01",
+        "bytes": 18874368,
+        "sha256": "a10d771b8e25e522ceb5b3246ab922d4a6fdca5205b8c023b5519cf1eed7cfab"
+      },
+      {
+        "name": "MIDNIGHT_Bedroom_Approach.blend.part02",
+        "bytes": 2329825,
+        "sha256": "ec3a5c2a567144d92ec37f32e1e9d0f68f215533c98b2c7f1eb3d9288a822a5c"
+      }
+    ]
+  },
+  "MIDNIGHT_Entrance.blend": {
+    "bytes": 22070166,
+    "sha256": "01af7485733e7cd8000bb82962c5834c3ecbdebe7c73aa5f6a6b7ac92c1c2ee4",
+    "parts": [
+      {
+        "name": "MIDNIGHT_Entrance.blend.part01",
+        "bytes": 18874368,
+        "sha256": "d8a392c236762de27caba87bdc61b1fb1bf39d7cc469e2d4b57bfa2fead077d5"
+      },
+      {
+        "name": "MIDNIGHT_Entrance.blend.part02",
+        "bytes": 3195798,
+        "sha256": "6fa4c4aa785547c44596b798334380a5d7762e03bf59928454ebb542d6f4f0a4"
+      }
+    ]
+  }
+}
