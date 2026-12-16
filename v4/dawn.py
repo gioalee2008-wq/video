@@ -105,7 +105,8 @@ def morning(n,a,count):
         rot(dad['upper_arm.L'],.25*gesture,0,.14*gesture)
         shy=exp(-((t-43.87)/.58)**2)+.7*exp(-((t-48.76)/.36)**2)
         rot(boy['head'],.105*shy,.045*sin(3*t),.058*shy)
-        rot(boy['forearm.R'],.48*shy)
+        # V3 has no arm keys here. Write an absolute bend so each frame starts at rest.
+        key(boy['forearm.R'],'rotation_quaternion',f,Quaternion((1,0,0),.59*shy))
         rot(boy['chest'],.052*shy)
         pose_ctrl(face,f,look_z=.45-.62*shy,look_x=.045-.36*shy)
     room(s)
