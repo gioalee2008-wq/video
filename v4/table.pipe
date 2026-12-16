@@ -1,0 +1,1 @@
+box(1.32,.72,.064) | bevel(vertical,.052,segs=5)
