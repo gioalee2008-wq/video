@@ -1,0 +1,123 @@
+{
+  "ceiling_inherited_mm": 91.901,
+  "max_camera_step_mm": 8.365734847026076,
+  "max_rotation_deg": 0.15825873808122176,
+  "door_gap_mm": [
+    0.92,
+    2.66
+  ],
+  "hands_mm": [
+    0.131,
+    0.945
+  ],
+  "min_cottage_bound_mm": 278.76854000000003,
+  "max_planted_ankle_mm": 0.0751,
+  "max_ground_proxy_mm": 0.2,
+  "max_luma_step": {
+    "motion_grip": 0.18583848741319287,
+    "motion_lane": 0.28889295789930713,
+    "motion_threshold": 0.8835923936631946,
+    "studio_grip": 0.6577387152777732,
+    "studio_lane": 0.23528645833333428,
+    "studio_threshold": 0.3696527777777874,
+    "studio_one": 0.25525173611110574
+  },
+  "preview": {
+    "sha256": "dae45bc44c5c7a0585abb25c28099cfa88d253dde703d05646a06972609a179b",
+    "frames": 1002,
+    "rate": "30/1",
+    "resolution": [
+      360,
+      640
+    ],
+    "seconds": "33.400000",
+    "black": [],
+    "peak": 0.48624658584594727,
+    "adjacent_equal": [],
+    "source_ranges": [
+      [
+        "B",
+        0,
+        1002
+      ]
+    ],
+    "correlation": 0.9996177919589869
+  },
+  "comparison": {
+    "sha256": "76b96488101e5a45ddb73e9c07a9c75b78b647ebff98cf1c593bd37a72dfdae6",
+    "frames": 1120,
+    "rate": "30/1",
+    "resolution": [
+      360,
+      640
+    ],
+    "seconds": "37.333333",
+    "black": [],
+    "peak": 0.48467203974723816,
+    "adjacent_equal": [],
+    "source_ranges": [
+      [
+        "A",
+        0,
+        97
+      ],
+      [
+        "B",
+        0,
+        97
+      ],
+      [
+        "A",
+        164,
+        439
+      ],
+      [
+        "B",
+        164,
+        439
+      ],
+      [
+        "A",
+        509,
+        697
+      ],
+      [
+        "B",
+        509,
+        697
+      ]
+    ],
+    "correlation": 0.9996830374876716
+  },
+  "motion": {
+    "sha256": "e070da5b22d5c824b34f46279391f311288bd1fc2c19b4c5a2d02a8b51568cc0",
+    "frames": 45,
+    "rate": "30/1",
+    "resolution": [
+      288,
+      512
+    ],
+    "seconds": "1.500000",
+    "black": [],
+    "peak": 0.39162909984588623,
+    "adjacent_equal": [],
+    "source_ranges": [
+      [
+        "B",
+        13,
+        28
+      ],
+      [
+        "B",
+        238,
+        253
+      ],
+      [
+        "B",
+        588,
+        603
+      ]
+    ],
+    "correlation": 0.9997025404875657
+  }
+}
