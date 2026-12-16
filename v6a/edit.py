@@ -72,8 +72,9 @@ def frames():
      print(ver,n,flush=True)
 def export():
  source={5:pcm(P/'V5/audio/Mix.flac'),6:pcm(A/'mix.flac')}
- results={}
+ results=json.loads((q/'exports.json').read_text()) if 'combined-only' in sys.argv else {}
  for name,segments in cuts.items():
+  if 'combined-only' in sys.argv and name!='comparison':continue
   path=dest/(name+'.mp4')
   tracks=[];count=0
   for ver,a,z in segments:
@@ -83,7 +84,10 @@ def export():
   snd=np.concatenate(tracks)
   from scipy.io.wavfile import write
   write(W/'edit.wav',48000,snd)
-  p=v.encode(path,360,640,W/'edit.wav',0,count/30)
+  if name=='comparison':
+   # Low-level movement in the V5 latch can vanish under inter-frame quantization.
+   p=sp.Popen(['ffmpeg','-nostdin','-v','error','-xerror','-y','-f','rawvideo','-pix_fmt','rgb24','-s','360x640','-framerate','30','-i','pipe:0','-i',str(W/'edit.wav'),'-vf','scale=out_color_matrix=bt709,format=yuv420p','-threads','2','-c:v','libx264','-preset','veryfast','-crf','16','-force_key_frames','expr:between(n,268,282)+eq(n,166)+eq(n,529)','-colorspace','bt709','-color_trc','bt709','-color_primaries','bt709','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',str(path)],stdin=sp.PIPE)
+  else:p=v.encode(path,360,640,W/'edit.wav',0,count/30)
   for ver,a,z in segments:
    with open(W/f'{ver}.rgb','rb') as src:
     src.seek(a*360*640*3)
