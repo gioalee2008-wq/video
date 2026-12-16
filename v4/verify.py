@@ -20,7 +20,7 @@ for n in ('Dialogue.srt','Dialogue_Timing.csv'):assert sha(A/n)==sha(V/'audio'/n
 for n in ['Music','Effects','Dry','Mix','Dialogue']:
     def decoded(ext):return hashlib.sha256(raw(A/(n+'.'+ext),'-f','s24le')).hexdigest()
     assert decoded('flac')==decoded('wav')
-dialogue=mono(A/'Dialogue.wav');dry=mono(V/'audio/Dialogue.wav');ab=mono(A/'Take2-AB.wav')
+dialogue=mono(A/'Dialogue.wav').copy();dry=mono(V/'audio/Dialogue.wav');ab=mono(A/'Take2-AB.wav')
 diff=[];cursor=0
 cues=rows(A/'Dialogue_Timing.csv');assert len(cues)==16
 for c in cues:
