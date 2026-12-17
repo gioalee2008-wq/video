@@ -7,7 +7,7 @@ def main():
     parser.add_argument('shot')
     parser.add_argument('first',type=int)
     parser.add_argument('stop',type=int)
-    parser.add_argument('--preset',choices=['hd','native'],required=True)
+    parser.add_argument('--preset',choices=['hd','hd8','hd4','native'],required=True)
     parser.add_argument('--test-restore',action='store_true',help='require a checkpoint, never render')
     arg=parser.parse_args()
     if not (arg.shot.isidentifier() and 0<=arg.first<arg.stop<=1794 and arg.stop-arg.first<=33):

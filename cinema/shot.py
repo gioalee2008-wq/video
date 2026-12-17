@@ -17,14 +17,14 @@ def verify(folder,frame,cut,preset):
     assert data['bytes']==p.stat().st_size and data['sha256']==digest(p)
     with Image.open(p) as im:
         im.load()
-        assert im.size=={'proof':(360,640),'hd':(720,1280)}.get(preset,(1080,1920)) and im.mode=='RGB'
+        assert im.size==((360,640) if preset=='proof' else (720,1280) if preset.startswith('hd') else (1080,1920)) and im.mode=='RGB'
         assert im.getbbox() and im.convert('L').getextrema()[1]>4
         return hashlib.sha256(im.tobytes()).hexdigest()
 
 def main():
     arg=argparse.ArgumentParser(description=__doc__)
     arg.add_argument('shot');arg.add_argument('first',type=int);arg.add_argument('stop',type=int,help='exclusive')
-    arg.add_argument('--preset',default='native',choices=('native','hd','reference','proof'))
+    arg.add_argument('--preset',default='native',choices=('native','hd','hd8','hd4','hd4-short','reference','proof'))
     arg.add_argument('--verify-only',action='store_true')
     mode=arg.add_mutually_exclusive_group()
     mode.add_argument('--pack',action='store_true',help='save and reopen a lossless render checkpoint')

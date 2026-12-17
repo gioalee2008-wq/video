@@ -11,6 +11,9 @@ start,stop=int(start),int(stop)
 W,H,cap,floor,threshold={
  'native':(1080,1920,16,4,.085),
  'hd':(720,1280,16,4,.085),
+ 'hd8':(720,1280,8,3,.12),
+ 'hd4':(720,1280,4,2,.16),
+ 'hd4-short':(720,1280,4,2,.16),
  'reference':(1080,1920,16,0,0),
  'proof':(360,640,8,4,.12),
  'detail':(1080,1920,16,4,.085),
@@ -66,6 +69,14 @@ if floor:c.adaptive_min_samples=floor;c.adaptive_threshold=threshold
 c.use_denoising=True;c.denoiser='OPENIMAGEDENOISE';c.denoising_quality='HIGH'
 c.denoising_input_passes='RGB_ALBEDO_NORMAL';c.use_light_tree=True
 c.seed=725;c.use_animated_seed=False
+if preset=='hd4-short':
+    c.max_bounces=min(c.max_bounces,2)
+    c.diffuse_bounces=min(c.diffuse_bounces,1)
+    c.glossy_bounces=min(c.glossy_bounces,1)
+if preset in ('hd8','hd4','hd4-short'):
+    print('PATHS',c.max_bounces,c.diffuse_bounces,c.glossy_bounces,c.transmission_bounces,
+          c.transparent_max_bounces,c.volume_bounces,'COMPOSITOR',r.use_compositing,
+          'PERSISTENT',r.use_persistent_data,flush=True)
 config=dict(build=b.app.build_hash.decode(),scene=cut['scene_sha256'],shot=shot,preset=preset,
             resolution=[W,H],samples=cap,minimum=floor,threshold=threshold,shutter=r.motion_blur_shutter,
             seed=c.seed,denoise=c.denoiser,quality=c.denoising_quality,passes=c.denoising_input_passes,
