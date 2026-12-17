@@ -1,0 +1,211 @@
+{
+  "episode": {
+    "sha256": "eca8931361f8f71b79e8e37413abdd372a8740f5aa0cb3b891d935a6eab20247",
+    "frames": 1800,
+    "rate": "30/1",
+    "resolution": [
+      360,
+      640
+    ],
+    "seconds": "60.000000",
+    "black": [
+      1794,
+      1795,
+      1796,
+      1797,
+      1798,
+      1799
+    ],
+    "peak": 0.6750260591506958,
+    "adjacent_equal": [
+      1795,
+      1796,
+      1797,
+      1798,
+      1799
+    ],
+    "first": 0,
+    "distinct_sources": 1794,
+    "correlation": 0.9994848184822479
+  },
+  "opening_voice": "Scratch",
+  "caption_bounds": [
+    34,
+    57,
+    297,
+    488
+  ],
+  "caption_count": 24,
+  "tested_door_frames": 84,
+  "hand_door_bvh_intersections": 0,
+  "hold_box_gaps_mm": {
+    "index": [
+      0.7,
+      0.7
+    ],
+    "middle": [
+      0.81,
+      0.81
+    ],
+    "ring": [
+      0.5,
+      0.5
+    ],
+    "little": [
+      0.28,
+      0.28
+    ],
+    "thumb": [
+      1.97,
+      1.97
+    ]
+  },
+  "mouth_control_onset_minus_energy_frames": {
+    "tell": -1,
+    "ask": -1,
+    "yes": -2,
+    "answer": -1,
+    "human": -2
+  },
+  "opening": {
+    "sha256": "64fa514f4cea0fb6ac725ed8925c8e07d9640d32a0692d3f7b309dc5c8decaed",
+    "frames": 60,
+    "rate": "30/1",
+    "resolution": [
+      288,
+      512
+    ],
+    "seconds": "2.000000",
+    "black": [],
+    "peak": 0.3923192620277405,
+    "adjacent_equal": [],
+    "first": 0,
+    "distinct_sources": 60,
+    "correlation": 0.9996629810598429,
+    "max_mean_luma_step_255": 0.49038357204861427,
+    "peak_change_global_index": 59,
+    "median_pixel_difference": 2.2749565972222223,
+    "max_pixel_difference_mean": 2.9408433702256946,
+    "cycles": {
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 2,
+      "resolution": [
+        288,
+        512
+      ],
+      "spp": 8,
+      "minimum": 4,
+      "threshold": 0.12,
+      "denoiser": "OPENIMAGEDENOISE",
+      "persistent": true,
+      "shutter": 0.5,
+      "bounces": {
+        "max": 4,
+        "diffuse": 2,
+        "glossy": 1,
+        "transmission": 2,
+        "volume": 0,
+        "transparent_max": 6
+      },
+      "comp": false,
+      "compositor_device": "CPU",
+      "denoising_quality": "HIGH",
+      "seed": 725
+    }
+  },
+  "village": {
+    "sha256": "97375a4ca1cbe42f160acd549062419708034a723d44b390ec1a7d707373ada9",
+    "frames": 60,
+    "rate": "30/1",
+    "resolution": [
+      288,
+      512
+    ],
+    "seconds": "2.000000",
+    "black": [],
+    "peak": 0.3834727704524994,
+    "adjacent_equal": [],
+    "first": 208,
+    "distinct_sources": 60,
+    "correlation": 0.9995347653957251,
+    "max_mean_luma_step_255": 0.41071234809027857,
+    "peak_change_global_index": 264,
+    "median_pixel_difference": 2.9033270941840277,
+    "max_pixel_difference_mean": 3.3140123155381946,
+    "cycles": {
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 2,
+      "resolution": [
+        288,
+        512
+      ],
+      "spp": 8,
+      "minimum": 4,
+      "threshold": 0.12,
+      "denoiser": "OPENIMAGEDENOISE",
+      "persistent": true,
+      "shutter": 0.5,
+      "bounces": {
+        "max": 3,
+        "diffuse": 1,
+        "glossy": 2,
+        "transmission": 12,
+        "volume": 0,
+        "transparent_max": 8
+      },
+      "comp": true,
+      "compositor_device": "CPU",
+      "denoising_quality": "HIGH",
+      "seed": 725
+    }
+  },
+  "door": {
+    "sha256": "c06819b3d04346a96c01b4a5fd469378a68fcc8600316fa4cb31d2836678d7b6",
+    "frames": 60,
+    "rate": "30/1",
+    "resolution": [
+      288,
+      512
+    ],
+    "seconds": "2.000000",
+    "black": [],
+    "peak": 0.3743281364440918,
+    "adjacent_equal": [],
+    "first": 560,
+    "distinct_sources": 60,
+    "correlation": 0.9996087164832803,
+    "max_mean_luma_step_255": 2.9868503146701357,
+    "peak_change_global_index": 596,
+    "median_pixel_difference": 2.0545789930555554,
+    "max_pixel_difference_mean": 6.587748209635417,
+    "cycles": {
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 2,
+      "resolution": [
+        288,
+        512
+      ],
+      "spp": 8,
+      "minimum": 4,
+      "threshold": 0.12,
+      "denoiser": "OPENIMAGEDENOISE",
+      "persistent": true,
+      "shutter": 0.5,
+      "bounces": {
+        "max": 4,
+        "diffuse": 2,
+        "glossy": 1,
+        "transmission": 2,
+        "volume": 0,
+        "transparent_max": 6
+      },
+      "comp": false,
+      "compositor_device": "CPU",
+      "denoising_quality": "HIGH",
+      "seed": 725
+    }
+  }
+}
