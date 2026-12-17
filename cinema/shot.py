@@ -4,7 +4,8 @@ from pathlib import Path
 from PIL import Image
 
 here=Path(__file__).resolve().parent
-qa=here.parents[1]/'V6D/qa'
+qa=Path(os.getenv('MIDNIGHT_INPUT',here.parents[1]/'RenderLock/input'))/'qa'
+if not qa.is_dir():qa=here.parents[1]/'V6D/qa'
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def verify(folder,frame,cut,preset):
     i=int(frame['index'])
@@ -16,15 +17,18 @@ def verify(folder,frame,cut,preset):
     assert data['bytes']==p.stat().st_size and data['sha256']==digest(p)
     with Image.open(p) as im:
         im.load()
-        assert im.size==((360,640) if preset=='proof' else (1080,1920)) and im.mode=='RGB'
+        assert im.size=={'proof':(360,640),'hd':(720,1280)}.get(preset,(1080,1920)) and im.mode=='RGB'
         assert im.getbbox() and im.convert('L').getextrema()[1]>4
         return hashlib.sha256(im.tobytes()).hexdigest()
 
 def main():
     arg=argparse.ArgumentParser(description=__doc__)
     arg.add_argument('shot');arg.add_argument('first',type=int);arg.add_argument('stop',type=int,help='exclusive')
-    arg.add_argument('--preset',default='native',choices=('native','reference','proof'))
+    arg.add_argument('--preset',default='native',choices=('native','hd','reference','proof'))
     arg.add_argument('--verify-only',action='store_true')
+    mode=arg.add_mutually_exclusive_group()
+    mode.add_argument('--pack',action='store_true',help='save and reopen a lossless render checkpoint')
+    mode.add_argument('--restore',action='store_true',help='reconstruct without rendering')
     args=arg.parse_args()
     assert __debug__
     folder=Path(os.environ['MIDNIGHT_OUTPUT']).resolve()/args.preset/args.shot
@@ -36,7 +40,10 @@ def main():
     folder.mkdir(parents=True,exist_ok=True)
     with open(folder/'.lock','a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        if not args.verify_only:
+        if args.restore:
+            from archive import checkpoint
+            checkpoint(folder,rows,cut,args.preset,restore=True)
+        elif not args.verify_only:
             command=['run-bpy',str(here/'render.py'),args.shot,str(args.first),str(args.stop),args.preset]
             for attempt in range(2):
                 if shutil.disk_usage(folder).free < 64*1024**2:raise OSError('Output volume below 64 MiB reserve')
@@ -46,5 +53,11 @@ def main():
                 time.sleep(2)
         pixels=[verify(folder,row,cut,args.preset) for row in rows]
         assert len(set(pixels))==len(rows),'review identical source pictures before release'
+        if args.pack:
+            from archive import checkpoint
+            checkpoint(folder,rows,cut,args.preset)
+        if args.shot=='mother' and (not args.verify_only or args.pack):
+            from lift import grade_range
+            grade_range(folder,rows)
         print('Decoded and verified',len(rows),args.shot,args.preset)
 if __name__=='__main__':main()

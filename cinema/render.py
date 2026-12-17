@@ -5,10 +5,12 @@ from pathlib import Path
 
 root=Path(__file__).resolve().parents[2]
 out=Path(os.environ['MIDNIGHT_OUTPUT']).resolve()
+locked=Path(os.getenv('MIDNIGHT_INPUT',root/'RenderLock/input'))
 shot,start,stop,preset=sys.argv[1:]
 start,stop=int(start),int(stop)
 W,H,cap,floor,threshold={
  'native':(1080,1920,16,4,.085),
+ 'hd':(720,1280,16,4,.085),
  'reference':(1080,1920,16,0,0),
  'proof':(360,640,8,4,.12),
  'detail':(1080,1920,16,4,.085),
@@ -18,7 +20,8 @@ clock=time.monotonic
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 def rows(name,checksum):
-    path=root/'V6D/qa'/name
+    path=locked/'qa'/name
+    if not path.is_file():path=root/'V6D/qa'/name
     assert sha(path)==checksum
     with path.open() as stream:return list(csv.DictReader(stream))
 cuts=rows('timeline.csv','8c669e4711de57d4689cc8cccd488613e7d246f4fdc8290e48ca0f095c71efb2')
@@ -26,7 +29,7 @@ frames=rows('episode.csv','4a7e58bda21ec9f7274f5af6589ca59b48ae16345142c449a8c64
 cut=next(item for item in cuts if item['shot']==shot)
 assert int(cut['start'])<=start<stop<=int(cut['stop_exclusive']) and shot!='black'
 v=cut['source']
-roots=[os.getenv(v),root/v,'/dev/shm/midnight'+v[1:].lower(),root/'Integrated',root/'V4']
+roots=[locked,os.getenv(v),root/v,'/dev/shm/midnight'+v[1:].lower(),root/'Integrated',root/'V4']
 source=next(p for p in (Path(d)/'scenes'/(shot+'.blend') for d in roots if d)
             if p.is_file() and sha(p)==cut['scene_sha256'])
 folder=out/preset/shot

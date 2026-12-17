@@ -37,3 +37,29 @@ run-bpy midnight/cinema/render.py lane 240 241 detail-fixed
 The package also includes lift.py. Run it with the same output directory to reproduce the optional imitation B preview from native/mother/0855.png. It applies a 60% blend of the existing door proof curve to a copy in display space. This change is outside the signed-off scene and the original Cycles frame is always retained.
 
 Benchmarks are keyed by zero-based master position. Evaluate one explicit range at a time. These five selected positions are 240 (lane), 39 (grip), 855 (mother), 1628 (human) and 1777 (shadow). The automatic retry applies to a nonzero worker exit, not a manual stop or infrastructure shutdown. For a scene or configuration change, select a fresh output directory and keep the old manifest.
+
+## Matched resolution test after 72b3c71
+
+Use the restored RenderLock/input directory as the source for both worker and verifier. The label hd means 720 × 1280. The label native retains the original 1080 × 1920 preset. Both evaluate the camera at full scale. Native frame indices 39, 240, 855, 1628 and 1777 were already valid at the parent commit. Keep them. The locked final whisper excerpt runs from 1752 to 1785 exclusive, 33 positions at 30 fps.
+
+In the private comparison site's source repository the split inputs are in source/v6d-input. Check SHA256SUMS, concatenate the numbered parts in order and extract with zstd and tar in a fresh directory as described there. Verify the inner checksums before using them. The 21 blend files, audio/mix.flac, captions.srt, cues, word markers and two timing manifests together pin the production state. Source files are outside the served directory. Keep them private. The working copies of earlier production inputs on the same volume may share inodes. Never edit masters or their links in place.
+
+The approved mother-light treatment now applies automatically to the mother shot on assembly, using the exact 60% display-space curve in lift.picture. shot.py also saves the graded PNGs under graded/ following a render or restore. Always read from the raw shot folder when calling lift.picture. Do not apply this operation twice. Do not change any other shot, audio or subtitle timing.
+
+### Recover a bounded range
+
+From production, set MIDNIGHT_INPUT and MIDNIGHT_OUTPUT to absolute paths. The output holds the frame directories, graded derivatives and checkpoints. To validate only an existing range and pack it without rendering, run the first command below. For restoration, point MIDNIGHT_OUTPUT at a separate fresh tree containing the same checkpoints/ hierarchy and run the second command. Restore is render-free.
+
+```bash
+export MIDNIGHT_INPUT="$PWD/RenderLock/input"
+export MIDNIGHT_OUTPUT="$PWD/RenderLock/pictures"
+python midnight/cinema/shot.py shadow 1752 1785 --preset hd --verify-only --pack
+# After copying the checkpoint directory into a fresh output tree
+MIDNIGHT_OUTPUT="$PWD/recovered" python midnight/cinema/shot.py shadow 1752 1785 --preset hd --restore
+```
+
+A render invocation may add --pack to create the checkpoint at completion. Checkpoints contain lossless WebP frames, hashes of the decoded RGB and embedded ICC profile, and render records. Writing is followed by a complete readback of every frame. Recreated PNGs retain the picture pixels and color profile. Container compression and Blender-specific text metadata can differ from the original. To resume a partly finished range, use the same shot, resolution and frame bounds. The verifier retains valid original PNGs. A new worker verifies the settings against the scene again. A damaged pair should be recovered into an empty directory to preserve the original evidence.
+
+Keep rolling batches small, e.g. 30 positions per job. Preserve all masters. Use a second durable store for completed checkpoints. Verify remote hashes and a fresh restore before retiring any replaceable raw batch. Neither the renderer nor packer automatically deletes raw output. Do not rely on temporary memory for checkpoints. Stop when there is insufficient room for the next batch plus the encoder and safety reserve.
+
+For the benchmark only, pair.py stills motion verifies the two full-frame sets, applies the locked shot treatment, encodes the native excerpts, and compares at 720-pixel width by reducing only the 1080 side. It trims the verified soundtrack at exactly 1,600 stereo sample pairs per video frame. It uses the existing subtitle cue and frame manifest for the final line. This exporter never queues Blender.
