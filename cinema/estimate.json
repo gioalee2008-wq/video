@@ -1,0 +1,89 @@
+{
+  "by_scene": {
+    "lane": {
+      "index": 240,
+      "shots": [
+        "lane",
+        "passage"
+      ],
+      "n": 182,
+      "seconds": 288.22,
+      "render": 287.67,
+      "open": 1.65,
+      "peak_mib": 2784.8,
+      "bytes": 2676092,
+      "hours": 14.572
+    },
+    "grip": {
+      "index": 39,
+      "shots": [
+        "grip",
+        "latch",
+        "vigil",
+        "shut",
+        "grief",
+        "memory"
+      ],
+      "n": 577,
+      "seconds": 147.34,
+      "render": 146.5,
+      "open": 0.57,
+      "peak_mib": 2342.3,
+      "bytes": 2201605,
+      "hours": 23.616
+    },
+    "mother": {
+      "index": 855,
+      "shots": [
+        "threshold",
+        "one",
+        "footfall",
+        "contact",
+        "two",
+        "mother",
+        "plea"
+      ],
+      "n": 501,
+      "seconds": 170.05,
+      "render": 169.25,
+      "open": 0.9,
+      "peak_mib": 2498.3,
+      "bytes": 1390432,
+      "hours": 23.667
+    },
+    "human": {
+      "index": 1628,
+      "shots": [
+        "tell",
+        "ask",
+        "yes",
+        "answer",
+        "human"
+      ],
+      "n": 462,
+      "seconds": 135.5,
+      "render": 134.95,
+      "open": 0.25,
+      "peak_mib": 2210.0,
+      "bytes": 2124013,
+      "hours": 17.39
+    },
+    "shadow": {
+      "index": 1777,
+      "shots": [
+        "shadow"
+      ],
+      "n": 72,
+      "seconds": 116.79,
+      "render": 116.14,
+      "open": 0.18,
+      "peak_mib": 2217.7,
+      "bytes": 2057182,
+      "hours": 2.336
+    }
+  },
+  "projected_cpu_host_hours": 81.58,
+  "png_GB": 3.58,
+  "png_GiB": 3.34,
+  "one_largest_frame_per_position_GB": 4.8
+}

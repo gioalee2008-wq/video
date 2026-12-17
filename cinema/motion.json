@@ -1,0 +1,33 @@
+{
+  "grip": {
+    "first": 0,
+    "count": 60,
+    "max_luma_step": 0.2523078918457031,
+    "peak_step_index": 28,
+    "max_mean_abs_difference": 3.048082113265991,
+    "median_mean_abs_difference": 2.413140296936035
+  },
+  "lane": {
+    "first": 208,
+    "count": 60,
+    "max_luma_step": 0.29999542236328125,
+    "peak_step_index": 224,
+    "max_mean_abs_difference": 3.709459066390991,
+    "median_mean_abs_difference": 3.372368812561035
+  },
+  "threshold": {
+    "first": 560,
+    "count": 60,
+    "max_luma_step": 2.8842506408691406,
+    "peak_step_index": 611,
+    "max_mean_abs_difference": 6.671908855438232,
+    "median_mean_abs_difference": 2.1078898906707764
+  },
+  "stream": {
+    "width": 288,
+    "height": 512,
+    "r_frame_rate": "30/1",
+    "duration": "6.000000"
+  },
+  "sha256": "368c0a05c8cd387368a18882182174cccc80631ea538fe3f519815c650e7efa0"
+}

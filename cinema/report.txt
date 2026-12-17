@@ -1,0 +1,43 @@
+MIDNIGHT · Cycles benchmark review
+Source 65a0c3f · IN THIS TOWN · Private evaluation
+Fiction inspired by Georgian folklore
+
+The full render has not started. No purchases or ElevenLabs generation.
+
+Native 1080 × 1920 • 30 fps master • Blender 5.3.1 • CPU with two threads
+Time includes evaluation, render, PNG write and integrity check. Scene load is separate. Frame indices start at zero. Count is the number of episode pictures represented by that timing proxy.
+
+Scene      Index  Count   Seconds  Peak MiB  PNG MB
+lane        240    182    288.22    2784.8     2.68
+grip         39    577    147.34    2342.3     2.20
+mother      855    501    170.05    2498.3     1.39
+human      1628    462    135.50    2210.0     2.12
+shadow     1777     72    116.79    2217.7     2.06
+
+A first estimate is 81.6 hours (3.4 days) on this CPU. Five first frames were measured. Their shot-family weights are in estimate.json. This is a planning approximation. Lighting, background load, view-dependent geometry and persistent data can move the result either way. Some timing overlapped small verification jobs. No full-size warm sequence was timed.
+
+One set of display-ready RGB8 lossless PNGs projects to 3.58 GB. At the largest observed frame size throughout it would take 4.80 GB. Reserve at least 15 GB of durable free space for frames, a second copy, logs and encodes. These figures exclude original scenes and any scene-linear EXRs. Only about 21 MB was available on the workspace volume at preflight. Temporary shared memory is volatile and shares the RAM limit. Do not queue the episode on it.
+
+Recommended candidate
+Cycles at 100% scale, 16 samples maximum, minimum 4 and adaptive threshold 0.085. Use high-quality Open Image Denoise with albedo and normals, fixed seed 725, 0.5 frame shutter (1/60 s at 30 fps), CPU compositor, light tree and persistent data within a shot. Keep the original AgX exposure and light paths. The street reuses 110 mesh datablocks among 6,900 objects. Do not decimate or cull shadow casters. No GPU was available. The maximum recorded worker RSS was 2.72 GiB.
+
+Creative assessment
+The cottage corner keeps the visitor concealed while the warm windows and road reflections remain legible. The wall trim casts a separate rectangular shadow below the claw. Rays from the wall toward the transom light confirmed the trim is the source. Both hands read against the patterned blanket. The imitation is intentionally obscured, but the teeth are very dark. The alternate PNG mixes in 60 percent of the existing door shadow lift for a phone comparison. It does not replace the original. The morning shot retains the wood grain and warmer complexion. At frame 1777 the shadow’s raised arm crosses the wall picture while the father’s hands hang still. The picture frame competes with the fingers. The locked composition is unchanged.
+
+Native pixel comparison
+A 284 × 312 pre-compositor region of the village at master frame 240 took 17.65 s adaptive and 19.98 s fixed at 16 samples. Mean absolute difference in its interior was below 0.001 on a scale of 255. The two following adaptive frames took 21.35 and 19.08 s. Mean brightness changed by less than 0.1 code level per step. The fixed/adaptive pair and adjacent frames appear left to right in measurements/details.png. Leaf edges and head movement are readable. This tiny interval cannot rule out longer-term shimmer, reflection popping, hair aliasing or denoiser crawl. It does not demonstrate a sustained speed advantage. Evaluate longer native motion before treating the settings as final.
+
+A valid native frame was skipped and decoded on relaunch. A truncated copy failed validation. The worker also repaired a deliberately interrupted region checkpoint and finished its remaining two frames.
+
+
+Motion and contact evidence
+The silent reel uses 180 previously rendered Cycles pictures at 288 × 512, matched to the locked scene hashes. Ranges 0–59, 208–267 and 560–619 are independent two-second excerpts. Frame cadence and full decode were verified. No repeated neighbors or interpolated images. Maximum within-shot mean luma steps on a 0–255 scale were 0.25, 0.30 and 2.88. The largest step coincides with the lit doorway widening. Whole-frame averages can miss small reflection changes.
+
+Hand-versus-door BVH checks on all 84 frames found zero overlaps with the eight tested surfaces. The same scene checks reproduced the locked contact records. Five sampled grip poses put the nearest hand vertices 0.13–0.95 mm from the quilt. Over the 55 footfall and bedside frames, the lowest creature vertex lies about 6 mm above the floor and about 6 mm under the rug surface on 15 frames. This is a contact caveat. Visibility of the gap at final size remains unverified. No animation was changed. Previously logged clearance for unchanged approach and imitation scenes is approximately 92 mm minimum. That ceiling sweep was not rerun.
+
+Timing and protection
+The 21 animated shot hashes matched the V6D list. The V6D film, lossless mix and SRT matched their hashes. Keep all 1,794 animated frames plus six intentional black frames, 24 subtitle entries, the fiction label, 48 kHz soundtrack and original shot boundaries. These clean PNGs and the silent diagnostic reel are separate from the approved cut.
+
+The per-shot runner checks source, settings, timing and checksums before reuse. It decodes completed images and retries an interrupted worker once. Recovery was exercised on copies. A host restart requires persistent storage and relaunch. See the configuration archive for instructions and measurements.
+
+Inspection combined full-file decoding, frame statistics, sampled pictures and native detail checks. No continuous full-size playback, real iPhone test or complete temporal clearance is claimed. The review remains subject to human approval.
