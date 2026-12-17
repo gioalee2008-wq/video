@@ -1,0 +1,104 @@
+{
+  "hd": {
+    "lane": {
+      "i": 240,
+      "seconds": 109.389,
+      "open": 1.717,
+      "peak_mib": 1881.6,
+      "bytes": 1245786,
+      "weight": 182,
+      "mean_abs_Y_at_720": 2.12
+    },
+    "grip": {
+      "i": 39,
+      "seconds": 88.214,
+      "open": 0.79,
+      "peak_mib": 1426.6,
+      "bytes": 1036150,
+      "weight": 577,
+      "mean_abs_Y_at_720": 0.92
+    },
+    "mother": {
+      "i": 855,
+      "seconds": 65.616,
+      "open": 0.853,
+      "peak_mib": 1591.0,
+      "bytes": 641676,
+      "weight": 501,
+      "mean_abs_Y_at_720": 0.496
+    },
+    "human": {
+      "i": 1628,
+      "seconds": 68.987,
+      "open": 0.202,
+      "peak_mib": 1252.1,
+      "bytes": 988522,
+      "weight": 462,
+      "mean_abs_Y_at_720": 0.971
+    },
+    "shadow": {
+      "i": 1777,
+      "seconds": 66.301,
+      "open": 0.147,
+      "peak_mib": 1262.3,
+      "bytes": 954829,
+      "weight": 72,
+      "mean_abs_Y_at_720": 0.83
+    },
+    "estimate": {
+      "hours": 38.98,
+      "png_gb": 1.672
+    }
+  },
+  "native": {
+    "lane": {
+      "i": 240,
+      "seconds": 288.223,
+      "open": 1.65,
+      "peak_mib": 2784.8,
+      "bytes": 2676092,
+      "weight": 182,
+      "mean_abs_Y_at_720": 2.12
+    },
+    "grip": {
+      "i": 39,
+      "seconds": 147.341,
+      "open": 0.57,
+      "peak_mib": 2342.3,
+      "bytes": 2201605,
+      "weight": 577,
+      "mean_abs_Y_at_720": 0.92
+    },
+    "mother": {
+      "i": 855,
+      "seconds": 170.05,
+      "open": 0.899,
+      "peak_mib": 2498.3,
+      "bytes": 1390432,
+      "weight": 501,
+      "mean_abs_Y_at_720": 0.496
+    },
+    "human": {
+      "i": 1628,
+      "seconds": 135.501,
+      "open": 0.254,
+      "peak_mib": 2210.0,
+      "bytes": 2124013,
+      "weight": 462,
+      "mean_abs_Y_at_720": 0.971
+    },
+    "shadow": {
+      "i": 1777,
+      "seconds": 116.786,
+      "open": 0.185,
+      "peak_mib": 2217.7,
+      "bytes": 2057182,
+      "weight": 72,
+      "mean_abs_Y_at_720": 0.83
+    },
+    "estimate": {
+      "hours": 81.58,
+      "png_gb": 3.583
+    }
+  }
+}

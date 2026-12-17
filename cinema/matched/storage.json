@@ -1,0 +1,15 @@
+{
+  "estimate": {
+    "hd": {
+      "packed_gb": 1.0,
+      "warm_min_s": 39.83,
+      "warm_max_s": 64.27
+    },
+    "native": {
+      "packed_gb": 2.073,
+      "warm_min_s": 86.45,
+      "warm_max_s": 154.4
+    }
+  },
+  "free_gb": 1.553649664
+}

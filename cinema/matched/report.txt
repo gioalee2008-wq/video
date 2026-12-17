@@ -1,0 +1,35 @@
+MIDNIGHT  /  Resolution decision  /  V6D
+Fiction inspired by Georgian folklore • private noncommercial evaluation
+
+Recommendation
+Choose 720 × 1280 for the fastest native phone delivery. Keep 1080 × 1920 for the established full-size master if fine foliage and hair are priorities. No complete render has been started. The 720p option would change delivery resolution and requires approval. Never upscale it.
+
+Paired full-frame tests
+Seconds per exposure including evaluation, rendering, PNG save and integrity checks. Peak working memory is the high-water resident size of one Blender worker. All 1080 stills came from the verified parent checkpoint. All 720 stills were newly rendered at exactly the corresponding V6D indices.
+
+Shot            Frame      720p        1080p       Peak MiB, 720 / 1080
+lane             240    109.39 s    288.22 s       1882 / 2785
+grip              39     88.21 s    147.34 s       1427 / 2342
+mother           855     65.62 s    170.05 s       1591 / 2498
+human           1628     68.99 s    135.50 s       1252 / 2210
+shadow          1777     66.30 s    116.79 s       1262 / 2218
+
+Projected cost by shot length
+720p   38.98 hours   1.67 GB raw PNG   1.00 GB lossless packed
+Warm shadow frames, n=31   median 50.76 s   range 39.83–64.27 s   peak 1304 MiB
+Max frame-to-frame mean luma shift 0.080 / 255   plain wall mean absolute change 0.134 / 255
+1080p   81.58 hours   3.58 GB raw PNG   2.07 GB lossless packed
+Warm shadow frames, n=31   median 117.48 s   range 86.45–154.40 s   peak 2238 MiB
+Max frame-to-frame mean luma shift 0.082 / 255   plain wall mean absolute change 0.156 / 255
+
+These are CPU estimates, with 1,794 exposures grouped using the original five scene weights. Only the first frame of each set contributes to the projection. Six black positions are reserved for assembly. Cold timings include some concurrent storage work. Times vary with load, motion, shaders and reuse. Packing, transfer and final encoding are additional. Warm timings exclude the cold start and the cached frame at 1777. No GPU was available.
+
+Picture and motion
+Both use Blender 5.3.1 Cycles, two threads, 100% native resolution, adaptive 4 to 16 samples at 0.085, high-quality Open Image Denoise using albedo and normals, fixed seed 725, half-frame shutter, original lighting, AgX, light tree and persistent data. The mother-light curve is now applied to the imitation only. The processed 1080p pixels match the approved treatment. Original raw frames are preserved.
+The comparison includes 33 consecutive full-frame samples at each resolution. The 1080p right panel is reduced for equal display width. The standalone files retain the respective native resolutions. No frame interpolation or repeated exposures. All three H.264/AAC files decoded at 30 fps with 33 distinct frames, uniform timestamps and a duration of 1.10 seconds. The 48 kHz mix runs from 58.400 to 59.500 with subtitle 24 on its original frames. The full soundtrack and captions remain unchanged.
+At phone size the shadow and indoor performances read similarly. The 1080p village foliage, fine hair and small edges hold more detail. The shadow overlaps the picture frame in both versions. Low average brightness variation and the matched frame inspection support this excerpt only. No full-film stability claim. Village motion, puddle reflections and fast fingers were not rerendered at both sizes. No continuous human playback or physical phone test. Prior approximately 6 mm floor and rug offset is unchanged.
+
+Storage and recovery
+Available production space at inspection was 1.55 GB after preserving the benchmark set. The 3,588 older V3/V4 preview cache files are recoverable in 40 shot archives. Each archived byte stream was checked against the original hash. All original masters remain. The source backup was retrieved from the private site source and checked against all 27 files, including 21 Blender scenes.
+Use bounded rolling storage. Keep only the selected resolution and compact each range. Each checkpoint contains decoded-pixel hashes, the original ICC profile and the timing record. Recovery was tested separately. The PNG container may be regenerated. The working volume can hold the estimated packed 720p set plus a small working range. A whole 1080p set requires additional storage or verified offloading between batches. Store a second copy separately. No remote capacity has been reserved for the full episode.
+No purchases, new generation, paid services or ElevenLabs credits.
