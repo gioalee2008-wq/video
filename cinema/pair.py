@@ -69,7 +69,7 @@ def check_movie(movie,size):
     assert len(hashes)==len(set(hashes))==33
     return dict(file=movie.name,frames=len(hashes),sha256=hashlib.sha256(movie.read_bytes()).hexdigest())
 
-def motion():
+def motion(single=False):
     snd=source.parent/'input/audio/mix.flac'
     lock=json.loads((HERE.parent/'v6d/verification.json').read_text())
     assert hashlib.sha256(snd.read_bytes()).hexdigest()==lock['mix_sha256']
@@ -78,6 +78,7 @@ def motion():
     cue=sub.read_text().strip().split('\n')[-1]
     result={}
     for mode,(w,h) in dims.items():
+        if single and mode!='hd':continue
         movie=dest/f'shadow-{mode}.mp4'
         scale=w//360
         font=ImageFont.truetype('DejaVuSans.ttf',21*scale)
@@ -106,6 +107,8 @@ def motion():
            warm_mean_s=float(np.mean(times)),peak_mib=max(peaks),max_mean_luma_step=float(max(abs(np.diff(means)))),
            wall_mean_abs_step=float(np.abs(np.diff(np.stack(patches),axis=0)).mean()),min_motion=min(steps),
            median_motion=float(np.median(steps)),max_motion=max(steps),peak_step_frame=int(first+1+np.argmax(steps)))
+    if single:
+        print(result);return
     movie=dest/'comparison.mp4'
     graph=("[0:v]pad=720:1352:0:72:color=0x10171d,drawtext=text='720p':fontsize=34:fontcolor=white:x=(w-tw)/2:y=16[l];"
            "[1:v]scale=720:1280:flags=lanczos,pad=720:1352:0:72:color=0x10171d,drawtext=text='1080p':fontsize=34:fontcolor=white:x=(w-tw)/2:y=16[r];[l][r]hstack=inputs=2[v]")
@@ -117,3 +120,4 @@ def motion():
 if __name__=='__main__':
     if 'stills' in sys.argv:stills()
     if 'motion' in sys.argv:motion()
+    if 'hd' in sys.argv:motion(True)

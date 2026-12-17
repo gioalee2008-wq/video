@@ -63,3 +63,17 @@ A render invocation may add --pack to create the checkpoint at completion. Check
 Keep rolling batches small, e.g. 30 positions per job. Preserve all masters. Use a second durable store for completed checkpoints. Verify remote hashes and a fresh restore before retiring any replaceable raw batch. Neither the renderer nor packer automatically deletes raw output. Do not rely on temporary memory for checkpoints. Stop when there is insufficient room for the next batch plus the encoder and safety reserve.
 
 For the benchmark only, pair.py stills motion verifies the two full-frame sets, applies the locked shot treatment, encodes the native excerpts, and compares at 720-pixel width by reducing only the 1080 side. It trims the verified soundtrack at exactly 1,600 stereo sample pairs per video frame. It uses the existing subtitle cue and frame manifest for the final line. This exporter never queues Blender.
+
+### Rolling storage option
+
+For a future authorized render, batch.py accepts explicit shot bounds, with a ceiling of 33 frames per invocation. It commits each range as a lossless checkpoint on the same filesystem. Keep the same range names when resuming. While the job is running the raw images are durable under staging. A worker failure leaves that staging tree intact. Once every member in the new archive has decoded to matching pixels and ICC data, the wrapper atomically installs it and retires only the wrapper's own temporary rendering tree. Existing masters and ordinary shot.py outputs are never included in that cleanup.
+
+The wrapper never renders on --test-restore. Example against the delivered benchmark checkpoint:
+
+```bash
+python midnight/cinema/batch.py shadow 1752 1785 --preset hd --test-restore
+```
+
+Require a separate verified backup of each completed checkpoint. On this workspace keep only the selected production resolution and a short working range locally. Use --restore in a scratch output tree for assembly, with a link or copy at checkpoints/PRESET/SHOT-FIRST-LAST.zip. A new encoder can also read archive.read_frame directly and use lift.picture on the recovered raw pixels. Do not load the entire film into memory. The hard storage limit still applies to raw pictures, duplicate sequences and backup copies. Reserve at least 280 MB for the next bounded batch. Keep additional room for assembly and repeat the capacity check before authorizing the full film.
+
+The private site source has the lock.tar.zst parts outside dist in source/v6d-input. The separate compression of the historical V3 and V4 editorial PNG caches retained their exact bytes. See V3/editorial/cache-archive/RESTORE.txt and V4/editorial/cache-archive/RESTORE.txt in the original workspace. Other masters and audio are unchanged.
