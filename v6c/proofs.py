@@ -13,5 +13,5 @@ for n,i in [('grip',0),('lane',208),('threshold',560)]:
   target=C/'scenes'/(n+'.blend')
   if not target.exists():target.symlink_to(B/'scenes'/target.name)
   cache=C/'optimization/motion'/n
-  if not cache.exists():shutil.copytree(B/'optimization/motion'/n,cache)
+  if not cache.exists() and (B/'optimization/motion'/n).is_dir():shutil.copytree(B/'optimization/motion'/n,cache)
  rc.profile('motion',n,i,i+60,False)

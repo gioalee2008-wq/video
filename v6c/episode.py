@@ -52,6 +52,13 @@ def draw(im,n,i,cues):
  return k,min(t[0] for t in boxes),boxes[0][1],max(t[2] for t in boxes),boxes[-1][-1]
 def frames():
  cues=captions()
+ # Fresh Blender PNGs embed new Date and RenderTime chunks. On recovery
+ # validate their scene, local frame and original cut, then verify the export.
+ rebuild=(Q/'approved.csv').exists()
+ if rebuild:
+  original=Q/'approved.csv'
+  assert v.sha(original)==next(line.split()[0] for line in (Path(__file__).parent/'OVERLAY.sha256').read_text().splitlines() if line.endswith('qa/timeline.csv'))
+  approved={row['shot']:row for row in csv.DictReader(original.open())}
  with open(Q/'timeline.csv','w') as manifest:
   w=csv.writer(manifest);w.writerow(('start','stop_exclusive','shot','source','scene_sha256'))
   for a,z,n in cuts:
@@ -63,11 +70,16 @@ def frames():
    elif n in ('grip','lane','one'):base=B/'frames'/n;sc=B;tag='V6B'
    elif n in ('latch','footfall','contact','mother'):base=H/'frames'/n;sc=H;tag='V6A'
    else:base=v.choose(n);sc=v.I;tag='V5'
-   w.writerow([a,z,n,tag,v.sha(sc/'scenes'/(n+'.blend'))])
+   scene=sc/'scenes'/(n+'.blend')
+   record=[a,z,n,tag,v.sha(scene)]
+   if rebuild:assert list(map(str,record))==list(approved[n].values()),n
+   w.writerow(record)
    for i in range(a,z):
     f=i-(180 if n=='passage' else v.offset(n))+1;p=base/f'{f:04}.png';h=v.sha(p)
-    if sc!=C:assert h==(raw[i]['png'] if i<1002 else prior[i]['png_hash']),(n,i)
-    im=Image.open(p).convert('RGB')
+    with Image.open(p) as pic:
+     if sc!=C and h!=(raw[i]['png'] if i<1002 else prior[i]['png_hash']):
+      assert rebuild and Path(pic.info['File']).resolve()==scene.resolve() and int(pic.info['Frame'])==f,(n,i)
+     im=pic.convert('RGB')
     if n in ('lane','passage'):im=paint(im,'lane')
     elif i<1050:im=old.grade(im,n)
     else:im=v.grade(im,n)

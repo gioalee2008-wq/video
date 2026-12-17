@@ -50,3 +50,16 @@ For a future authorized narrator handoff, work in a new revision. Use a single c
 Blender 5.3.1 evaluated the revised door and the five morning dialogue shots. The hand test checks the mesh against eight surrounding surfaces every frame. Positive gaps are vertex distances to the door's local bounds, not pressure measurements. Mouth-control onset versus recorded energy is a timing check, not an assessment of every phoneme. The visualization retains the previous acting curves and final shadow. V6B ceiling, blanket and planted-foot checks apply to unchanged performances. They were not repeated for this edit.
 
 The editorial uses native 360 × 640 Workbench images with a shot grade. The short Cycles clips are 288 × 512, 8 samples maximum, fixed seed, half-frame shutter and a fixed lift on the doorway. They test light and motion at review size. Do not extrapolate them to 1080 × 1920 quality. No interpolation or upscaling is used. Verification covers source hashes, decoded video cadence, neighboring identical frames, captions, AAC duration and correlation, and frame-to-frame luminance. Full-speed viewing, listening and iPhone playback require human review.
+
+## Recovery when the temporary picture caches are gone
+
+The archive includes qa/timeline.csv. Before starting fresh recovery, copy the original file to qa/approved.csv in the new V6C folder. Its SHA-256 must match OVERLAY.sha256. This enables validation of scene hashes, exact frame ranges, local frame numbers and source file metadata for fresh PNGs, which contain new Date and RenderTime fields. Leave the original verification files untouched. Restore qa/frames.csv from V6A checks.zip and qa/preview.csv from V6B checks.zip into their respective version folders. Use default paths or set the same environment variables for every command. Keep V4 memory and shadow plus Integrated/qa/MIDNIGHT-V5-editorial.csv. Run only missing shots.
+
+```bash
+cp "$V6C/qa/timeline.csv" "$V6C/qa/approved.csv"
+run-bpy midnight/v6b/revise.py render grip lane one
+run-bpy midnight/v6a/director.py render latch footfall contact mother
+run-bpy midnight/integration/picture.py vigil shut two plea grief tell yes ask answer human
+```
+
+Then run the two inserts, proofs, checks and exports as above. Compare delivered film hashes with verification.json. Preserve finished review files outside temporary caches. During recovery the first 102 lane frames are sufficient, since passage takes over at global 282. Light bounce limits and compositing are intentionally shot-specific. The audit records and checks settings per clip.

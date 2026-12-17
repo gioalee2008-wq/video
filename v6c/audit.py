@@ -51,8 +51,7 @@ for key in ('opening','village','door'):
  rows=table(key)
  stats=[json.loads((C/'optimization/motion'/row['shot']/('%04d.json'%int(row['index']))).read_text()) for row in rows]
  assert len(stats)==60 and all(s['settings']==stats[0]['settings'] for s in stats)
- if 'cycles' in result:assert result['cycles']==stats[0]['settings']
- result['cycles']=stats[0]['settings']
+ d['cycles']=stats[0]['settings']
  result[key]=d
 (q/'verification.json').write_text(json.dumps(result,indent=2)+'\n')
 print(result['mouth_control_onset_minus_energy_frames'])
