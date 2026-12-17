@@ -1,0 +1,43 @@
+{
+  "sha256": "5fb7f2c8ccb3c5d6496f3d62a54a8b6f06bd728b3b07606b5fd051ff8a1264f1",
+  "frames": 1800,
+  "rate": "30/1",
+  "resolution": [
+    360,
+    640
+  ],
+  "seconds": "60.000000",
+  "black": [
+    1794,
+    1795,
+    1796,
+    1797,
+    1798,
+    1799
+  ],
+  "peak": 0.719245195388794,
+  "adjacent_equal": [
+    1795,
+    1796,
+    1797,
+    1798,
+    1799
+  ],
+  "first": 0,
+  "distinct_sources": 1794,
+  "correlation": 0.9997921419344602,
+  "dialogue_cues": 23,
+  "subtitle_cues": 24,
+  "opening_words": 50,
+  "reused_animated_frames": 1656,
+  "changed_png_indices_inclusive": [
+    1050,
+    1187
+  ],
+  "integrated_lufs": -19.2,
+  "true_peak_dbtp": -2.9,
+  "lra_lu": 9.5,
+  "scene_sha256": "7a39f1f6e1ab929fc2878ff3d44aec7ed13444f12e6dbb27df2d3417419b33c7",
+  "srt_sha256": "0d96170ac60d90a27664206d94e31ae112ba63e532a51e66200e47d95e42a9d5",
+  "mix_sha256": "627f9414fa61df5dee2a1d80746877bbb7ed5397bc43b9eb26480bbf869ac214"
+}
