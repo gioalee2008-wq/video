@@ -1,0 +1,91 @@
+{
+  "seconds_per_frame_target": 20.067,
+  "projected_episode_hours": {
+    "rerender_approved_hd_projection_h": 38.47,
+    "only_motion_tested_shots_change_projection_h": 36.96,
+    "indoor_4_and_outdoors_approved_16_if_each_passes_projection_h": 15.17,
+    "4_everywhere_rejected_projection_h": 11.07
+  },
+  "fixture_render_eval_and_save_seconds": {
+    "lane": {
+      "hd": 109.38932673700037,
+      "hd4": 28.251713535995805,
+      "hd8": 52.91436344700196,
+      "hd4-short": 28.650492027001746
+    },
+    "grip": {
+      "hd": 88.21367084099984,
+      "hd4": 18.583972353000718
+    },
+    "mother": {
+      "hd": 65.61574581600144,
+      "hd4": 21.256898703002662
+    },
+    "threshold": {
+      "hd": 43.73311747000116,
+      "hd4": 22.38284844900045
+    },
+    "human": {
+      "hd": 68.98655069099914,
+      "hd4": 26.243579519999912
+    },
+    "shadow": {
+      "hd": 66.30079169400415,
+      "hd4": 19.451768988998083
+    }
+  },
+  "motion": {
+    "shadow": {
+      "hd": {
+        "warm_median_seconds": 46.79441073799899,
+        "warm_n": 11,
+        "wall_luma_step_mean": 0.1305551677942276,
+        "wall_luma_step_max_frame_mean": 0.13665980100631714,
+        "frame_luma_step_mean": 0.5523427724838257,
+        "sha256": "dd6a1814916af414fedbeafc6725f84a5ba5e38b185f777fe7f851a76997483a"
+      },
+      "hd4": {
+        "warm_median_seconds": 19.137403648001055,
+        "warm_n": 10,
+        "wall_luma_step_mean": 0.14780716598033905,
+        "wall_luma_step_max_frame_mean": 0.1612011343240738,
+        "frame_luma_step_mean": 0.6262229681015015,
+        "sha256": "7152293dbe5aae01043b9508e2d394fb8774b7dbd346fdf8bfb52b6ced3dfbb2"
+      },
+      "pair": {
+        "first": 1769,
+        "stop_exclusive": 1781,
+        "frames": 12,
+        "differential_temporal_mae": 0.6055743098258972,
+        "sha256": "5e4ebe1d009fddf3af2584f8fc764a0022dc777aaac6d126f799a65e94938889"
+      }
+    },
+    "threshold": {
+      "hd": {
+        "warm_median_seconds": 54.15168189349788,
+        "warm_n": 4,
+        "wall_luma_step_mean": 0.07444444298744202,
+        "wall_luma_step_max_frame_mean": 0.08162393420934677,
+        "frame_luma_step_mean": 3.080875873565674,
+        "sha256": "201acd6a1b99561735ebebe25752a6ceeb53b40c230f68c146b1f9ad07cc2eb7"
+      },
+      "hd4": {
+        "warm_median_seconds": 19.402006615498976,
+        "warm_n": 4,
+        "wall_luma_step_mean": 0.08953846246004105,
+        "wall_luma_step_max_frame_mean": 0.11376068741083145,
+        "frame_luma_step_mean": 3.0240671634674072,
+        "sha256": "51d3f62cac48a1cbd61a26c8d9c9d57a68a9dc597ed5fbb7cc79365508de2849"
+      },
+      "pair": {
+        "first": 611,
+        "stop_exclusive": 617,
+        "frames": 6,
+        "differential_temporal_mae": 0.6018275022506714,
+        "sha256": "361eae6a8f1ea8891081a184fbda118ccf573d006508c5d223d45c2470da8953"
+      }
+    }
+  },
+  "eevee_probe_exit": 124,
+  "local_available_bytes": 381186048
+}
