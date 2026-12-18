@@ -107,12 +107,17 @@ for i in range(start,stop):
         except (OSError,AssertionError,KeyError,ValueError,TypeError,zlib.error):pass
     if path.exists() or side.exists():
         print('REPAIR',i,flush=True)
-    if shutil.disk_usage(folder).free<64*1024**2:raise OSError('Keep 64 MiB free')
+    explicit_floor=int(os.getenv('MIDNIGHT_MIN_FREE_BYTES','0'))
+    write_reserve=(3*W*H+65536) if explicit_floor else 0
+    if shutil.disk_usage(folder).free < max(64*1024**2, explicit_floor+write_reserve):
+        raise OSError(f'Insufficient disk space for frame {i} plus the free-space reserve')
     print('START',shot,i,preset,flush=True)
     t=clock();s.frame_set(spec['local']);eval_time=clock()-t
     t=clock()
     assert b.ops.render.render()=={'FINISHED'}
     render=clock()-t;t=clock()
+    if explicit_floor and shutil.disk_usage(folder).free < explicit_floor+write_reserve:
+        raise OSError(f'Insufficient disk space to save frame {i} and keep the free-space reserve')
     tmp=path.with_suffix('.partial.png')
     b.data.images['Render Result'].save_render(str(tmp),scene=s)
     digest=validate(tmp)
