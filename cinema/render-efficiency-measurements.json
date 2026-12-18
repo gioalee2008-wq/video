@@ -1,0 +1,803 @@
+{
+  "motion": {
+    "grip": {
+      "hd": {
+        "warm_n": 28,
+        "warm_median_seconds": 52.58337708000181,
+        "warm_mean_seconds": 52.39881570864314,
+        "native_sha256": "1b0ea583cab2eda0ece7a982140e0e72359d59d8f0e5988f4e3c74fefaca35b0"
+      },
+      "hd4": {
+        "warm_n": 28,
+        "warm_median_seconds": 20.996760033995088,
+        "warm_mean_seconds": 20.57715952406995,
+        "native_sha256": "a4cf2bf124f191dfe780fa055a3ae8b038e05bedb7773837ab28d8dd062bd3c9"
+      },
+      "regions": {
+        "shadow_wall": {
+          "bounds": [
+            66,
+            62,
+            532,
+            515
+          ],
+          "luma_mae": 1.2662273645401,
+          "luma_bias": -0.5762982368469238,
+          "mean_baseline_luma": 65.32087707519531,
+          "candidate_texture_ratio": 1.0589459235104706,
+          "luma_bias_range": 0.43345269560813904,
+          "baseline_adjacent_mean": 2.0823659896850586,
+          "candidate_adjacent_mean": 2.0701680183410645,
+          "residual_adjacent_mean": 0.7883004546165466
+        },
+        "blanket": {
+          "bounds": [
+            183,
+            918,
+            670,
+            1200
+          ],
+          "luma_mae": 1.548293948173523,
+          "luma_bias": -0.21172566711902618,
+          "mean_baseline_luma": 43.188209533691406,
+          "candidate_texture_ratio": 0.9228530303221885,
+          "luma_bias_range": 0.19027334451675415,
+          "baseline_adjacent_mean": 3.3562490940093994,
+          "candidate_adjacent_mean": 3.243798017501831,
+          "residual_adjacent_mean": 1.7719491720199585
+        },
+        "quiet_wall": {
+          "bounds": [
+            14,
+            70,
+            60,
+            460
+          ],
+          "luma_mae": 1.2734280824661255,
+          "luma_bias": -0.6251486539840698,
+          "mean_baseline_luma": 80.26051330566406,
+          "candidate_texture_ratio": 1.103609543472352,
+          "luma_bias_range": 0.4528985321521759,
+          "baseline_adjacent_mean": 0.6312440037727356,
+          "candidate_adjacent_mean": 0.7178795337677002,
+          "residual_adjacent_mean": 0.5665378570556641
+        }
+      },
+      "pair": {
+        "first": 24,
+        "stop_exclusive": 54,
+        "frames": 30,
+        "differential_temporal_mae": 1.291378378868103,
+        "worst_step_index": 41,
+        "mean_luma_error": 1.4857685565948486,
+        "average_luma_bias": -0.28804197907447815,
+        "sha256": "bff003b85125a417e329d5cbc712cea453bff9a27fc3a56edcf1277f0b003870"
+      }
+    },
+    "mother": {
+      "hd": {
+        "warm_n": 28,
+        "warm_median_seconds": 52.363817080502486,
+        "warm_mean_seconds": 54.97923660928505,
+        "native_sha256": "d47a37c29ccf1757158f9e69ee49ec574ac977eaa8276667768e012a3c91cbd1"
+      },
+      "hd4": {
+        "warm_n": 28,
+        "warm_median_seconds": 19.72725468200224,
+        "warm_mean_seconds": 20.872233194607492,
+        "native_sha256": "73ce9f77f88556b117e8e9354b3d9ffd26a0b8d1d0fff25f8acd691cba6c6f74"
+      },
+      "regions": {
+        "hair_eyes": {
+          "bounds": [
+            190,
+            332,
+            355,
+            720
+          ],
+          "luma_mae": 0.6679928302764893,
+          "luma_bias": -0.13665053248405457,
+          "mean_baseline_luma": 29.109102249145508,
+          "candidate_texture_ratio": 0.996479843147338,
+          "luma_bias_range": 0.1303655058145523,
+          "baseline_adjacent_mean": 1.357561707496643,
+          "candidate_adjacent_mean": 1.4345834255218506,
+          "residual_adjacent_mean": 0.8870153427124023
+        },
+        "dark_wall": {
+          "bounds": [
+            60,
+            170,
+            159,
+            490
+          ],
+          "luma_mae": 0.16256102919578552,
+          "luma_bias": -0.01772727258503437,
+          "mean_baseline_luma": 44.20696258544922,
+          "candidate_texture_ratio": 1.010827974493749,
+          "luma_bias_range": 0.20277777314186096,
+          "baseline_adjacent_mean": 0.08788423240184784,
+          "candidate_adjacent_mean": 0.10743752121925354,
+          "residual_adjacent_mean": 0.1708616316318512
+        },
+        "door_edge": {
+          "bounds": [
+            334,
+            228,
+            382,
+            1020
+          ],
+          "luma_mae": 0.8838874697685242,
+          "luma_bias": -0.20859111845493317,
+          "mean_baseline_luma": 12.87117862701416,
+          "candidate_texture_ratio": 1.004324787721201,
+          "luma_bias_range": 0.6772148609161377,
+          "baseline_adjacent_mean": 1.0993283987045288,
+          "candidate_adjacent_mean": 1.250151515007019,
+          "residual_adjacent_mean": 1.032063603401184
+        }
+      },
+      "pair": {
+        "first": 840,
+        "stop_exclusive": 870,
+        "frames": 30,
+        "differential_temporal_mae": 0.32002362608909607,
+        "worst_step_index": 869,
+        "mean_luma_error": 0.3170899748802185,
+        "average_luma_bias": -0.0015222800429910421,
+        "sha256": "54b0b60d20547343b86d9f6434c30b81b5905780d3b4a2028e018c59b239708d"
+      }
+    },
+    "human": {
+      "hd": {
+        "warm_n": 27,
+        "warm_median_seconds": 65.34586340500391,
+        "warm_mean_seconds": 64.74002241244415,
+        "native_sha256": "44280cbe1ca2d83f7a3724c212605d9974f71813161012c46fd7a584a3686ff5"
+      },
+      "hd4": {
+        "warm_n": 27,
+        "warm_median_seconds": 23.253405698007555,
+        "warm_mean_seconds": 22.618878689740356,
+        "native_sha256": "5c8e3246b8373f45240645c6eb48c801950a511c70962f7b7fd0b7f4753e96d8"
+      },
+      "regions": {
+        "face": {
+          "bounds": [
+            112,
+            330,
+            641,
+            654
+          ],
+          "luma_mae": 1.4091544151306152,
+          "luma_bias": -0.0553472675383091,
+          "mean_baseline_luma": 126.8595962524414,
+          "candidate_texture_ratio": 1.0157768858907406,
+          "luma_bias_range": 0.23988890647888184,
+          "baseline_adjacent_mean": 1.5331382751464844,
+          "candidate_adjacent_mean": 1.7148081064224243,
+          "residual_adjacent_mean": 1.1423835754394531
+        },
+        "fabric": {
+          "bounds": [
+            235,
+            770,
+            535,
+            1050
+          ],
+          "luma_mae": 0.8577380776405334,
+          "luma_bias": 0.19437222182750702,
+          "mean_baseline_luma": 52.98788070678711,
+          "candidate_texture_ratio": 1.0468123948707813,
+          "luma_bias_range": 0.13450001180171967,
+          "baseline_adjacent_mean": 0.31102463603019714,
+          "candidate_adjacent_mean": 0.3956075608730316,
+          "residual_adjacent_mean": 0.49250492453575134
+        },
+        "wood": {
+          "bounds": [
+            2,
+            790,
+            98,
+            1165
+          ],
+          "luma_mae": 1.7928212881088257,
+          "luma_bias": -0.08012499660253525,
+          "mean_baseline_luma": 85.74515533447266,
+          "candidate_texture_ratio": 1.0015783768077309,
+          "luma_bias_range": 0.7094721794128418,
+          "baseline_adjacent_mean": 1.3193812370300293,
+          "candidate_adjacent_mean": 1.4121475219726562,
+          "residual_adjacent_mean": 0.9947969317436218
+        },
+        "wall_shadow": {
+          "bounds": [
+            16,
+            364,
+            111,
+            655
+          ],
+          "luma_mae": 0.8310291171073914,
+          "luma_bias": -0.14421896636486053,
+          "mean_baseline_luma": 113.43170166015625,
+          "candidate_texture_ratio": 0.9885325907363353,
+          "luma_bias_range": 0.5148490071296692,
+          "baseline_adjacent_mean": 0.5725535154342651,
+          "candidate_adjacent_mean": 0.6324608325958252,
+          "residual_adjacent_mean": 0.5725297927856445
+        }
+      },
+      "pair": {
+        "first": 1614,
+        "stop_exclusive": 1644,
+        "frames": 30,
+        "differential_temporal_mae": 0.8539515137672424,
+        "worst_step_index": 1631,
+        "mean_luma_error": 1.2031970024108887,
+        "average_luma_bias": -0.09244100749492645,
+        "sha256": "68cdaae7ff8530c921c6da46f36bf8c9022cfdd981313cfbffa0a24e61c77512"
+      }
+    },
+    "production-time-and-storage": {
+      "approved_16_projection_hours": 30.8,
+      "one_second_passes_only_projection_hours": 29.82,
+      "including_prior_subsecond_passes_projection_hours": 28.46,
+      "pending_one_second_comparisons": [],
+      "free_persistent_bytes": 1344122880,
+      "previous_approved_lossless_estimate_bytes": 1000000000,
+      "batch_working_reserve_bytes": 280000000,
+      "notes": "Estimates exclude cold worker starts, checkpoint writes, transfer, and the final encode. Other shots use families only to estimate cost. They keep the approved 16-sample settings.",
+      "plan": [
+        {
+          "shot": "grip",
+          "frame_count": 90,
+          "preset": "hd",
+          "note": "One-second benchmark complete. See the visual review.",
+          "seconds": 4715.893413777882,
+          "approved_seconds": 4715.893413777882,
+          "seconds_with_prior_short_passes": 4715.893413777882
+        },
+        {
+          "shot": "latch",
+          "frame_count": 90,
+          "preset": "hd",
+          "note": "Keep 16 until shot-specific motion passes.",
+          "seconds": 4715.893413777882,
+          "approved_seconds": 4715.893413777882,
+          "seconds_with_prior_short_passes": 4715.893413777882
+        },
+        {
+          "shot": "lane",
+          "frame_count": 102,
+          "preset": "hd",
+          "note": "Keep 16 for exterior foliage and reflections.",
+          "seconds": 11157.711327174038,
+          "approved_seconds": 11157.711327174038,
+          "seconds_with_prior_short_passes": 11157.711327174038
+        },
+        {
+          "shot": "passage",
+          "frame_count": 80,
+          "preset": "hd",
+          "note": "Keep 16 for exterior foliage and reflections.",
+          "seconds": 8751.14613896003,
+          "approved_seconds": 8751.14613896003,
+          "seconds_with_prior_short_passes": 8751.14613896003
+        },
+        {
+          "shot": "vigil",
+          "frame_count": 124,
+          "preset": "hd",
+          "note": "Keep 16 until shot-specific motion passes.",
+          "seconds": 6497.45314787175,
+          "approved_seconds": 6497.45314787175,
+          "seconds_with_prior_short_passes": 6497.45314787175
+        },
+        {
+          "shot": "shut",
+          "frame_count": 63,
+          "preset": "hd",
+          "note": "Keep 16 until shot-specific motion passes.",
+          "seconds": 3301.125389644518,
+          "approved_seconds": 3301.125389644518,
+          "seconds_with_prior_short_passes": 3301.125389644518
+        },
+        {
+          "shot": "threshold",
+          "frame_count": 84,
+          "preset": "hd",
+          "note": "Earlier subsecond benchmark only. Keep 16 for the one-second standard.",
+          "seconds": 4548.741279053822,
+          "approved_seconds": 4548.741279053822,
+          "seconds_with_prior_short_passes": 1629.768555701914
+        },
+        {
+          "shot": "one",
+          "frame_count": 64,
+          "preset": "hd",
+          "note": "Keep 16 until shot-specific motion passes.",
+          "seconds": 3518.6711429942434,
+          "approved_seconds": 3518.6711429942434,
+          "seconds_with_prior_short_passes": 3518.6711429942434
+        },
+        {
+          "shot": "footfall",
+          "frame_count": 29,
+          "preset": "hd",
+          "note": "Keep 16 until shot-specific motion passes.",
+          "seconds": 1594.3978616692666,
+          "approved_seconds": 1594.3978616692666,
+          "seconds_with_prior_short_passes": 1594.3978616692666
+        },
+        {
+          "shot": "contact",
+          "frame_count": 26,
+          "preset": "hd",
+          "note": "Keep 16 until shot-specific motion passes.",
+          "seconds": 1429.4601518414113,
+          "approved_seconds": 1429.4601518414113,
+          "seconds_with_prior_short_passes": 1429.4601518414113
+        },
+        {
+          "shot": "two",
+          "frame_count": 58,
+          "preset": "hd",
+          "note": "Keep 16 until shot-specific motion passes.",
+          "seconds": 3188.795723338533,
+          "approved_seconds": 3188.795723338533,
+          "seconds_with_prior_short_passes": 3188.795723338533
+        },
+        {
+          "shot": "mother",
+          "frame_count": 104,
+          "preset": "hd4",
+          "note": "One-second benchmark complete. See the visual review.",
+          "seconds": 2170.712252239179,
+          "approved_seconds": 5717.840607365645,
+          "seconds_with_prior_short_passes": 2170.712252239179
+        },
+        {
+          "shot": "plea",
+          "frame_count": 136,
+          "preset": "hd",
+          "note": "Keep 16 until shot-specific motion passes.",
+          "seconds": 7477.176178862767,
+          "approved_seconds": 7477.176178862767,
+          "seconds_with_prior_short_passes": 7477.176178862767
+        },
+        {
+          "shot": "memory",
+          "frame_count": 138,
+          "preset": "hd",
+          "note": "Keep 16 until shot-specific motion passes.",
+          "seconds": 7231.036567792754,
+          "approved_seconds": 7231.036567792754,
+          "seconds_with_prior_short_passes": 7231.036567792754
+        },
+        {
+          "shot": "grief",
+          "frame_count": 72,
+          "preset": "hd",
+          "note": "Keep 16 until shot-specific motion passes.",
+          "seconds": 3772.7147310223063,
+          "approved_seconds": 3772.7147310223063,
+          "seconds_with_prior_short_passes": 3772.7147310223063
+        },
+        {
+          "shot": "tell",
+          "frame_count": 114,
+          "preset": "hd",
+          "note": "Keep 16 until shot-specific motion passes.",
+          "seconds": 7380.3625550186325,
+          "approved_seconds": 7380.3625550186325,
+          "seconds_with_prior_short_passes": 7380.3625550186325
+        },
+        {
+          "shot": "ask",
+          "frame_count": 54,
+          "preset": "hd",
+          "note": "Keep 16 until shot-specific motion passes.",
+          "seconds": 3495.961210271984,
+          "approved_seconds": 3495.961210271984,
+          "seconds_with_prior_short_passes": 3495.961210271984
+        },
+        {
+          "shot": "yes",
+          "frame_count": 52,
+          "preset": "hd",
+          "note": "Keep 16 until shot-specific motion passes.",
+          "seconds": 3366.481165447096,
+          "approved_seconds": 3366.481165447096,
+          "seconds_with_prior_short_passes": 3366.481165447096
+        },
+        {
+          "shot": "answer",
+          "frame_count": 107,
+          "preset": "hd",
+          "note": "Keep 16 until shot-specific motion passes.",
+          "seconds": 6927.182398131524,
+          "approved_seconds": 6927.182398131524,
+          "seconds_with_prior_short_passes": 6927.182398131524
+        },
+        {
+          "shot": "human",
+          "frame_count": 135,
+          "preset": "hd",
+          "note": "One-second benchmark complete. See the visual review.",
+          "seconds": 8739.90302567996,
+          "approved_seconds": 8739.90302567996,
+          "seconds_with_prior_short_passes": 8739.90302567996
+        },
+        {
+          "shot": "shadow",
+          "frame_count": 72,
+          "preset": "hd",
+          "note": "Earlier subsecond benchmark only. Keep 16 for the one-second standard.",
+          "seconds": 3369.197573135927,
+          "approved_seconds": 3369.197573135927,
+          "seconds_with_prior_short_passes": 1377.893062656076
+        }
+      ]
+    }
+  },
+  "efficiency": {
+    "capacity": {
+      "packed_video_estimate_bytes": 960200486,
+      "persistent_free_bytes": 1336602624,
+      "free_floor_bytes": 200000000,
+      "working_batch_reserve_bytes": 94570752,
+      "streaming_final_export_reserve_bytes": 124000000,
+      "estimated_peak_with_floor_bytes": 1284200486,
+      "margin_bytes": 52402138,
+      "estimated_fit": true,
+      "per_shot": [
+        {
+          "shot": "grip",
+          "frame_count": 90,
+          "preset": "hd",
+          "codec_projection": "ffv1",
+          "bytes_per_frame": 632480
+        },
+        {
+          "shot": "latch",
+          "frame_count": 90,
+          "preset": "hd",
+          "codec_projection": "ffv1",
+          "bytes_per_frame": 632480
+        },
+        {
+          "shot": "lane",
+          "frame_count": 102,
+          "preset": "hd",
+          "codec_projection": "webp",
+          "bytes_per_frame": 837990
+        },
+        {
+          "shot": "passage",
+          "frame_count": 80,
+          "preset": "hd",
+          "codec_projection": "webp",
+          "bytes_per_frame": 837990
+        },
+        {
+          "shot": "vigil",
+          "frame_count": 124,
+          "preset": "hd",
+          "codec_projection": "ffv1",
+          "bytes_per_frame": 632480
+        },
+        {
+          "shot": "shut",
+          "frame_count": 63,
+          "preset": "hd",
+          "codec_projection": "ffv1",
+          "bytes_per_frame": 632480
+        },
+        {
+          "shot": "threshold",
+          "frame_count": 84,
+          "preset": "hd",
+          "codec_projection": "rgb264",
+          "bytes_per_frame": 406470
+        },
+        {
+          "shot": "one",
+          "frame_count": 64,
+          "preset": "hd",
+          "codec_projection": "webp",
+          "bytes_per_frame": 302662
+        },
+        {
+          "shot": "footfall",
+          "frame_count": 29,
+          "preset": "hd",
+          "codec_projection": "webp",
+          "bytes_per_frame": 302662
+        },
+        {
+          "shot": "contact",
+          "frame_count": 26,
+          "preset": "hd",
+          "codec_projection": "webp",
+          "bytes_per_frame": 302662
+        },
+        {
+          "shot": "two",
+          "frame_count": 58,
+          "preset": "hd",
+          "codec_projection": "webp",
+          "bytes_per_frame": 302662
+        },
+        {
+          "shot": "mother",
+          "frame_count": 104,
+          "preset": "hd4",
+          "codec_projection": "rgb264",
+          "bytes_per_frame": 226192
+        },
+        {
+          "shot": "plea",
+          "frame_count": 136,
+          "preset": "hd",
+          "codec_projection": "webp",
+          "bytes_per_frame": 302662
+        },
+        {
+          "shot": "memory",
+          "frame_count": 138,
+          "preset": "hd",
+          "codec_projection": "ffv1",
+          "bytes_per_frame": 632480
+        },
+        {
+          "shot": "grief",
+          "frame_count": 72,
+          "preset": "hd",
+          "codec_projection": "ffv1",
+          "bytes_per_frame": 632480
+        },
+        {
+          "shot": "tell",
+          "frame_count": 114,
+          "preset": "hd",
+          "codec_projection": "rgb264",
+          "bytes_per_frame": 551470
+        },
+        {
+          "shot": "ask",
+          "frame_count": 54,
+          "preset": "hd",
+          "codec_projection": "rgb264",
+          "bytes_per_frame": 551470
+        },
+        {
+          "shot": "yes",
+          "frame_count": 52,
+          "preset": "hd",
+          "codec_projection": "rgb264",
+          "bytes_per_frame": 551470
+        },
+        {
+          "shot": "answer",
+          "frame_count": 107,
+          "preset": "hd",
+          "codec_projection": "rgb264",
+          "bytes_per_frame": 551470
+        },
+        {
+          "shot": "human",
+          "frame_count": 135,
+          "preset": "hd",
+          "codec_projection": "rgb264",
+          "bytes_per_frame": 551470
+        },
+        {
+          "shot": "shadow",
+          "frame_count": 72,
+          "preset": "hd",
+          "codec_projection": "rgb264",
+          "bytes_per_frame": 493966
+        }
+      ],
+      "limits": "Representative measured frame sizes. Packing and final assembly run separately. No remote full-film quota assumed."
+    },
+    "compression": {
+      "grip": {
+        "first": 24,
+        "stop_exclusive": 40,
+        "frames": 16,
+        "preset": "hd",
+        "bytes": {
+          "webp": 10560748,
+          "rgb264": 11476376,
+          "ffv1": 10086917
+        },
+        "cpu_encode_seconds": {
+          "webp_with_decode_check": 13.693504,
+          "rgb264": 1.996532000000002,
+          "ffv1": 2.483743999999998
+        }
+      },
+      "mother": {
+        "first": 840,
+        "stop_exclusive": 856,
+        "frames": 16,
+        "preset": "hd4",
+        "bytes": {
+          "webp": 4813702,
+          "rgb264": 3586296,
+          "ffv1": 5548749
+        },
+        "cpu_encode_seconds": {
+          "webp_with_decode_check": 11.836855,
+          "rgb264": 1.0555330000000005,
+          "ffv1": 1.9269490000000005
+        }
+      },
+      "threshold": {
+        "first": 611,
+        "stop_exclusive": 617,
+        "frames": 6,
+        "preset": "hd",
+        "bytes": {
+          "webp": 2493548,
+          "rgb264": 2426531,
+          "ffv1": 2919198
+        },
+        "cpu_encode_seconds": {
+          "webp_with_decode_check": 5.651744000000001,
+          "rgb264": 0.5770660000000021,
+          "ffv1": 1.440845000000003
+        }
+      },
+      "shadow": {
+        "first": 1752,
+        "stop_exclusive": 1768,
+        "frames": 16,
+        "preset": "hd",
+        "bytes": {
+          "webp": 9125912,
+          "rgb264": 7870687,
+          "ffv1": 9398004
+        },
+        "cpu_encode_seconds": {
+          "webp_with_decode_check": 14.130486999999995,
+          "rgb264": 1.494462999999996,
+          "ffv1": 2.273057999999999
+        }
+      },
+      "human": {
+        "first": 1614,
+        "stop_exclusive": 1630,
+        "frames": 16,
+        "preset": "hd",
+        "bytes": {
+          "webp": 9358160,
+          "rgb264": 8790752,
+          "ffv1": 9452284
+        },
+        "cpu_encode_seconds": {
+          "webp_with_decode_check": 20.092738,
+          "rgb264": 3.592162,
+          "ffv1": 2.6436160000000006
+        },
+        "cpu_decode_seconds": {
+          "rgb264": 2.0293079999999994,
+          "ffv1": 2.093088
+        }
+      }
+    },
+    "scene-audit": {
+      "grip": {
+        "camera": "V3 camera",
+        "lights": 14,
+        "mesh_datablocks": 330,
+        "objects": 393,
+        "external_libraries": 0,
+        "compositor_nodes": [],
+        "sequencer_present": true,
+        "transparent_film": false
+      },
+      "lane": {
+        "camera": "Exterior | Street-level wide",
+        "lights": 33,
+        "mesh_datablocks": 110,
+        "objects": 6900,
+        "external_libraries": 0,
+        "compositor_nodes": [
+          "CompositorNodeRLayers",
+          "CompositorNodeGlare",
+          "NodeGroupOutput"
+        ],
+        "sequencer_present": true,
+        "transparent_film": false
+      },
+      "mother": {
+        "camera": "V3 camera",
+        "lights": 17,
+        "mesh_datablocks": 329,
+        "objects": 394,
+        "external_libraries": 0,
+        "compositor_nodes": [],
+        "sequencer_present": true,
+        "transparent_film": false
+      },
+      "human": {
+        "camera": "V3 camera",
+        "lights": 9,
+        "mesh_datablocks": 369,
+        "objects": 433,
+        "external_libraries": 0,
+        "compositor_nodes": [],
+        "sequencer_present": true,
+        "transparent_film": false
+      }
+    },
+    "threads": {
+      "one_worker_two_threads": 62.41524275399934,
+      "two_workers_one_thread_each": 56.527553934000025
+    },
+    "experiment-pictures": {
+      "grip": {
+        "times": {
+          "high_cold": 84.68939813899851,
+          "balanced_warm": 92.32803087299908,
+          "high_warm": 67.2317644959985
+        },
+        "scene_sha256": "186af560db6e95f2952b03dffc29ca89d15ee98e93f469ecaf1b0614a536a480",
+        "frame": 39,
+        "camera": "V3 camera",
+        "lights": 14,
+        "build": "6dba84d904e6",
+        "picture_metrics": {
+          "mean_luma_error": 0.0,
+          "luma_bias": 0.0,
+          "rgb_psnr_db": null,
+          "exact_pixels": true
+        },
+        "texture_region": {
+          "mean_luma_error": 0.0,
+          "luma_bias": 0.0,
+          "rgb_psnr_db": null,
+          "exact_pixels": true
+        }
+      },
+      "human": {
+        "times": {
+          "high_cold": 69.40253207400019,
+          "balanced_warm": 62.51799499399931,
+          "high_warm": 75.35780619399884
+        },
+        "scene_sha256": "a75ad8175353ccc7f21d7653fe005dc130f75306930f61cde80f6fde99b498ce",
+        "frame": 1628,
+        "camera": "V3 camera",
+        "lights": 9,
+        "build": "6dba84d904e6",
+        "picture_metrics": {
+          "mean_luma_error": 0.0,
+          "luma_bias": 0.0,
+          "rgb_psnr_db": null,
+          "exact_pixels": true
+        },
+        "texture_region": {
+          "mean_luma_error": 0.0,
+          "luma_bias": 0.0,
+          "rgb_psnr_db": null,
+          "exact_pixels": true
+        }
+      },
+      "cpu_mother_846": {
+        "mean_luma_error": 0.0,
+        "luma_bias": 0.0,
+        "rgb_psnr_db": null,
+        "exact_pixels": true
+      },
+      "cpu_mother_847": {
+        "mean_luma_error": 0.0,
+        "luma_bias": 0.0,
+        "rgb_psnr_db": null,
+        "exact_pixels": true
+      }
+    }
+  }
+}

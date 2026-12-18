@@ -100,7 +100,7 @@ def main():
     output=args.output
     if output.resolve().is_relative_to(qa.parent.resolve()):
         raise ValueError('Export outside the locked input directory.')
-    if output.suffix!='.mp4' or output.exists() or (args.full and output.with_suffix('.srt').exists()):
+    if output.suffix!='.mp4' or output.exists():
         raise FileExistsError(f'Choose a new MP4 path: {output}')
     output.parent.mkdir(parents=True,exist_ok=True)
     temporary=output.with_suffix('.partial.mp4')
@@ -117,6 +117,9 @@ def main():
         assert stop-first<=300, 'Use --full only for all 1794 completed exposures.'
     count=stop-first
     audio,captions,text=locked_audio_and_captions()
+    sidecar=output.with_suffix('.srt')
+    if args.full and sidecar.exists() and sidecar.read_bytes()!=captions.read_bytes():
+        raise FileExistsError(f'Conflicting subtitle file: {sidecar}')
     budget=(FINAL_EXPORT_BUDGET*count+1799)//1800
     need_space(output.parent,budget+4_000_000)
     command=['ffmpeg','-nostdin','-v','error','-n','-f','rawvideo','-pixel_format','rgb24',
@@ -145,9 +148,11 @@ def main():
         if encoder.wait()!=0:
             raise RuntimeError('FFmpeg export failed')
     check_delivery(temporary,count)
-    temporary.replace(output)
     if args.full:
-        output.with_suffix('.srt').write_bytes(captions.read_bytes())
+        staged_caption=sidecar.with_suffix('.partial.srt')
+        staged_caption.write_bytes(captions.read_bytes())
+        staged_caption.replace(sidecar)
+    temporary.replace(output)
     print(f'Encoded and verified {count} consecutive frames at 30 FPS in {output}')
 
 if __name__=='__main__':
